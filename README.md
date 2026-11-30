@@ -9,7 +9,7 @@ measure how fast the island responds.
 
 > Middlesex University Mauritius x Oracle **Island Innovation Challenge 2026**
 > Tracks: Sustainability · Island Impact · Technology
-> Team: **[Team name]**
+> Team: **Backprop Pirates**
 
 | | |
 |---|---|

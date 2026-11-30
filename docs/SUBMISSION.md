@@ -3,7 +3,7 @@
 Copy and paste these into the Island Innovation Challenge 2026 submission form. Replace the
 `[brackets]` once you have them.
 
-- **Team name:** [Team name]
+- **Team name:** Backprop Pirates
 - **Project:** ReefWatch Mauritius
 - **Tracks:** Sustainability (primary), Island Impact, Technology
 - **GitHub repo:** [https://github.com/... ]

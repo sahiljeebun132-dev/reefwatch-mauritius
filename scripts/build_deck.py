@@ -80,7 +80,7 @@ def text(slide, x, y, w, h, runs, size=18, colour=NAVY, bold=False, align=PP_ALI
 
 def footer(slide, n, dark=False):
     c = FOAM if dark else GREY
-    text(slide, 0.6, 7.0, 8, 0.35, "ReefWatch Mauritius · Island Innovation Challenge 2026", size=11, colour=c)
+    text(slide, 0.6, 7.0, 8, 0.35, "ReefWatch Mauritius · Backprop Pirates · Island Innovation Challenge 2026", size=11, colour=c)
     text(slide, 12.1, 7.0, 0.7, 0.35, f"{n}/5", size=11, colour=c, align=PP_ALIGN.RIGHT)
 
 

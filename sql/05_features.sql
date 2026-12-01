@@ -522,7 +522,7 @@ CREATE OR REPLACE PACKAGE BODY rw_reef_pkg AS
     l_mime  VARCHAR2(255);
     l_body  CLOB;
     l_json  CLOB;
-    l_comp  VARCHAR2(400) := cfg('VISION_COMPARTMENT');
+    l_comp  VARCHAR2(400) := LOWER(cfg('VISION_COMPARTMENT'));  -- OCI rejects upper-case OCIDs
     l_err   VARCHAR2(200);
   BEGIN
     SELECT photo, photo_mimetype INTO l_photo, l_mime FROM rw_reports WHERE report_id = p_report_id;

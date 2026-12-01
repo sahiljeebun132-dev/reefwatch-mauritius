@@ -1245,7 +1245,7 @@ wwv_flow_imp_shared.create_theme(
 ,p_navigation_type=>'L'
 ,p_nav_bar_type=>'LIST'
 ,p_is_locked=>false
-,p_current_theme_style_id=>4194319937007846
+
 ,p_default_page_template=>4075783602716660119
 ,p_default_dialog_template=>2103835248774687739
 ,p_error_template=>2104585595298951431

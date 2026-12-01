@@ -7,7 +7,7 @@ Copy and paste these into the Island Innovation Challenge 2026 submission form. 
 - **Project:** ReefWatch Mauritius
 - **Tracks:** Sustainability (primary), Island Impact, Technology
 - **GitHub repo:** https://github.com/sahiljeebun132-dev/reefwatch-mauritius
-- **Prototype (APEX on OCI):** [APEX app URL]
+- **Prototype (APEX on OCI):** https://g2d1f8394daf93d-reefwatch.adb.eu-frankfurt-1.oraclecloudapps.com/ords/r/reefwatch/reefwatch-mauritius/home
 - **Demo login for judges:** `DEMO_OFFICER` / [password]. Dashboard, map, report form and report list are public.
 
 ## Short description (191 words)

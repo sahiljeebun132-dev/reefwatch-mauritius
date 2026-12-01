@@ -13,9 +13,9 @@ measure how fast the island responds.
 
 | | |
 |---|---|
-| **Live prototype** | `[APEX app URL — add after deployment]` |
+| **Live prototype** | [Open ReefWatch on OCI](https://g2d1f8394daf93d-reefwatch.adb.eu-frankfurt-1.oraclecloudapps.com/ords/r/reefwatch/reefwatch-mauritius/home) |
 | **Demo officer login** | `DEMO_OFFICER` / password in submission notes |
-| **Stack** | Oracle APEX 24 · Oracle Autonomous Database (Always Free) · OCI · optional OCI Vision |
+| **Stack** | Oracle APEX 26.2 · Oracle Autonomous Database (Always Free) · OCI · optional OCI Vision |
 
 ---
 

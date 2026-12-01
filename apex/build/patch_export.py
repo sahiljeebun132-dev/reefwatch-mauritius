@@ -14,5 +14,8 @@ s=s[:start]+tbl+s[end:]
 old=",p_init_position_zoom_type=>'QUERY_RESULTS'\n"
 new=",p_init_position_zoom_type=>'STATIC'\n,p_init_position_lon_static=>'57.58'\n,p_init_position_lat_static=>'-20.24'\n,p_init_zoomlevel_static=>'9'\n"
 if old in s: s=s.replace(old,new,1)
+# bump app files version so CDN/browser caches pick up the new CSS
+import time
+s=re.sub(r"(prompt --application/create_application[\s\S]*?,p_files_version=>)\d+", lambda m: m.group(1)+str(int(time.time())), s, count=1)
 open(p,'w').write(s)
 print('ok', len(rows), 'css rows;', 'STATIC' in s)

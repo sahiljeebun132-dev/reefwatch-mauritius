@@ -160,3 +160,10 @@ body { background: var(--ut-body-background-color); }
 .rw-hot .a-CardView-icon { background: color-mix(in srgb, var(--h, #F4A261) 15%, white) !important; color: var(--h, #F4A261) !important; border-radius: 12px; }
 .t-BreadcrumbRegion { display: none; }
 .t-Body-title { padding-top: 0; position: static !important; }
+/* ---------- Report form on wider screens ---------- */
+@media (min-width: 641px) {
+  .rw-form { max-width: 960px; margin-left: auto !important; margin-right: auto !important; }
+  .rw-form #P2_TYPE_CODE .apex-item-grid-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: .6rem; }
+  .rw-form #P2_TYPE_CODE .apex-item-option label { min-height: 5.5rem; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .35rem; border-radius: 14px; }
+  .rw-form #P2_TYPE_CODE .apex-item-option label .fa { font-size: 1.6rem; }
+}

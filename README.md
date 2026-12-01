@@ -81,6 +81,14 @@ Aligned with **SDG 14 Life Below Water**, SDG 11 Sustainable Cities and Communit
 
 ---
 
+## Screenshots
+
+| Impact dashboard | Report form (phone) |
+|---|---|
+| ![Dashboard](docs/screenshots/01_dashboard.png) | ![Report](docs/screenshots/02_report_mobile.png) |
+| **Hotspot watchlist** | **Officer console** |
+| ![Hotspots](docs/screenshots/04_hotspots.png) | ![Officer](docs/screenshots/05_officer.png) |
+
 ## Architecture
 
 ```
@@ -123,7 +131,9 @@ sql/
   03_seed_data.sql           240 realistic reports at 17 Mauritian sites
   04_optional_oci_vision.sql OCI Vision photo tagging (optional)
 apex/
-  reefwatch_app.sql          exported APEX application (added after build)
+  reefwatch_app.sql          the APEX application (7 pages), ready to import
+  static/reefwatch.css       ReefWatch theme layer (embedded in the export)
+  build/                     scripts that generated and customised the app
 docs/
   DEPLOY_OCI.md              OCI Free Tier + APEX deployment, step by step
   APEX_BUILD_GUIDE.md        how to build every page of the app
@@ -138,8 +148,7 @@ scripts/
 
 1. Create an Always Free Autonomous Database and APEX workspace: [docs/DEPLOY_OCI.md](docs/DEPLOY_OCI.md).
 2. In APEX SQL Workshop, run `sql/01_schema.sql`, `sql/02_views.sql`, `sql/03_seed_data.sql`.
-3. Either import `apex/reefwatch_app.sql` (App Builder > Import) or build the pages with
-   [docs/APEX_BUILD_GUIDE.md](docs/APEX_BUILD_GUIDE.md).
+3. Import `apex/reefwatch_app.sql` (App Builder > Import). See [apex/README.md](apex/README.md).
 
 The SQL scripts were tested on Oracle Database 23ai Free: all objects compile, the seed loads, and the
 triggers and views return the expected results.

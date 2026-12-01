@@ -1,0 +1,162 @@
+/* ReefWatch Mauritius - app theme layer on top of Universal Theme (Vita) */
+:root {
+  --rw-deep: #023047;
+  --rw-ocean: #0E7C86;
+  --rw-lagoon: #2EC4B6;
+  --rw-sand: #FFF8EC;
+  --rw-coral: #E63946;
+  --rw-ink: #0B1F2A;
+  --ut-palette-primary: #0E7C86;
+  --ut-palette-primary-contrast: #ffffff;
+  --ut-palette-primary-shade: #E3F4F5;
+  --ut-link-text-color: #0E7C86;
+  --ut-header-background-color: #023047;
+  --ut-header-text-color: #ffffff;
+  --ut-header-border-width: 0;
+  --ut-body-background-color: #F4F8F9;
+  --ut-region-border-radius: 14px;
+  --ut-component-border-radius: 14px;
+  --a-button-border-radius: 10px;
+  --a-button-hot-background-color: #0E7C86;
+  --a-button-hot-hover-background-color: #0B6870;
+  --a-button-hot-text-color: #fff;
+}
+body { background: var(--ut-body-background-color); }
+.t-Header, .t-Header-branding, .t-Header-navBar, .t-Header-logo { background-color: transparent; }
+.t-Header { background: linear-gradient(90deg, #023047 0%, #0E5E73 60%, #0E7C86 100%) !important; box-shadow: 0 2px 12px rgba(2,48,71,.25); }
+.t-Header-logo, .t-Header-logo-link, .t-Header .t-Button--header, .t-Header .t-Button--header .t-Icon { color: #fff !important; }
+.t-Header-logo-link::before { content: "\f1cd"; font-family: "Font APEX"; display: inline-block; margin-right: .5rem; color: var(--rw-lagoon); }
+.t-Body-title { background: transparent; border: 0; }
+.t-Region, .t-Card, .a-CardView, .t-ContentRow-wrap { border-radius: 14px; }
+.t-Region { border: 1px solid #E2ECEF; box-shadow: 0 1px 2px rgba(11,31,42,.04), 0 6px 20px rgba(11,31,42,.05); }
+.t-Region-header { background: transparent; border-bottom: 1px solid #EEF3F5; }
+.t-Region-title { font-weight: 650; color: var(--rw-ink); }
+.t-Button--hot { background-color: #0E7C86 !important; border-color: #0E7C86 !important; color: #fff !important; }
+.t-Button--hot:hover { background-color: #0B6870 !important; }
+.t-TreeNav .a-TreeView-node--topLevel.is-current--top > .a-TreeView-content,
+.t-TreeNav .a-TreeView-node--topLevel > .a-TreeView-content.is-current { background: #E3F4F5; color: #0E7C86; }
+
+/* ---------- Hero ---------- */
+.rw-hero { position: relative; overflow: hidden; display: flex; align-items: center; gap: 2rem;
+  margin: 1rem; padding: 2.5rem 2.5rem; border-radius: 20px; color: #fff;
+  background: radial-gradient(1200px 400px at 85% -10%, rgba(46,196,182,.55), transparent 60%),
+              linear-gradient(120deg, #023047 0%, #075E73 55%, #0E7C86 100%); }
+.rw-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 46px; opacity: .25;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 30 C150 60 300 0 450 30 S750 60 900 30 1050 0 1200 30 V60 H0Z' fill='%23ffffff'/%3E%3C/svg%3E") repeat-x; background-size: 1200px 46px; animation: rw-wave 18s linear infinite; }
+@keyframes rw-wave { from { background-position-x: 0; } to { background-position-x: 1200px; } }
+.rw-hero-text { position: relative; z-index: 1; max-width: 760px; }
+.rw-hero h1 { font-size: clamp(1.8rem, 3.6vw, 3rem); line-height: 1.08; font-weight: 750; margin: .5rem 0 .75rem; color: #fff; letter-spacing: -.02em; }
+.rw-hero p { font-size: 1.1rem; line-height: 1.55; margin: 0 0 1.5rem; color: rgba(255,255,255,.88); }
+.rw-eyebrow { display: inline-flex; align-items: center; gap: .45rem; padding: .3rem .75rem; border-radius: 999px; font-size: .8rem; font-weight: 600;
+  background: rgba(255,255,255,.14); color: #fff; letter-spacing: .02em; }
+.rw-live { color: #4ADE80; font-size: .6rem; animation: rw-pulse 1.6s ease-in-out infinite; }
+@keyframes rw-pulse { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+.rw-hero-cta { display: flex; flex-wrap: wrap; gap: .75rem; }
+.rw-hero .t-Button--hot { background: #2EC4B6 !important; border-color: #2EC4B6 !important; color: #023047 !important; font-weight: 700; }
+.rw-btn-ghost { background: rgba(255,255,255,.12) !important; color: #fff !important; border: 1px solid rgba(255,255,255,.35) !important; box-shadow: none !important; }
+.rw-btn-ghost .t-Icon { color: #fff !important; }
+.rw-hero-art { position: relative; z-index: 1; margin-left: auto; font-size: 9rem; color: rgba(255,255,255,.12); }
+.rw-hero--small { padding: 1.75rem 2rem; }
+.rw-hero--small h1 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
+.rw-hero--small p { margin: 0; }
+@media (max-width: 640px) {
+  .rw-hero { margin: .5rem; padding: 1.75rem 1.25rem 2.5rem; border-radius: 16px; }
+  .rw-hero-art { display: none; }
+  .rw-hero-cta .t-Button { flex: 1 1 100%; justify-content: center; }
+}
+
+/* ---------- KPI cards ---------- */
+.rw-kpis .a-CardView-items { gap: 1rem; }
+.rw-kpi.a-CardView { border: 0; border-radius: 16px; overflow: hidden; position: relative;
+  box-shadow: 0 1px 2px rgba(11,31,42,.05), 0 8px 24px rgba(11,31,42,.07); transition: transform .15s ease, box-shadow .15s ease; }
+.rw-kpi.a-CardView:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(11,31,42,.06), 0 14px 32px rgba(11,31,42,.10); }
+.rw-kpi.a-CardView::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--k, #0E7C86); }
+.rw-kpi .a-CardView-header { border: 0; padding-bottom: 0; }
+.rw-kpi .a-CardView-title { font-size: .85rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: #5B7280; }
+.rw-kpi .a-CardView-icon { background: color-mix(in srgb, var(--k, #0E7C86) 14%, white) !important; color: var(--k, #0E7C86) !important; border-radius: 12px; }
+.rw-kpi .a-CardView-body { padding-top: .25rem; }
+.rw-kpi-value { font-size: 2.6rem; font-weight: 750; line-height: 1.1; color: var(--rw-ink); letter-spacing: -.02em; }
+.rw-kpi-unit { font-size: .9rem; color: #5B7280; margin-top: .15rem; }
+.rw-k1 { --k: #0E7C86; } .rw-k2 { --k: #E63946; } .rw-k3 { --k: #F4A261; }
+.rw-k4 { --k: #2A9D8F; } .rw-k5 { --k: #6D597A; } .rw-k6 { --k: #0077B6; }
+
+/* ---------- Report form ---------- */
+.rw-form .t-Form-fieldContainer--radioButtonGroup .apex-item-grid-row { gap: .5rem; }
+.rw-form .t-Form-fieldContainer--radioButtonGroup .apex-item-option label { border-radius: 12px !important; min-height: 3.2rem; display: flex; align-items: center; justify-content: center; gap: .4rem; font-weight: 600; }
+.rw-form .t-Form-fieldContainer--radioButtonGroup .apex-item-option input:checked + label { background: #0E7C86 !important; color: #fff !important; }
+.rw-form .t-Form-fieldContainer--radioButtonGroup .apex-item-option input:checked + label .fa { color: #fff !important; }
+.rw-form #P2_TYPE_CODE_CONTAINER::before,
+.rw-form #P2_LOCATE_INFO_CONTAINER::before,
+.rw-form #P2_SEVERITY_CONTAINER::before,
+.rw-form #P2_PHOTO_CONTAINER::before { display: block; width: 100%; font-weight: 700; font-size: 1.05rem; color: var(--rw-ink); margin: 1.25rem 0 .5rem; padding-top: 1rem; border-top: 1px solid #EEF3F5; order: -1; flex: 0 0 100%; }
+.rw-form #P2_TYPE_CODE_CONTAINER::before { content: "1 \00B7  What did you see?"; border-top: 0; padding-top: 0; margin-top: 0; }
+.rw-form #P2_LOCATE_INFO_CONTAINER::before { content: "2 \00B7  Where is it?"; }
+.rw-form #P2_SEVERITY_CONTAINER::before { content: "3 \00B7  Tell us more"; }
+.rw-form #P2_PHOTO_CONTAINER::before { content: "4 \00B7  Photo evidence"; }
+.rw-form .t-Form-fieldContainer { flex-wrap: wrap; }
+.rw-form #P2_LOCATE_INFO_CONTAINER .t-Form-labelContainer { display: none; }
+.rw-form #P2_LOCATE_INFO_CONTAINER .t-Form-inputContainer { width: 100%; }
+.rw-form #P2_LOCATE_INFO_DISPLAY, .rw-form #P2_LOCATE_INFO { display: none; }
+.rw-locate { width: 100%; max-width: 420px; justify-content: center; }
+.rw-gps-status { display: block; margin-top: .5rem; color: #0E7C86; font-weight: 600; }
+.rw-step--sub { font-weight: 700; color: #5B7280; margin: .5rem 0; }
+#rw-extra { display: none; }
+.rw-form .t-ButtonRegion, .rw-form .t-Region-buttons { padding: 1rem; }
+#create { min-height: 3.4rem; font-size: 1.1rem; }
+
+/* ---------- Map info windows ---------- */
+.rw-iw { min-width: 220px; font-size: .9rem; }
+.rw-iw h4 { margin: .5rem 0 .25rem; font-size: 1rem; }
+.rw-iw p { margin: .2rem 0; color: #44606D; }
+.rw-iw-type { display: inline-block; padding: .15rem .55rem; border-radius: 999px; color: #fff; font-size: .72rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
+.rw-maplegend { display: flex; flex-wrap: wrap; gap: .5rem 1rem; padding: .75rem 1rem; font-size: .85rem; }
+.rw-maplegend span::before { content: ""; display: inline-block; width: .75rem; height: .75rem; border-radius: 50%; margin-right: .35rem; vertical-align: -1px; background: var(--c); }
+
+/* ---------- Hotspot cards ---------- */
+.rw-hot.a-CardView { border-left: 6px solid var(--h, #F4A261); border-radius: 14px; }
+.rw-hot-CRITICAL { --h: #B5179E; } .rw-hot-HIGH { --h: #E63946; } .rw-hot-WATCH { --h: #F4A261; } .rw-hot-LOW { --h: #8AB17D; }
+.rw-badge { display: inline-block; padding: .2rem .6rem; border-radius: 999px; font-size: .72rem; font-weight: 700; color: #fff; background: var(--h, #F4A261); }
+.rw-score { font-size: 2rem; font-weight: 750; color: var(--rw-ink); }
+
+/* status pills used in reports */
+.rw-status { display: inline-block; padding: .15rem .55rem; border-radius: 999px; font-size: .72rem; font-weight: 700; }
+.rw-status-NEW { background: #FDECEC; color: #B42318; } .rw-status-VERIFIED { background: #FFF4E5; color: #B54708; }
+.rw-status-ACTION_ASSIGNED { background: #E8F1FB; color: #175CD3; } .rw-status-RESOLVED { background: #E7F6EC; color: #067647; }
+.rw-status-REJECTED { background: #F2F4F7; color: #475467; }
+
+/* labels above for pill groups */
+.rw-form .t-Form-fieldContainer--radioButtonGroup { display: flex; flex-direction: column; }
+.rw-form .t-Form-fieldContainer--radioButtonGroup .t-Form-labelContainer { width: 100%; text-align: left; padding: 0 0 .35rem; }
+.rw-form .t-Form-fieldContainer--radioButtonGroup .t-Form-inputContainer { width: 100%; }
+.rw-form .t-Form-fieldContainer--radioButtonGroup::before { order: -1; }
+.rw-form #P2_LOCATE_INFO_CONTAINER, .rw-form #P2_PHOTO_CONTAINER { display: flex; flex-direction: column; align-items: stretch; }
+.rw-form #P2_PHOTO_CONTAINER .t-Form-labelContainer, .rw-form #P2_TYPE_CODE_CONTAINER .t-Form-labelContainer { display: none; }
+.rw-form #P2_PHOTO_CONTAINER .t-Form-inputContainer { width: 100%; }
+.rw-form #P2_SEVERITY .apex-item-grid-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; }
+.rw-form #P2_SEVERITY .apex-item-option label { min-height: 2.8rem; }
+.rw-form #P2_SEVERITY_0 + label { background: #E7F6EC; } .rw-form #P2_SEVERITY_1 + label { background: #F1F8E6; }
+.rw-form #P2_SEVERITY_2 + label { background: #FFF6E0; } .rw-form #P2_SEVERITY_3 + label { background: #FDEBDD; }
+.rw-form #P2_SEVERITY_4 + label { background: #FCE4E6; }
+@media (max-width: 640px) {
+  .rw-form #P2_TYPE_CODE .apex-item-grid-row { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .rw-form #P2_TYPE_CODE .apex-item-option:last-child { grid-column: 1 / -1; }
+  .rw-locate { max-width: none; }
+}
+.rw-form #P2_TYPE_CODE .apex-item-option label .fa { font-size: 1.25rem; }
+.rw-form .t-Form-fieldContainer--radioButtonGroup .apex-item-option { display: flex; }
+.rw-form .t-Form-fieldContainer--radioButtonGroup .apex-item-option label { width: 100%; }
+/* ---------- Report cards ---------- */
+.rw-report-card.a-CardView { border-radius: 14px; border: 1px solid #E2ECEF; box-shadow: 0 4px 16px rgba(11,31,42,.05); }
+.rw-report-card .a-CardView-title { font-weight: 650; }
+.rw-report-card .a-CardView-subTitle { color: #5B7280; font-size: .82rem; }
+.rw-desc { margin: .6rem 0 0; color: #33505C; font-size: .9rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.rw-sev { font-size: .82rem; color: #5B7280; }
+.rw-photo { font-size: .8rem; color: #0E7C86; font-weight: 600; margin-left: .5rem; }
+.rw-report-card .a-CardView-icon { background: #E3F4F5 !important; color: #0E7C86 !important; border-radius: 12px; }
+.rw-report-card .a-CardView-subtitle, .rw-report-card .a-CardView-subTitle { font-size: .82rem; color: #5B7280; font-weight: 400; }
+.rw-hot-row { display: flex; align-items: center; justify-content: space-between; }
+.rw-bar { height: 8px; border-radius: 99px; background: #EEF3F5; margin: .5rem 0; overflow: hidden; }
+.rw-bar i { display: block; height: 100%; border-radius: 99px; background: var(--h, #F4A261); }
+.rw-hot .a-CardView-icon { background: color-mix(in srgb, var(--h, #F4A261) 15%, white) !important; color: var(--h, #F4A261) !important; border-radius: 12px; }
+.t-BreadcrumbRegion { display: none; }
+.t-Body-title { padding-top: 0; }

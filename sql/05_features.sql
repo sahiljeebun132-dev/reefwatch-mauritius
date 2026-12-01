@@ -427,9 +427,13 @@ CREATE OR REPLACE PACKAGE BODY rw_reef_pkg AS
   FUNCTION vision_available RETURN VARCHAR2 IS
     l_n NUMBER;
   BEGIN
-    SELECT COUNT(*) INTO l_n FROM all_objects
-     WHERE object_name = 'DBMS_CLOUD' AND object_type = 'PACKAGE';
-    RETURN CASE WHEN l_n > 0 THEN 'Y' ELSE 'N' END;
+    -- DBMS_CLOUD is a synonym on Autonomous DB, so probe whether this schema
+    -- can really compile a call to it (true once ADMIN has granted EXECUTE)
+    EXECUTE IMMEDIATE 'DECLARE r DBMS_CLOUD_TYPES.resp; BEGIN IF 1 = 0 THEN r := DBMS_CLOUD.SEND_REQUEST(credential_name => NULL, uri => NULL, method => NULL); END IF; END;';
+    RETURN 'Y';
+  EXCEPTION
+    WHEN OTHERS THEN
+      RETURN 'N';
   END vision_available;
 
   PROCEDURE apply_vision_json (p_report_id IN NUMBER, p_json IN CLOB) IS

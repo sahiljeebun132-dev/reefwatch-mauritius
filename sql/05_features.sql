@@ -553,7 +553,7 @@ CREATE OR REPLACE PACKAGE BODY rw_reef_pkg AS
                credential_name => 'OCI$RESOURCE_PRINCIPAL',
                uri             => :uri,
                method          => 'POST',
-               headers         => JSON_OBJECT('content-type' VALUE 'application/json'),
+               headers         => '{"Content-Type":"application/json"}',
                body            => :body);
         :out := DBMS_CLOUD.GET_RESPONSE_TEXT(r);
       END;]'

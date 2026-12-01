@@ -137,9 +137,9 @@ text(s, 0.6, 0.85, 12.2, 1.0, "Every fisher, diver and beachgoer becomes a reef 
      size=36, bold=True, colour=NAVY)
 steps = [
     ("1", "Report", "in 30 seconds", "Photo + GPS from any phone. Bleaching %, sargassum cover, waste type or catch weight.", "fa-camera"),
-    ("2", "Map", "automatically", "Each report is linked to the nearest of 17 sites, from Blue Bay to Grand Baie.", ""),
-    ("3", "Flag", "hotspots", "Sites scored on the last 30 days of threats: WATCH, HIGH, CRITICAL.", ""),
-    ("4", "Act", "and close the loop", "NGOs and the Ministry verify, assign cleanups and patrols, and mark them resolved.", ""),
+    ("2", "Check", "with AI", "OCI Vision labels the photo, suggests a severity and flags photos that don't match.", ""),
+    ("3", "Warn", "before bleaching", "NOAA satellite heat stress every 6 h, plus a live 0-100 Reef Health Score per site.", ""),
+    ("4", "Act", "against the clock", "Severe reports alert the right team with a 24 or 72 h countdown until action.", ""),
     ("5", "Measure", "the impact", "A public dashboard shows reef monitored, response time and waste removed.", ""),
 ]
 w, gap, x0, y0 = 2.3, 0.18, 0.6, 2.2
@@ -180,10 +180,10 @@ tag(s, 0.6, 0.5, "LIVE DEMO", fill=RED, w=1.75)
 text(s, 0.6, 1.1, 5.9, 1.4, "From a phone on the beach to a hotspot on the map",
      size=32, bold=True, colour=NAVY, spacing=1.0)
 demo = [
-    ("Report", "A teammate reports plastic on the beach right here, with GPS and a photo."),
-    ("See it", "The pin appears on the reef map, coloured by threat, with a heat map layer."),
-    ("Spot the hotspots", "Blue Bay and Pointe d'Esny are flagged for coral bleaching; Grand Baie for dumping."),
-    ("Respond", "An officer verifies the report and assigns a cleanup. Status and response time update instantly."),
+    ("Early warning", "Live NOAA data: the sea is warming 0.17 °C a week, about 14 weeks to the bleaching threshold."),
+    ("Report", "A teammate reports a severe problem right here, with GPS and a photo. The pin appears on the map."),
+    ("AI + alert", "OCI Vision tags the photo; a new alert lands on the officer console with its countdown."),
+    ("Respond", "The officer assigns a cleanup: the clock stops and the site's Reef Health Score updates."),
 ]
 for i, (h, b) in enumerate(demo):
     y = 2.75 + i * 0.98
@@ -204,8 +204,8 @@ s = prs.slides.add_slide(BLANK)
 bg(s, NAVY)
 text(s, 0.6, 0.45, 12, 0.5, "MEASURABLE IMPACT", size=16, colour=TEAL, bold=True)
 text(s, 0.6, 0.85, 12.2, 0.9, "What gets measured gets protected", size=36, bold=True, colour=WHITE)
-kpis = [("3,218 ha", "reef and lagoon monitored"), ("4", "hotspots flagged in 30 days"),
-        ("70%", "threat reports resolved"), ("57 t", "waste and sargassum removed")]
+kpis = [("3,218 ha", "reef and lagoon monitored"), ("14 wks", "warning before bleaching (NOAA, today)"),
+        ("91%", "severe reports answered on time"), ("57 t", "waste and sargassum removed")]
 for i, (v, l) in enumerate(kpis):
     x = 0.6 + (i % 2) * 3.05
     y = 2.0 + (i // 2) * 1.85
@@ -234,8 +234,8 @@ text(s, 0.6, 0.85, 12.2, 0.9, "Low cost to run, and ready for a pilot now", size
 
 arch = [("Citizen's phone", ["Web app (PWA)", "GPS + camera"], TEAL),
         ("Oracle APEX", ["Report form", "Map + heat map", "Dashboard", "Triage"], OCEAN),
-        ("Autonomous Database", ["Always Free on OCI", "Geo-linking", "Hotspot scores"], NAVY),
-        ("OCI Vision", ["Optional AI", "photo tagging"], CORAL)]
+        ("Autonomous Database", ["Always Free on OCI", "Health score", "Alerts + jobs"], NAVY),
+        ("OCI Vision + NOAA", ["AI photo triage", "Satellite heat stress"], CORAL)]
 for i, (h, b, c) in enumerate(arch):
     x = 0.6 + i * 1.62
     y = 2.05
@@ -244,8 +244,8 @@ for i, (h, b, c) in enumerate(arch):
     text(s, x + 0.08, y + 1.0, 1.26, 1.2, b, size=11.5, colour=WHITE, align=PP_ALIGN.CENTER, spacing=1.05)
 text(s, 0.6, 4.55, 6.3, 1.4,
      [[("Why it works: ", {"bold": True, "colour": NAVY}),
-       ("everything runs inside one Autonomous Database: nearest-site linking, hotspot scoring and "
-        "response-time KPIs. No GIS team, no extra servers, and it costs nothing on OCI Always Free.",
+       ("everything runs inside one Autonomous Database: site linking, health scores, NOAA downloads, "
+        "OCI Vision calls (no keys stored) and response clocks. No extra servers, and it costs nothing on OCI Always Free.",
         {"colour": GREY})]], size=15, spacing=1.12)
 
 box(s, 7.35, 2.05, 5.4, 3.9, fill=WHITE, shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.05)

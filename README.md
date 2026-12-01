@@ -7,6 +7,10 @@ catches from their phone, with a photo and GPS location. Every report lands on a
 hotspots, and feeds a dashboard that NGOs and the Ministry use to send cleanup and survey teams and to
 measure how fast the island responds.
 
+ReefWatch also watches the sea itself: it pulls NOAA satellite sea temperatures for Mauritius every six
+hours and warns weeks ahead of a bleaching event, gives every site a live 0 to 100 Reef Health Score,
+checks each photo with OCI Vision, and starts a response clock the moment a severe report comes in.
+
 > Middlesex University Mauritius x Oracle **Island Innovation Challenge 2026**
 > Tracks: Sustainability · Island Impact · Technology
 > Team: **Backprop Pirates**
@@ -15,7 +19,7 @@ measure how fast the island responds.
 |---|---|
 | **Live prototype** | [Open ReefWatch on OCI](https://g2d1f8394daf93d-reefwatch.adb.eu-frankfurt-1.oraclecloudapps.com/ords/r/reefwatch/reefwatch-mauritius/home) |
 | **Demo officer login** | `DEMO_OFFICER` / password in submission notes |
-| **Stack** | Oracle APEX 26.2 · Oracle Autonomous Database (Always Free) · OCI · optional OCI Vision |
+| **Stack** | Oracle APEX 26.2 · Oracle Autonomous Database (Always Free) · OCI Vision · NOAA Coral Reef Watch |
 
 ---
 
@@ -49,6 +53,15 @@ ReefWatch turns those eyes on the water into structured, mapped data:
 5. **Prove impact.** A public dashboard shows reef area monitored, hotspots flagged, average response
    time, threats resolved, waste removed and volunteers mobilised.
 
+### What makes it different
+
+| Feature | What it does | Why it matters |
+|---|---|---|
+| **Bleaching early warning** | The database downloads NOAA Coral Reef Watch's 5 km satellite data for Mauritius every 6 hours: sea temperature, the bleaching threshold (28.7 °C), degree heating weeks and the official alert level. It works out the warming trend and says how many weeks are left before the threshold. | Bleaching becomes visible weeks after the heat starts. NGOs and dive centres can plan surveys and cut other stresses before corals die, instead of finding out afterwards. Mauritius saw 14 to 18 degree heating weeks in 2016, 2019, 2024 and 2025. |
+| **Reef Health Score (0 to 100)** | Every site starts at 100 and loses points for recent threat reports (weighted by severity and fading over a month), the share of bleached coral reported, severe reports still waiting for action, and NOAA heat stress. Sites are graded Healthy, Fair, Stressed or Critical, with the change over 30 days. | One number per site that a minister, a hotel or a school can read in a second, and that tells officers where to go first. |
+| **AI photo triage** | Each photo goes to OCI Vision from inside the database (resource principal, no keys stored). The labels suggest a category and a severity, flag photos that don't match the chosen category, and spot off-topic photos such as selfies. A rules engine reads the measurements and the text as well. | Officers stop wasting time on wrong or joke reports, and serious ones are pushed up the queue. |
+| **Auto-alerts with a response clock** | A severity 4 or 5 threat report raises an alert for the right team (beach authority, coast guard, marine parks) with a 24 or 72 hour deadline. A live countdown runs on the officer console and stops when an action is assigned. | The island can measure and publish how fast it responds, which is the KPI that matters most to citizens. |
+
 ## Innovation
 
 - **Fishers' catch logs and threat reports in one place.** Linking catch data with bleaching and
@@ -58,7 +71,10 @@ ReefWatch turns those eyes on the water into structured, mapped data:
   function and trigger in Autonomous Database place each report and score each site.
 - **Closed loop.** Citizens see their report move from New to Verified to Resolved, which keeps people
   reporting.
-- **Optional AI.** OCI Vision can auto-tag photos (for example "coral reef", "plastic", "seaweed") to speed up triage.
+- **Satellite plus citizen data.** NOAA heat stress from space and reports from people on the water are
+  combined into one health score per site. Neither source can do that alone.
+- **AI in the database.** OCI Vision is called from PL/SQL with the database's own resource principal,
+  so photos never leave Oracle Cloud and no API keys are stored anywhere.
 - **Low cost, fast to scale.** Runs on Oracle Cloud Always Free. Any coastal village, school or hotel can
   start using it with just a link.
 
@@ -88,6 +104,10 @@ Aligned with **SDG 14 Life Below Water**, SDG 11 Sustainable Cities and Communit
 | ![Dashboard](docs/screenshots/01_dashboard.png) | ![Report](docs/screenshots/02_report_mobile.png) |
 | **Hotspot watchlist** | **Officer console** |
 | ![Hotspots](docs/screenshots/04_hotspots.png) | ![Officer](docs/screenshots/05_officer.png) |
+| **Bleaching early warning (live NOAA data)** | **Reef Health Score by site** |
+| ![Early warning](docs/screenshots/06_early_warning.png) | ![Reef health](docs/screenshots/07_reef_health.png) |
+| **Alerts with response countdown** | **AI triage on a report** |
+| ![Alerts](docs/screenshots/08_alerts.png) | ![AI triage](docs/screenshots/09_ai_triage.png) |
 
 ## Architecture
 
@@ -95,18 +115,21 @@ Aligned with **SDG 14 Life Below Water**, SDG 11 Sustainable Cities and Communit
  Phone / laptop browser (PWA)
         │  HTTPS
         ▼
- Oracle APEX app  ──────────────► OCI Vision (optional photo tagging)
+ Oracle APEX app
   · Report form (GPS + camera)
   · Reef map + heat map
   · Faceted report search
-  · Impact dashboard
-  · Officer triage
+  · Impact dashboard + Reef Health page
+  · Officer console: live alerts, countdowns, AI triage
         │  SQL / PL/SQL
         ▼
- Oracle Autonomous Database (Always Free, OCI)
-  · Tables: rw_sites, rw_reports, rw_reporters, rw_actions, rw_report_types
-  · Logic: rw_distance_km, rw_nearest_site, workflow triggers
-  · Views: rw_reports_v, rw_hotspots_v, rw_kpi_v, rw_monthly_trend_v, rw_heatmap_v
+ Oracle Autonomous Database (Always Free, OCI) ─────► OCI Vision (photo labels, resource principal)
+  · Tables: rw_sites, rw_reports, rw_reporters, rw_actions,      └───► NOAA Coral Reef Watch (HTTPS, every 6 h)
+    rw_report_types, rw_heat_stress, rw_alerts, rw_config, rw_ai_label_map
+  · Logic: rw_reef_pkg (NOAA loader, health score, triage rules, Vision call, alerts), rw_ui_pkg
+  · Triggers: nearest site, workflow, AI triage, auto-alerts
+  · Scheduler jobs: RW_NOAA_REFRESH (6 h), RW_AI_QUEUE (2 min)
+  · Views: rw_site_health_v, rw_heat_status_v, rw_alerts_v, rw_hotspots_v, rw_kpi_v, ...
 ```
 
 ## Data model
@@ -118,6 +141,10 @@ Aligned with **SDG 14 Life Below Water**, SDG 11 Sustainable Cities and Communit
 | `rw_reporters` | Citizens and officers (display names only) |
 | `rw_reports` | Each report: category, GPS, photo (BLOB), severity, measurements, workflow status |
 | `rw_actions` | Response actions by NGOs and agencies, with volunteers and waste removed |
+| `rw_heat_stress` | Daily NOAA readings for southern Mauritius: sea temperature, anomaly, hotspot, degree heating weeks, alert level |
+| `rw_alerts` | Auto-alerts for severe reports and heat stress, with deadline, acknowledgement and response time |
+| `rw_ai_label_map` | Maps Vision labels (plastic, seaweed, coral...) to report categories |
+| `rw_config` | Settings such as the NOAA station and Vision endpoint (no secrets) |
 
 Triggers link each report to its nearest site and move it through the workflow
 (NEW → VERIFIED → ACTION_ASSIGNED → RESOLVED) as officers act.
@@ -129,9 +156,11 @@ sql/
   01_schema.sql              tables, functions, triggers
   02_views.sql               hotspot, KPI, trend and map views
   03_seed_data.sql           240 realistic reports at 17 Mauritian sites
-  04_optional_oci_vision.sql OCI Vision photo tagging (optional)
+  04_optional_oci_vision.sql earlier stand-alone Vision sample (superseded by 05)
+  05_features.sql            NOAA early warning, health score, AI triage, alerts, jobs
+  06_ui.sql                  HTML renderers for the new regions (rw_ui_pkg)
 apex/
-  reefwatch_app.sql          the APEX application (7 pages), ready to import
+  reefwatch_app.sql          the APEX application (8 pages), ready to import
   static/reefwatch.css       ReefWatch theme layer (embedded in the export)
   build/                     scripts that generated and customised the app
 docs/
@@ -147,8 +176,11 @@ scripts/
 ## Quick start
 
 1. Create an Always Free Autonomous Database and APEX workspace: [docs/DEPLOY_OCI.md](docs/DEPLOY_OCI.md).
-2. In APEX SQL Workshop, run `sql/01_schema.sql`, `sql/02_views.sql`, `sql/03_seed_data.sql`.
+2. In APEX SQL Workshop, run `sql/01_schema.sql`, `sql/02_views.sql`, `sql/03_seed_data.sql`,
+   `sql/05_features.sql` and `sql/06_ui.sql`.
 3. Import `apex/reefwatch_app.sql` (App Builder > Import). See [apex/README.md](apex/README.md).
+4. Optional: switch on OCI Vision (one dynamic group, one policy, two ADMIN commands). See
+   [docs/DEPLOY_OCI.md](docs/DEPLOY_OCI.md#switch-on-oci-vision). Without it, the rules engine still triages every report.
 
 The SQL scripts were tested on Oracle Database 23ai Free: all objects compile, the seed loads, and the
 triggers and views return the expected results.

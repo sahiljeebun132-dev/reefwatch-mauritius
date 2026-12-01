@@ -47,10 +47,12 @@ verify identity; Always Free resources are not charged).
 ## Step 4. Load the database (tables, views and Mauritius data)
 
 1. Download the repo (green **Code** button > **Download ZIP** on GitHub) and unzip it.
-2. In APEX: **SQL Workshop > SQL Scripts > Upload**. Upload these three files:
+2. In APEX: **SQL Workshop > SQL Scripts > Upload**. Upload these five files:
    - `sql/01_schema.sql`
    - `sql/02_views.sql`
    - `sql/03_seed_data.sql`
+   - `sql/05_features.sql` (NOAA early warning, Reef Health Score, AI triage, alerts, scheduler jobs)
+   - `sql/06_ui.sql` (the HTML for the new regions)
 3. Run them **in that order**: click the run icon next to each script, then **Run Now**.
 4. After each run, open the results and check that **Errors = 0**.
    (On a first run, the clean-up block at the top of 01 finds nothing to drop, which is fine.)
@@ -61,7 +63,12 @@ verify identity; Always Free resources are not charged).
    You should see about 240 reports, 17 sites monitored, about 3,200 ha of reef and 4 hotspots.
 
 The seed data uses dates relative to "now", so the dashboard always shows the last 120 days.
-To refresh the dates before the pitch, simply run `03_seed_data.sql` again.
+To refresh the dates before the pitch, run `03_seed_data.sql` again, then `05_features.sql` again
+(it is safe to re-run and rebuilds the triage and alert history for the fresh reports).
+
+`05_features.sql` ends by downloading about 400 days of NOAA Coral Reef Watch data for southern
+Mauritius. Check it with `SELECT COUNT(*), MAX(obs_date) FROM rw_heat_stress;`. A scheduler job
+(`RW_NOAA_REFRESH`) keeps it up to date every 6 hours.
 
 ## Step 5. Build the app
 
@@ -86,25 +93,41 @@ map, report form and report list should open without logging in.
   Then log in as `DEMO_OFFICER`, assign a cleanup, and show the response-time KPI.
 - **Export the app** (Guide, section 9) and push `apex/reefwatch_app.sql` to GitHub.
 
-## Optional: OCI Vision photo tagging
+## Switch on OCI Vision
 
-Only if you have spare time after everything above works.
+ReefWatch calls OCI Vision from inside the database using the database's own **resource principal**,
+so there is no API key or password to manage. Without these steps the app still works: the rules
+engine triages every report and photos show "AI photo check is not switched on yet".
 
-1. **API key:** OCI Console > profile icon (top right) > **My profile > API keys > Add API key** >
-   **Generate API key pair** > download the private key > **Add**. Copy the configuration preview
-   (user OCID, fingerprint, tenancy OCID, region).
-2. **Database actions:** on the database page click **Database actions > SQL** and sign in as `ADMIN`.
-   Run the two ADMIN statements in the header of `sql/04_optional_oci_vision.sql`
-   (`GRANT EXECUTE ON DBMS_CLOUD` and the network ACL for your region's Vision endpoint).
-3. Back in APEX SQL Workshop (as REEFWATCH), run the `DBMS_CLOUD.CREATE_CREDENTIAL` block from the same
-   header with your values. Paste the private key contents without the `-----BEGIN/END-----` lines.
-4. Edit `c_endpoint` (your region) and `c_compartment` (your tenancy OCID) in the file, then upload
-   and run it.
-5. Test: `BEGIN rw_vision_pkg.tag_report(<a report id with a photo>); END;` then
-   `SELECT ai_tags FROM rw_reports WHERE report_id = ...`.
-6. Wire it into the form (see the end of the APEX guide).
+1. **Dynamic group.** OCI Console > **Identity & Security > Domains > Default > Dynamic groups >
+   Create dynamic group**. Name `reefwatch-adb`, rule:
+   ```
+   resource.id = '<your Autonomous Database OCID>'
+   ```
+2. **Policy.** **Identity & Security > Policies** (root compartment) > **Create Policy** > manual editor:
+   ```
+   Allow dynamic-group reefwatch-adb to use ai-service-vision-family in tenancy
+   ```
+3. **Database.** On the database page: **Database actions > SQL** (opens as ADMIN). Run:
+   ```sql
+   EXEC DBMS_CLOUD_ADMIN.ENABLE_RESOURCE_PRINCIPAL();
+   EXEC DBMS_CLOUD_ADMIN.ENABLE_RESOURCE_PRINCIPAL(username => 'WKSP_REEFWATCH');
+   GRANT EXECUTE ON DBMS_CLOUD TO WKSP_REEFWATCH;
+   ```
+4. **Compartment.** Back in APEX SQL Commands (as REEFWATCH), tell Vision which compartment to bill:
+   ```sql
+   UPDATE rw_config SET config_value = LOWER('<your tenancy OCID>')
+    WHERE config_key = 'VISION_COMPARTMENT';
+   COMMIT;
+   ```
+   Keep this OCID in the database only, never in the repo. It must be lower case: OCI answers
+   "404 not found" to an upper-case OCID.
+5. **Test.** `BEGIN rw_reef_pkg.process_queue(TRUE); END;` then
+   `SELECT ai_vision_status, ai_tags FROM rw_reports WHERE photo IS NOT NULL;`
+   should show `DONE` and labels. From then on the `RW_AI_QUEUE` job checks new photos every
+   2 minutes, and officers can press **Run AI photo check** on the triage page.
 
-Never commit the private key, passwords or OCIDs to GitHub.
+Never commit private keys, passwords or OCIDs to GitHub.
 
 ## Troubleshooting
 
@@ -116,3 +139,5 @@ Never commit the private key, passwords or OCIDs to GitHub.
 | "Use my location" does nothing | The browser blocked location. Allow it in the site settings, and use HTTPS. |
 | Judges get a login page | Set **Authentication: Page Is Public** on pages 1 to 4. |
 | App URL stopped working | The database was auto-stopped. Start it from the OCI console. |
+| AI panel says the photo check failed with HTTP 404 | Policy not in place yet, or the compartment OCID in `rw_config` is not lower case. |
+| Early warning shows no data | Run `BEGIN rw_reef_pkg.refresh_heat_stress(800); END;` and check the database can reach coralreefwatch.noaa.gov. |

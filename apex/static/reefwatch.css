@@ -159,4 +159,4 @@ body { background: var(--ut-body-background-color); }
 .rw-bar i { display: block; height: 100%; border-radius: 99px; background: var(--h, #F4A261); }
 .rw-hot .a-CardView-icon { background: color-mix(in srgb, var(--h, #F4A261) 15%, white) !important; color: var(--h, #F4A261) !important; border-radius: 12px; }
 .t-BreadcrumbRegion { display: none; }
-.t-Body-title { padding-top: 0; }
+.t-Body-title { padding-top: 0; position: static !important; }

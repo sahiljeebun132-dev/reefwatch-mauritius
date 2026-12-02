@@ -308,7 +308,7 @@ CREATE OR REPLACE PACKAGE BODY rw_life_pkg AS
         li('fa-tint', '<b>Clean the water.</b> Waste and runoff feed algae that smother coral; check drains and outfalls that open onto this beach.');
         li('fa-users', '<b>Organise a cleanup.</b> Volunteers and hotels can adopt this beach; every cleanup logged on ReefWatch earns Reef points.');
       ELSIF s.main_threat = 'Sargassum' THEN
-        li('fa-pagelines', '<b>Remove sargassum early.</b> Thick mats block light and rot on the reef flat; clear them before they sink.');
+        li('fa-leaf', '<b>Remove sargassum early.</b> Thick mats block light and rot on the reef flat; clear them before they sink.');
         li('fa-recycle', '<b>Use it, don''t burn it.</b> Collected sargassum can be composted for farms away from the shore.');
         li('fa-tint', '<b>Cut nutrient runoff.</b> Fertiliser and sewage make sargassum and algae grow faster near the coast.');
       ELSIF s.main_threat = 'Oil / water pollution' THEN
@@ -371,7 +371,7 @@ CREATE OR REPLACE PACKAGE BODY rw_life_pkg AS
     END LOOP;
 
     -- 4. restoration projects already running in Mauritius
-    p('<h2 class="rw-life-h2"><span class="fa fa-pagelines" aria-hidden="true"></span> ' || e(rw_t('LIFE_PROJECTS')) || '</h2><div class="rw-life-projects">');
+    p('<h2 class="rw-life-h2"><span class="fa fa-leaf" aria-hidden="true"></span> ' || e(rw_t('LIFE_PROJECTS')) || '</h2><div class="rw-life-projects">');
     FOR r IN (SELECT pr.*, CASE WHEN pr.ends_on > pr.started_on THEN LEAST(100, GREATEST(0, ROUND((SYSDATE - pr.started_on) / (pr.ends_on - pr.started_on) * 100))) END pct
                 FROM rw_restoration_projects pr
                ORDER BY CASE WHEN pr.site_id = l_site THEN 0 ELSE 1 END, pr.started_on) LOOP

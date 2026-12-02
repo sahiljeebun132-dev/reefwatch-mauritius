@@ -447,7 +447,7 @@ wwv_flow_imp_shared.create_list_item(
 ,p_list_item_link_text=>'&RW_T_NAV_LIFE.'
 ,p_static_id=>'reef-life'
 ,p_list_item_link_target=>'f?p=&APP_ID.:11:&APP_SESSION.::&DEBUG.:::'
-,p_list_item_icon=>'fa-pagelines'
+,p_list_item_icon=>'fa-leaf'
 ,p_list_item_current_type=>'TARGET_PAGE'
 );
 end;
@@ -4765,7 +4765,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
 '<div class="rw-hero rw-hero--small"><div class="rw-hero-text"><h1>&RW_T_LIFE_TITLE.</h1>',
 '<p>&RW_T_LIFE_TEXT.</p></div>',
-'<div class="rw-hero-art" aria-hidden="true"><span class="fa fa-pagelines"></span></div></div>'))
+'<div class="rw-hero-art" aria-hidden="true"><span class="fa fa-leaf"></span></div></div>'))
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'expand_shortcuts', 'N',
   'output_as', 'HTML')).to_clob

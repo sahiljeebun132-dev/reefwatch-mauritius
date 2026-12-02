@@ -180,7 +180,7 @@ tag(s, 0.6, 0.5, "LIVE DEMO", fill=RED, w=1.75)
 text(s, 0.6, 1.1, 5.9, 1.4, "From a phone on the beach to a hotspot on the map",
      size=32, bold=True, colour=NAVY, spacing=1.0)
 demo = [
-    ("Early warning", "Live NOAA data: the sea is warming 0.17 °C a week, about 14 weeks to the bleaching threshold."),
+    ("Early warning", "Live NOAA data: 14 weeks to the bleaching threshold. Tap the weakest reef: its endangered species, care plan and restoration plan."),
     ("Report", "A teammate reports a severe problem here in Kreol, with GPS and a photo, and earns Reef points."),
     ("AI + alert", "OCI Vision tags the photo; a new alert lands on the officer console with its countdown."),
     ("Respond", "The officer assigns a cleanup and the clock stops. Ask ReefWatch: \"How is Blue Bay doing?\""),
@@ -233,7 +233,7 @@ text(s, 0.6, 0.45, 12, 0.5, "BUILT ON ORACLE · READY TO SCALE", size=16, colour
 text(s, 0.6, 0.85, 12.2, 0.9, "Low cost to run, and ready for a pilot now", size=36, bold=True, colour=NAVY)
 
 arch = [("Citizen's phone", ["Web app (PWA)", "GPS + camera"], TEAL),
-        ("Oracle APEX", ["Report form", "Map + dashboard", "Reef Guardians", "Ask ReefWatch"], OCEAN),
+        ("Oracle APEX", ["Report form", "Map + dashboard", "Reef Life + restoration", "Reef Guardians", "Ask ReefWatch"], OCEAN),
         ("Autonomous Database", ["Always Free on OCI", "Health score", "Alerts + jobs"], NAVY),
         ("OCI Vision + NOAA", ["AI photo triage", "Satellite heat stress"], CORAL)]
 for i, (h, b, c) in enumerate(arch):

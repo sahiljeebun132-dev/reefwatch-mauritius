@@ -35,13 +35,16 @@ GPS in 30 seconds. The database links each report to the nearest monitored site,
 hotspots. NGO and Ministry officers verify reports and log cleanups, surveys and patrols. A public dashboard
 tracks the results.
 
-Seven features make it more than a reporting form:
+Eight features make it more than a reporting form:
 
 - **Bleaching early warning.** Every 6 hours the database downloads NOAA Coral Reef Watch satellite data for
   Mauritius (sea temperature, degree heating weeks, alert level), works out the warming trend and says how
   many weeks are left before the 28.7 °C bleaching threshold.
 - **Reef Health Score.** A live 0 to 100 score per site from recent threats, reported bleaching, unanswered
   severe reports and NOAA heat stress, graded Healthy, Fair, Stressed or Critical, with the 30-day trend.
+- **Reef Life & Restoration.** For every site: the endangered animals seen there with their IUCN status, a care
+  plan built from its main threat, score and heat stress, and a 5-step restoration plan. It also follows four real
+  Mauritian coral restoration projects (UNDP, EcoMode, Reef Conservation) with milestones and sources.
 - **AI photo triage.** OCI Vision, called from PL/SQL with the database's resource principal (no keys stored),
   labels each photo, suggests a category and severity, and flags photos that don't match or are off topic.
 - **Auto-alerts with a response clock.** Severity 4 and 5 reports alert the right team with a 24 or 72 hour
@@ -99,7 +102,7 @@ Supports SDG 14 (Life Below Water), SDG 13 (Climate Action) and SDG 11 (Sustaina
 |---|---|---|---|
 | 0:00 to 1:15 | 1. Problem | Speaker 1 | Open with a picture: a fisher in Mahébourg sees white coral, a diver at Trou aux Biches sees plastic. Who do they tell? Nobody tracks it. Mention the 150 km reef, bleaching events, and the Wakashio spill. |
 | 1:15 to 2:30 | 2. Solution | Speaker 2 | ReefWatch: report in 30 seconds, see it on the map, flag hotspots, act, measure. Plus the sea itself: NOAA satellite early warning and a 0 to 100 Reef Health Score per site. |
-| 2:30 to 4:45 | 3. Live demo | Speaker 3 (phone) + Speaker 2 (laptop) | Open Reef Health: "the sea is warming 0.17 °C a week, about 14 weeks to the bleaching threshold". Submit a severity 5 report live from the phone (Use my location + photo). The thank-you message shows the Reef points and any new badge, and the reporter moves up on Reef Guardians. Switch the app to Kreol with the globe menu. Ask ReefWatch "How is Blue Bay doing?". Log in as officer: a new alert appears with its countdown and the AI triage panel shows what OCI Vision saw in the photo. Assign a cleanup and the clock stops. |
+| 2:30 to 4:45 | 3. Live demo | Speaker 3 (phone) + Speaker 2 (laptop) | Open Reef Health: "the sea is warming 0.17 °C a week, about 14 weeks to the bleaching threshold". Tap "Species, care plan and restoration" on the weakest reef: the endangered animals there, its care plan and its restoration plan, next to the real projects already growing corals in Mauritius. Submit a severity 5 report live from the phone (Use my location + photo). The thank-you message shows the Reef points and any new badge, and the reporter moves up on Reef Guardians. Switch the app to Kreol with the globe menu. Ask ReefWatch "How is Blue Bay doing?". Log in as officer: a new alert appears with its countdown and the AI triage panel shows what OCI Vision saw in the photo. Assign a cleanup and the clock stops. |
 | 4:45 to 6:00 | 4. Impact | Speaker 1 | The dashboard numbers: ha monitored, hotspots, response time down from 58 h to 15 h. Pilot targets. SDG 14. |
 | 6:00 to 7:00 | 5. Tech and next steps | Speaker 4 | APEX + Autonomous DB on Always Free, OCI Vision. Next steps: pilot with an NGO and one fishing village, then nationwide, Rodrigues and the outer islands. Close with the ask. |
 
@@ -122,6 +125,10 @@ Supports SDG 14 (Life Below Water), SDG 13 (Climate Action) and SDG 11 (Sustaina
   database queries, so it never makes up figures. Anything else ("What can hotels do to protect the lagoon?")
   goes to OCI Generative AI through Oracle Select AI, which can also query the ReefWatch summary views itself.
   Off-topic questions are politely declined, and if the AI is unavailable the built-in help answer shows.
+- **Where do the species and restoration data come from?** Species status is from the IUCN Red List. The four
+  restoration projects are real (UNDP/Adaptation Fund, EcoMode, Reef Conservation) and each card links to its
+  source. Sightings per reef are demo data in this prototype; in a pilot they come from ReefWatch reports and
+  NGO surveys.
 - **What about people without data or smartphones?** It is a lightweight web app. A next step is WhatsApp or
   SMS reporting into the same database.
 - **Who pays for it?** It runs on Always Free for a pilot. At scale: Ministry or NGO budgets, hotel CSR

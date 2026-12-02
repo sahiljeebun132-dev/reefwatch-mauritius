@@ -96,9 +96,14 @@ map, report form and report list should open without logging in.
   Then log in as `DEMO_OFFICER`, assign a cleanup, and show the response-time KPI.
 - **Fix a translation** without touching the app: `UPDATE rw_i18n SET kr = '...' WHERE msg_key = '...';`
   The change shows on the next language switch or new session.
-- **Optional Select AI for Ask ReefWatch:** create a Select AI profile (DBMS_CLOUD_AI.CREATE_PROFILE with OCI
-  Generative AI), then `UPDATE rw_config SET config_value = '<profile name>' WHERE config_key = 'AI_PROFILE';`.
-  Leave it empty and the built-in answer engine replies.
+- **Optional Select AI for Ask ReefWatch (live on the demo since 2 Dec):** add the OCI policy
+  `Allow dynamic-group <adb dynamic group> to use generative-ai-family in tenancy`, then as ADMIN
+  `GRANT EXECUTE ON DBMS_CLOUD_AI TO <app schema>;` (the resource principal is already enabled for Vision),
+  then run `sql/09_select_ai.sql` as the app schema. It creates the profile `REEFWATCH_AI` over the summary
+  views only (no reporter names or contacts) and sets `rw_config.AI_PROFILE`. The built-in answers still come
+  first; the AI is only asked when a question isn't covered, never for Kreol (the model's Kreol was poor), and
+  any error falls back to the help answer. OCI Generative AI is not Always Free, so it stops when the trial
+  credits end: turn it off with `UPDATE rw_config SET config_value = NULL WHERE config_key = 'AI_PROFILE';`.
 - **Export the app** (Guide, section 9) and push `apex/reefwatch_app.sql` to GitHub.
 
 ## Switch on OCI Vision

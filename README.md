@@ -175,6 +175,7 @@ sql/
   06_ui.sql                  HTML renderers for the new regions (rw_ui_pkg)
   07_engage.sql              Reef Guardians, translations, Ask ReefWatch (rw_engage_pkg)
   08_demo_refresh.sql        daily job that keeps the demo report dates current
+  09_select_ai.sql           optional: Select AI profile for Ask ReefWatch (OCI Generative AI)
 apex/
   reefwatch_app.sql          the APEX application (10 pages), ready to import
   static/reefwatch.css       ReefWatch theme layer (embedded in the export)
@@ -197,8 +198,9 @@ scripts/
 3. Import `apex/reefwatch_app.sql` (App Builder > Import). See [apex/README.md](apex/README.md).
 4. Optional: switch on OCI Vision (one dynamic group, one policy, two ADMIN commands). See
    [docs/DEPLOY_OCI.md](docs/DEPLOY_OCI.md#switch-on-oci-vision). Without it, the rules engine still triages every report.
-5. Optional: let Ask ReefWatch use Oracle Select AI by creating a profile and setting
-   `rw_config.AI_PROFILE` to its name. Without it, the built-in answer engine replies.
+5. Optional: let Ask ReefWatch use OCI Generative AI (Select AI) for questions the built-in engine
+   doesn't cover: add the policy and grant described in `docs/DEPLOY_OCI.md`, then run
+   `sql/09_select_ai.sql`. Without it, the built-in answer engine replies.
 
 The SQL scripts were tested on Oracle Database 23ai Free: all objects compile, the seed loads, and the
 triggers and views return the expected results.

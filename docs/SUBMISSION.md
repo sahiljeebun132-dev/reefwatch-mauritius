@@ -118,8 +118,10 @@ Supports SDG 14 (Life Below Water), SDG 13 (Climate Action) and SDG 11 (Sustaina
   record. They see reports acted on, earn Reef points and badges, and their district competes each month.
 - **Can't people farm points with fake reports?** Rejected reports earn nothing, and most points come from
   photos, officer verification, resolved problems and cleanups, which a fake report never reaches.
-- **Is Ask ReefWatch a real AI?** It answers from live database queries, so it never makes up numbers. When an
-  Oracle Select AI profile is set, it uses Select AI to phrase answers; otherwise the built-in engine replies.
+- **Is Ask ReefWatch a real AI?** Both. Questions about the reefs' numbers are answered by live
+  database queries, so it never makes up figures. Anything else ("What can hotels do to protect the lagoon?")
+  goes to OCI Generative AI through Oracle Select AI, which can also query the ReefWatch summary views itself.
+  Off-topic questions are politely declined, and if the AI is unavailable the built-in help answer shows.
 - **What about people without data or smartphones?** It is a lightweight web app. A next step is WhatsApp or
   SMS reporting into the same database.
 - **Who pays for it?** It runs on Always Free for a pilot. At scale: Ministry or NGO budgets, hotel CSR

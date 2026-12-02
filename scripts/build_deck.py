@@ -175,7 +175,7 @@ footer(s, 2)
 s = prs.slides.add_slide(BLANK)
 bg(s, WHITE)
 box(s, 0, 0, 13.333, 7.5, fill=SAND)
-s.shapes.add_picture(os.path.join(IMG, "map_hotspots.png"), Inches(6.45), Inches(0.4), height=Inches(6.3))
+s.shapes.add_picture(os.path.join(IMG, "time_machine.png"), Inches(6.45), Inches(1.6), width=Inches(6.6))
 tag(s, 0.6, 0.5, "LIVE DEMO", fill=RED, w=1.75)
 text(s, 0.6, 1.1, 5.9, 1.4, "From a phone on the beach to a hotspot on the map",
      size=32, bold=True, colour=NAVY, spacing=1.0)
@@ -195,7 +195,7 @@ for i, (h, b) in enumerate(demo):
     r.font.name, r.font.size, r.font.bold, r.font.color.rgb = FONT, Pt(16), True, WHITE
     text(s, 1.3, y, 5.1, 0.95, [[(h + ". ", {"bold": True, "colour": NAVY}), (b, {"colour": GREY})]],
          size=16, spacing=1.08)
-text(s, 0.6, 6.55, 5.9, 0.4, "Map: 240 demo reports at 17 real Mauritian sites, red rings = hotspots.",
+text(s, 0.6, 6.55, 5.9, 0.4, "Reef Time Machine, live: real NOAA data, week of 14 Apr 2025, all 17 reefs at risk.",
      size=12, colour=GREY)
 footer(s, 3)
 

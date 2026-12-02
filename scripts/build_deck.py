@@ -136,7 +136,7 @@ text(s, 0.6, 0.45, 12, 0.5, "THE SOLUTION", size=16, colour=OCEAN, bold=True)
 text(s, 0.6, 0.85, 12.2, 1.0, "Every fisher, diver and beachgoer becomes a reef sensor",
      size=36, bold=True, colour=NAVY)
 steps = [
-    ("1", "Report", "in 30 seconds", "Photo + GPS from any phone. Bleaching %, sargassum cover, waste type or catch weight.", "fa-camera"),
+    ("1", "Report", "in 30 seconds", "Photo + GPS from any phone, in English, French or Kreol. Each report earns Reef points.", "fa-camera"),
     ("2", "Check", "with AI", "OCI Vision labels the photo, suggests a severity and flags photos that don't match.", ""),
     ("3", "Warn", "before bleaching", "NOAA satellite heat stress every 6 h, plus a live 0-100 Reef Health Score per site.", ""),
     ("4", "Act", "against the clock", "Severe reports alert the right team with a 24 or 72 h countdown until action.", ""),
@@ -168,7 +168,7 @@ for lbl, col, ww in [("Fishers", OCEAN, 1.15), ("Divers", TEAL, 1.05), ("Beachgo
                      ("NGOs", NAVY, 0.95), ("Ministry officers", RED, 1.95)]:
     tag(s, xx, 6.06, lbl, fill=col, w=ww)
     xx += ww + 0.15
-text(s, 9.0, 6.08, 3.8, 0.4, "Installs on any phone. No app store.", size=14, colour=GREY, align=PP_ALIGN.RIGHT)
+text(s, 9.0, 6.08, 3.8, 0.4, "English · Français · Kreol. No app store.", size=14, colour=GREY, align=PP_ALIGN.RIGHT)
 footer(s, 2)
 
 # ---------------------------------------------------------------- slide 3: live demo
@@ -181,9 +181,9 @@ text(s, 0.6, 1.1, 5.9, 1.4, "From a phone on the beach to a hotspot on the map",
      size=32, bold=True, colour=NAVY, spacing=1.0)
 demo = [
     ("Early warning", "Live NOAA data: the sea is warming 0.17 °C a week, about 14 weeks to the bleaching threshold."),
-    ("Report", "A teammate reports a severe problem right here, with GPS and a photo. The pin appears on the map."),
+    ("Report", "A teammate reports a severe problem here in Kreol, with GPS and a photo, and earns Reef points."),
     ("AI + alert", "OCI Vision tags the photo; a new alert lands on the officer console with its countdown."),
-    ("Respond", "The officer assigns a cleanup: the clock stops and the site's Reef Health Score updates."),
+    ("Respond", "The officer assigns a cleanup and the clock stops. Ask ReefWatch: \"How is Blue Bay doing?\""),
 ]
 for i, (h, b) in enumerate(demo):
     y = 2.75 + i * 0.98
@@ -233,7 +233,7 @@ text(s, 0.6, 0.45, 12, 0.5, "BUILT ON ORACLE · READY TO SCALE", size=16, colour
 text(s, 0.6, 0.85, 12.2, 0.9, "Low cost to run, and ready for a pilot now", size=36, bold=True, colour=NAVY)
 
 arch = [("Citizen's phone", ["Web app (PWA)", "GPS + camera"], TEAL),
-        ("Oracle APEX", ["Report form", "Map + heat map", "Dashboard", "Triage"], OCEAN),
+        ("Oracle APEX", ["Report form", "Map + dashboard", "Reef Guardians", "Ask ReefWatch"], OCEAN),
         ("Autonomous Database", ["Always Free on OCI", "Health score", "Alerts + jobs"], NAVY),
         ("OCI Vision + NOAA", ["AI photo triage", "Satellite heat stress"], CORAL)]
 for i, (h, b, c) in enumerate(arch):

@@ -47,12 +47,13 @@ verify identity; Always Free resources are not charged).
 ## Step 4. Load the database (tables, views and Mauritius data)
 
 1. Download the repo (green **Code** button > **Download ZIP** on GitHub) and unzip it.
-2. In APEX: **SQL Workshop > SQL Scripts > Upload**. Upload these five files:
+2. In APEX: **SQL Workshop > SQL Scripts > Upload**. Upload these six files:
    - `sql/01_schema.sql`
    - `sql/02_views.sql`
    - `sql/03_seed_data.sql`
    - `sql/05_features.sql` (NOAA early warning, Reef Health Score, AI triage, alerts, scheduler jobs)
    - `sql/06_ui.sql` (the HTML for the new regions)
+   - `sql/07_engage.sql` (Reef Guardians points and badges, English/French/Kreol texts, Ask ReefWatch)
 3. Run them **in that order**: click the run icon next to each script, then **Run Now**.
 4. After each run, open the results and check that **Errors = 0**.
    (On a first run, the clean-up block at the top of 01 finds nothing to drop, which is fine.)
@@ -91,6 +92,11 @@ map, report form and report list should open without logging in.
 - **Live demo idea:** during the pitch, a teammate submits a report from their phone at the venue
   (use **Use my location** + a photo of a plastic bottle). Refresh the map: the new pin appears.
   Then log in as `DEMO_OFFICER`, assign a cleanup, and show the response-time KPI.
+- **Fix a translation** without touching the app: `UPDATE rw_i18n SET kr = '...' WHERE msg_key = '...';`
+  The change shows on the next language switch or new session.
+- **Optional Select AI for Ask ReefWatch:** create a Select AI profile (DBMS_CLOUD_AI.CREATE_PROFILE with OCI
+  Generative AI), then `UPDATE rw_config SET config_value = '<profile name>' WHERE config_key = 'AI_PROFILE';`.
+  Leave it empty and the built-in answer engine replies.
 - **Export the app** (Guide, section 9) and push `apex/reefwatch_app.sql` to GitHub.
 
 ## Switch on OCI Vision

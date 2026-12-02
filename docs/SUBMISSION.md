@@ -10,15 +10,15 @@ Copy and paste these into the Island Innovation Challenge 2026 submission form. 
 - **Prototype (APEX on OCI):** https://g2d1f8394daf93d-reefwatch.adb.eu-frankfurt-1.oraclecloudapps.com/ords/r/reefwatch/reefwatch-mauritius/home
 - **Demo login for judges:** `DEMO_OFFICER` / [password]. Dashboard, map, report form and report list are public.
 
-## Short description (195 words)
+## Short description (187 words)
 
-ReefWatch Mauritius turns the people who see our lagoons every day, and the satellites above them, into one early-warning network for the reef. Fishers, divers and beachgoers report coral bleaching, illegal dumping, sargassum, pollution and fish catches from their phone in under 30 seconds, with a photo and GPS location.
+ReefWatch Mauritius turns the people who see our lagoons every day, and the satellites above them, into one early-warning network for the reef. Fishers, divers and beachgoers report coral bleaching, illegal dumping, sargassum, pollution and fish catches from their phone in 30 seconds, with a photo and GPS, in English, French or Kreol.
 
-Built with Oracle APEX on an Always Free Autonomous Database in OCI, ReefWatch links every report to the nearest of 17 monitored sites, maps it and flags hotspots. OCI Vision, called from inside the database, checks each photo, suggests a category and severity, and flags photos that don't match. Severe reports raise an alert for the right team with a 24 or 72 hour response countdown.
+Built with Oracle APEX on an Always Free Autonomous Database, ReefWatch links every report to the nearest of 17 sites, maps it and flags hotspots. OCI Vision, called from inside the database, checks each photo and suggests a category and severity. Severe reports alert the right team with a 24 or 72 hour response countdown.
 
-Every six hours the database pulls NOAA Coral Reef Watch satellite sea temperatures for Mauritius and warns how many weeks remain before the bleaching threshold. Satellite heat stress and citizen reports combine into a live 0 to 100 Reef Health Score for each site.
+Every six hours the database pulls NOAA satellite sea temperatures and warns how many weeks remain before bleaching. Satellite and citizen data combine into a live 0 to 100 Reef Health Score per site.
 
-A public dashboard measures hectares monitored, hotspots, response times, threats resolved and waste removed. ReefWatch supports SDG 14, costs almost nothing to run, and can scale from one village to the whole Republic of Mauritius.
+Reporters earn Reef points and badges on a public leaderboard, and anyone can ask ReefWatch questions in plain words. A public dashboard measures hectares monitored, hotspots, response times and waste removed. ReefWatch supports SDG 14, costs almost nothing to run, and can scale across Mauritius.
 
 ## Problem statement
 
@@ -35,7 +35,7 @@ GPS in 30 seconds. The database links each report to the nearest monitored site,
 hotspots. NGO and Ministry officers verify reports and log cleanups, surveys and patrols. A public dashboard
 tracks the results.
 
-Four features make it more than a reporting form:
+Seven features make it more than a reporting form:
 
 - **Bleaching early warning.** Every 6 hours the database downloads NOAA Coral Reef Watch satellite data for
   Mauritius (sea temperature, degree heating weeks, alert level), works out the warming trend and says how
@@ -46,6 +46,12 @@ Four features make it more than a reporting form:
   labels each photo, suggests a category and severity, and flags photos that don't match or are off topic.
 - **Auto-alerts with a response clock.** Severity 4 and 5 reports alert the right team with a 24 or 72 hour
   deadline and a live countdown on the officer console. The clock stops when an action is assigned.
+- **Reef Guardians.** Every report earns Reef points, with extra for photos, severe threats, verified reports,
+  resolved problems and cleanups. Five levels, 9 badges and a monthly district challenge keep people reporting.
+- **English, French and Kreol Morisien.** A globe menu switches the whole public app, and a first visit follows
+  the phone's language. All texts live in one table, so volunteers can improve translations without a developer.
+- **Ask ReefWatch.** A chat page answers plain questions ("How is Blue Bay doing?", "Is there a bleaching risk?")
+  from live data, in the chosen language. It uses Oracle Select AI when configured and a built-in engine otherwise.
 
 ## Innovation
 
@@ -57,6 +63,8 @@ Four features make it more than a reporting form:
   before bleaching becomes visible.
 - AI photo triage with OCI Vision runs inside Autonomous Database, so photos never leave Oracle Cloud.
 - Every severe report starts a public response clock, so the island can measure how fast it acts.
+- Gamification that rewards useful reports (photos, verified, severe), not just more reports.
+- The first reef app in Kreol Morisien, the language most fishers speak first.
 - Runs on OCI Always Free and installs on phones as a web app, so it can be rolled out to any coastal
   community with just a link.
 
@@ -71,6 +79,7 @@ Computed live in the app (`rw_kpi_v`):
 - **Waste and sargassum removed** (kg) and **volunteers mobilised**, logged per cleanup.
 - **Severe reports answered on time:** share of alerts acted on before their 24 or 72 hour deadline (91% in the demo).
 - **Reef Health Score per site** and the island average (69, Fair, in the demo), tracked month to month.
+- **Active citizen reporters (Reef Guardians):** 28 in the demo, with points and badges per reporter; pilot target 300.
 - **Weeks of warning before bleaching:** from NOAA data, currently about 14 weeks before the threshold is reached.
 
 Supports SDG 14 (Life Below Water), SDG 13 (Climate Action) and SDG 11 (Sustainable Communities).
@@ -90,7 +99,7 @@ Supports SDG 14 (Life Below Water), SDG 13 (Climate Action) and SDG 11 (Sustaina
 |---|---|---|---|
 | 0:00 to 1:15 | 1. Problem | Speaker 1 | Open with a picture: a fisher in Mahébourg sees white coral, a diver at Trou aux Biches sees plastic. Who do they tell? Nobody tracks it. Mention the 150 km reef, bleaching events, and the Wakashio spill. |
 | 1:15 to 2:30 | 2. Solution | Speaker 2 | ReefWatch: report in 30 seconds, see it on the map, flag hotspots, act, measure. Plus the sea itself: NOAA satellite early warning and a 0 to 100 Reef Health Score per site. |
-| 2:30 to 4:45 | 3. Live demo | Speaker 3 (phone) + Speaker 2 (laptop) | Open Reef Health: "the sea is warming 0.17 °C a week, about 14 weeks to the bleaching threshold". Submit a severity 5 report live from the phone (Use my location + photo). Log in as officer: a new alert appears with its countdown and the AI triage panel shows what OCI Vision saw in the photo. Assign a cleanup and the clock stops. |
+| 2:30 to 4:45 | 3. Live demo | Speaker 3 (phone) + Speaker 2 (laptop) | Open Reef Health: "the sea is warming 0.17 °C a week, about 14 weeks to the bleaching threshold". Submit a severity 5 report live from the phone (Use my location + photo). The thank-you message shows the Reef points and any new badge, and the reporter moves up on Reef Guardians. Switch the app to Kreol with the globe menu. Ask ReefWatch "How is Blue Bay doing?". Log in as officer: a new alert appears with its countdown and the AI triage panel shows what OCI Vision saw in the photo. Assign a cleanup and the clock stops. |
 | 4:45 to 6:00 | 4. Impact | Speaker 1 | The dashboard numbers: ha monitored, hotspots, response time down from 58 h to 15 h. Pilot targets. SDG 14. |
 | 6:00 to 7:00 | 5. Tech and next steps | Speaker 4 | APEX + Autonomous DB on Always Free, OCI Vision. Next steps: pilot with an NGO and one fishing village, then nationwide, Rodrigues and the outer islands. Close with the ask. |
 
@@ -105,8 +114,12 @@ Supports SDG 14 (Life Below Water), SDG 13 (Climate Action) and SDG 11 (Sustaina
   alerts: the 5 km "Southern Mauritius" virtual station, refreshed every 6 hours by a database job.
 - **How is the health score calculated?** 100 minus four capped penalties: threat pressure (40), reported
   bleaching (25), unanswered severe reports (15) and NOAA heat stress (20). The formula is shown on the page.
-- **Why would fishers use it?** Their catch log becomes their own record. They see reports acted on, and
-  NGOs can recognise top reporters.
+- **Why would fishers use it?** It is in Kreol, it takes 30 seconds, and their catch log becomes their own
+  record. They see reports acted on, earn Reef points and badges, and their district competes each month.
+- **Can't people farm points with fake reports?** Rejected reports earn nothing, and most points come from
+  photos, officer verification, resolved problems and cleanups, which a fake report never reaches.
+- **Is Ask ReefWatch a real AI?** It answers from live database queries, so it never makes up numbers. When an
+  Oracle Select AI profile is set, it uses Select AI to phrase answers; otherwise the built-in engine replies.
 - **What about people without data or smartphones?** It is a lightweight web app. A next step is WhatsApp or
   SMS reporting into the same database.
 - **Who pays for it?** It runs on Always Free for a pilot. At scale: Ministry or NGO budgets, hotel CSR

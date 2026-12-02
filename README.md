@@ -11,6 +11,10 @@ ReefWatch also watches the sea itself: it pulls NOAA satellite sea temperatures 
 hours and warns weeks ahead of a bleaching event, gives every site a live 0 to 100 Reef Health Score,
 checks each photo with OCI Vision, and starts a response clock the moment a severe report comes in.
 
+To keep people reporting, every report earns **Reef points and badges** on a public Reef Guardians
+leaderboard, the whole app switches between **English, French and Kreol Morisien**, and anyone can
+**ask ReefWatch a question** in plain words ("How is Blue Bay doing?") and get an answer from live data.
+
 > Middlesex University Mauritius x Oracle **Island Innovation Challenge 2026**
 > Tracks: Sustainability · Island Impact · Technology
 > Team: **Backprop Pirates**
@@ -61,6 +65,9 @@ ReefWatch turns those eyes on the water into structured, mapped data:
 | **Reef Health Score (0 to 100)** | Every site starts at 100 and loses points for recent threat reports (weighted by severity and fading over a month), the share of bleached coral reported, severe reports still waiting for action, and NOAA heat stress. Sites are graded Healthy, Fair, Stressed or Critical, with the change over 30 days. | One number per site that a minister, a hotel or a school can read in a second, and that tells officers where to go first. |
 | **AI photo triage** | Each photo goes to OCI Vision from inside the database (resource principal, no keys stored). The labels suggest a category and a severity, flag photos that don't match the chosen category, and spot off-topic photos such as selfies. A rules engine reads the measurements and the text as well. | Officers stop wasting time on wrong or joke reports, and serious ones are pushed up the queue. |
 | **Auto-alerts with a response clock** | A severity 4 or 5 threat report raises an alert for the right team (beach authority, coast guard, marine parks) with a 24 or 72 hour deadline. A live countdown runs on the officer console and stops when an action is assigned. | The island can measure and publish how fast it responds, which is the KPI that matters most to citizens. |
+| **Reef Guardians** | Every report earns Reef points: 10 for a report, plus extra for a photo, a severe threat, an officer verifying it, the problem being resolved and a cleanup. Reporters climb five levels (Hatchling to Reef Legend), unlock 9 badges, and their district competes in a monthly challenge. The thank-you message tells them their new total and any badge they just earned. | Citizen-science apps fail when people stop reporting. Points reward the reports officers actually need (photos, verified, severe), not just volume, and the district challenge turns it into community pride. |
+| **English, French and Kreol Morisien** | A globe menu switches the whole public app, including menus, forms, list values and answers. A first visit follows the browser's language. All texts sit in one table (`rw_i18n`), so a volunteer can fix a translation without touching the app. | Most fishers speak Kreol first. A form in their own language is the difference between a report and no report. |
+| **Ask ReefWatch** | A chat page that answers plain questions such as "How is Blue Bay doing?", "Where are the hotspots?" or "Is there a bleaching risk?" from live data, in the chosen language, with links to the right page. It uses Oracle Select AI when a profile is configured and a built-in answer engine otherwise, so it always works. | Anyone, from a minister to a school pupil, gets an answer in one sentence without learning a dashboard. |
 
 ## Innovation
 
@@ -108,6 +115,10 @@ Aligned with **SDG 14 Life Below Water**, SDG 11 Sustainable Cities and Communit
 | ![Early warning](docs/screenshots/06_early_warning.png) | ![Reef health](docs/screenshots/07_reef_health.png) |
 | **Alerts with response countdown** | **AI triage on a report** |
 | ![Alerts](docs/screenshots/08_alerts.png) | ![AI triage](docs/screenshots/09_ai_triage.png) |
+| **Reef Guardians leaderboard** | **Ask ReefWatch** |
+| ![Reef Guardians](docs/screenshots/10_guardians.png) | ![Ask ReefWatch](docs/screenshots/11_ask.png) |
+| **Report form in Kreol Morisien** | **Dashboard in French** |
+| ![Kreol](docs/screenshots/12_report_kreol.png) | ![French](docs/screenshots/13_home_french.png) |
 
 ## Architecture
 
@@ -145,6 +156,9 @@ Aligned with **SDG 14 Life Below Water**, SDG 11 Sustainable Cities and Communit
 | `rw_alerts` | Auto-alerts for severe reports and heat stress, with deadline, acknowledgement and response time |
 | `rw_ai_label_map` | Maps Vision labels (plastic, seaweed, coral...) to report categories |
 | `rw_config` | Settings such as the NOAA station and Vision endpoint (no secrets) |
+| `rw_i18n` | Every interface text in English, French and Kreol Morisien |
+| `rw_badges` | The 9 Reef Guardian badges and what unlocks them |
+| `rw_ask_log` | Questions asked to Ask ReefWatch, for improving answers |
 
 Triggers link each report to its nearest site and move it through the workflow
 (NEW → VERIFIED → ACTION_ASSIGNED → RESOLVED) as officers act.
@@ -159,8 +173,9 @@ sql/
   04_optional_oci_vision.sql earlier stand-alone Vision sample (superseded by 05)
   05_features.sql            NOAA early warning, health score, AI triage, alerts, jobs
   06_ui.sql                  HTML renderers for the new regions (rw_ui_pkg)
+  07_engage.sql              Reef Guardians, translations, Ask ReefWatch (rw_engage_pkg)
 apex/
-  reefwatch_app.sql          the APEX application (8 pages), ready to import
+  reefwatch_app.sql          the APEX application (10 pages), ready to import
   static/reefwatch.css       ReefWatch theme layer (embedded in the export)
   build/                     scripts that generated and customised the app
 docs/
@@ -177,10 +192,12 @@ scripts/
 
 1. Create an Always Free Autonomous Database and APEX workspace: [docs/DEPLOY_OCI.md](docs/DEPLOY_OCI.md).
 2. In APEX SQL Workshop, run `sql/01_schema.sql`, `sql/02_views.sql`, `sql/03_seed_data.sql`,
-   `sql/05_features.sql` and `sql/06_ui.sql`.
+   `sql/05_features.sql`, `sql/06_ui.sql` and `sql/07_engage.sql`.
 3. Import `apex/reefwatch_app.sql` (App Builder > Import). See [apex/README.md](apex/README.md).
 4. Optional: switch on OCI Vision (one dynamic group, one policy, two ADMIN commands). See
    [docs/DEPLOY_OCI.md](docs/DEPLOY_OCI.md#switch-on-oci-vision). Without it, the rules engine still triages every report.
+5. Optional: let Ask ReefWatch use Oracle Select AI by creating a profile and setting
+   `rw_config.AI_PROFILE` to its name. Without it, the built-in answer engine replies.
 
 The SQL scripts were tested on Oracle Database 23ai Free: all objects compile, the seed loads, and the
 triggers and views return the expected results.

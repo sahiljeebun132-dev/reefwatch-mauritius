@@ -872,16 +872,38 @@ CREATE OR REPLACE PACKAGE BODY rw_engage_pkg AS
   END builtin_answer;
 
   -- Select AI (OCI Generative AI). Dynamic SQL so the package compiles without DBMS_CLOUD_AI.
+  -- Only used for questions the built-in answers do not cover. First 'narrate' (the model writes
+  -- SQL over the ReefWatch views and explains the result), then 'chat' with a short reef brief.
+  FUNCTION ai_ok (p_ans IN CLOB) RETURN BOOLEAN IS
+  BEGIN
+    RETURN p_ans IS NOT NULL AND DBMS_LOB.GETLENGTH(p_ans) > 0
+       AND DBMS_LOB.SUBSTR(p_ans, 40, 1) NOT LIKE 'Sorry%'
+       AND UPPER(DBMS_LOB.SUBSTR(p_ans, 200, 1)) NOT LIKE '%ORA-%';
+  END ai_ok;
+
   FUNCTION select_ai (p_question IN VARCHAR2, p_profile IN VARCHAR2) RETURN CLOB IS
     l_ans    CLOB;
-    l_prompt VARCHAR2(2000) := p_question || CASE rw_lang
-                                 WHEN 'FR' THEN ' (Answer in French, in one or two sentences.)'
-                                 WHEN 'KR' THEN ' (Answer in Mauritian Creole, Kreol Morisien, in one or two sentences.)'
-                                 ELSE ' (Answer in one or two sentences.)' END;
+    l_lang   VARCHAR2(200) := CASE rw_lang
+                                 WHEN 'FR' THEN ' Answer in French'
+                                 WHEN 'KR' THEN ' Answer in Mauritian Creole (Kreol Morisien)'
+                                 ELSE ' Answer in English' END || ', in at most three short sentences.';
+    l_brief  VARCHAR2(1500) := 'You are Ask ReefWatch, the helper inside ReefWatch Mauritius, a public app where citizens, '
+      || 'fishers, divers and hotels report coral bleaching, pollution, oil spills and stranded turtles around Mauritius and Rodrigues, '
+      || 'and government officers verify reports and assign clean-ups. Coral heat stress comes from NOAA Coral Reef Watch. '
+      || 'For emergencies people should call 999 (police) or 114 (SAMU). Only answer questions about reefs, the ocean, '
+      || 'the environment of Mauritius or how to use ReefWatch; politely decline anything else. Never invent numbers.';
   BEGIN
-    EXECUTE IMMEDIATE 'BEGIN :a := DBMS_CLOUD_AI.GENERATE(prompt => :q, profile_name => :p, action => ''narrate''); END;'
-      USING OUT l_ans, IN l_prompt, IN p_profile;
-    RETURN l_ans;
+    BEGIN
+      EXECUTE IMMEDIATE 'BEGIN :a := DBMS_CLOUD_AI.GENERATE(prompt => :q, profile_name => :p, action => ''narrate''); END;'
+        USING OUT l_ans, IN p_question || l_lang, IN p_profile;
+    EXCEPTION WHEN OTHERS THEN l_ans := NULL;
+    END;
+    IF NOT ai_ok(l_ans) THEN
+      EXECUTE IMMEDIATE 'BEGIN :a := DBMS_CLOUD_AI.GENERATE(prompt => :q, profile_name => :p, action => ''chat''); END;'
+        USING OUT l_ans, IN l_brief || l_lang || ' Question: ' || p_question, IN p_profile;
+    END IF;
+    IF ai_ok(l_ans) THEN RETURN l_ans; END IF;
+    RETURN NULL;
   END select_ai;
 
   FUNCTION ask (p_question IN VARCHAR2) RETURN CLOB IS
@@ -909,21 +931,20 @@ CREATE OR REPLACE PACKAGE BODY rw_engage_pkg AS
       RETURN '<div class="rw-ask-a"><p>' || e(rw_t('ASK_LIMIT')) || '</p></div>';
     END IF;
 
-    IF l_profile IS NOT NULL THEN
+    -- built-in answers first: instant, exact, and they never depend on an outside service
+    l_ans := builtin_answer(l_q, l_intent);
+    IF l_intent = 'HELP' AND l_profile IS NOT NULL THEN
+      DECLARE
+        l_ai CLOB;
       BEGIN
-        l_ans := select_ai(l_q, l_profile);
-        IF l_ans IS NOT NULL AND DBMS_LOB.GETLENGTH(l_ans) > 0 AND l_ans NOT LIKE 'Sorry, unfortunately%' THEN
+        l_ai := select_ai(l_q, l_profile);
+        IF l_ai IS NOT NULL THEN
           l_src := 'SELECT_AI';
           l_intent := 'AI';
-          l_ans := REPLACE(e(DBMS_LOB.SUBSTR(l_ans, 3000, 1)), CHR(10), '<br>');
-        ELSE
-          l_ans := NULL;
+          l_ans := REPLACE(e(DBMS_LOB.SUBSTR(l_ai, 3000, 1)), CHR(10), '<br>');
         END IF;
-      EXCEPTION WHEN OTHERS THEN l_ans := NULL;
+      EXCEPTION WHEN OTHERS THEN NULL;   -- keep the built-in help answer
       END;
-    END IF;
-    IF l_ans IS NULL THEN
-      l_ans := builtin_answer(l_q, l_intent);
     END IF;
 
     INSERT INTO rw_ask_log (session_id, lang, question, intent, answer_source, answer)

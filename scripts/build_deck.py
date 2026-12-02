@@ -180,7 +180,7 @@ tag(s, 0.6, 0.5, "LIVE DEMO", fill=RED, w=1.75)
 text(s, 0.6, 1.1, 5.9, 1.4, "From a phone on the beach to a hotspot on the map",
      size=32, bold=True, colour=NAVY, spacing=1.0)
 demo = [
-    ("Early warning", "Live NOAA data: 14 weeks to the bleaching threshold. Tap the weakest reef: its endangered species, care plan and restoration plan."),
+    ("Time Machine", "Press Play: three years of real NOAA heat turn the reefs red, then look 12 weeks ahead. Tap the weakest reef: its species and restoration plan."),
     ("Report", "A teammate reports a severe problem here in Kreol, with GPS and a photo, and earns Reef points."),
     ("AI + alert", "OCI Vision tags the photo; a new alert lands on the officer console with its countdown."),
     ("Respond", "The officer assigns a cleanup and the clock stops. Ask ReefWatch: \"How is Blue Bay doing?\""),

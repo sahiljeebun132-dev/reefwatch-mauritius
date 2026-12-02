@@ -35,7 +35,7 @@ GPS in 30 seconds. The database links each report to the nearest monitored site,
 hotspots. NGO and Ministry officers verify reports and log cleanups, surveys and patrols. A public dashboard
 tracks the results.
 
-Eight features make it more than a reporting form:
+Nine features make it more than a reporting form:
 
 - **Bleaching early warning.** Every 6 hours the database downloads NOAA Coral Reef Watch satellite data for
   Mauritius (sea temperature, degree heating weeks, alert level), works out the warming trend and says how
@@ -45,6 +45,9 @@ Eight features make it more than a reporting form:
 - **Reef Life & Restoration.** For every site: the endangered animals seen there with their IUCN status, a care
   plan built from its main threat, score and heat stress, and a 5-step restoration plan. It also follows four real
   Mauritian coral restoration projects (UNDP, EcoMode, Reef Conservation) with milestones and sources.
+- **Reef Time Machine.** A map of Mauritius whose lagoon changes colour with three years of real NOAA sea
+  temperatures. Press Play to watch each reef turn red through the 2024 and 2025 bleaching events, with citizen
+  reports appearing where they were filed, then look 12 weeks ahead with a projection of which reefs are next.
 - **AI photo triage.** OCI Vision, called from PL/SQL with the database's resource principal (no keys stored),
   labels each photo, suggests a category and severity, and flags photos that don't match or are off topic.
 - **Auto-alerts with a response clock.** Severity 4 and 5 reports alert the right team with a 24 or 72 hour

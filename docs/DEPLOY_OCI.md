@@ -47,7 +47,7 @@ verify identity; Always Free resources are not charged).
 ## Step 4. Load the database (tables, views and Mauritius data)
 
 1. Download the repo (green **Code** button > **Download ZIP** on GitHub) and unzip it.
-2. In APEX: **SQL Workshop > SQL Scripts > Upload**. Upload these eight files:
+2. In APEX: **SQL Workshop > SQL Scripts > Upload**. Upload these nine files:
    - `sql/01_schema.sql`
    - `sql/02_views.sql`
    - `sql/03_seed_data.sql`
@@ -57,6 +57,8 @@ verify identity; Always Free resources are not charged).
    - `sql/08_demo_refresh.sql` (a job that moves the demo report dates forward every day, so the numbers stay fresh)
    - `sql/10_reef_life.sql` (endangered species, real restoration projects, care and restoration plans). The Reef Health
      cards link to this page, so `rw_ui_pkg` from 06 compiles fully once 10 has run; Oracle recompiles it automatically.
+   - `sql/11_time_machine.sql` (the island map, the home page hero and the Reef Time Machine, plus the map colours).
+     Then, for three years of heat history, run once in SQL Commands: `BEGIN rw_reef_pkg.refresh_heat_stress(1200); END;`
 3. Run them **in that order**: click the run icon next to each script, then **Run Now**.
 4. After each run, open the results and check that **Errors = 0**.
    (On a first run, the clean-up block at the top of 01 finds nothing to drop, which is fine.)

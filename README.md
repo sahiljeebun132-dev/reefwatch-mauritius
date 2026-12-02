@@ -64,6 +64,7 @@ ReefWatch turns those eyes on the water into structured, mapped data:
 | **Bleaching early warning** | The database downloads NOAA Coral Reef Watch's 5 km satellite data for Mauritius every 6 hours: sea temperature, the bleaching threshold (28.7 °C), degree heating weeks and the official alert level. It works out the warming trend and says how many weeks are left before the threshold. | Bleaching becomes visible weeks after the heat starts. NGOs and dive centres can plan surveys and cut other stresses before corals die, instead of finding out afterwards. Mauritius saw 14 to 18 degree heating weeks in 2016, 2019, 2024 and 2025. |
 | **Reef Health Score (0 to 100)** | Every site starts at 100 and loses points for recent threat reports (weighted by severity and fading over a month), the share of bleached coral reported, severe reports still waiting for action, and NOAA heat stress. Sites are graded Healthy, Fair, Stressed or Critical, with the change over 30 days. | One number per site that a minister, a hotel or a school can read in a second, and that tells officers where to go first. |
 | **Reef Life & Restoration** | For each site: the endangered and vulnerable animals seen there with their IUCN Red List status (hawksbill turtle CR; green turtle, humphead wrasse, whale shark, black teatfish EN; Acropora corals VU), a care plan built from the site's main threat, score, NOAA heat stress and protection status, and a 5-step restoration plan with a suggested first patch. It also tracks four real Mauritian coral restoration projects (UNDP/Adaptation Fund, EcoMode at Pointe aux Feuilles and Pointe d'Esny, Reef Conservation at Le Morne) with milestones and sources. | It turns a score into a to-do list: what lives here, what is hurting it, and how to bring it back, linked to the work already under way on the island. |
+| **Reef Time Machine** | A map of Mauritius whose lagoon changes colour with the real NOAA sea temperature, week by week, over the last three years. Press Play and watch each reef turn amber, orange and red as heat stress builds, with citizen bleaching reports flashing up where they were filed. "Hottest week" jumps to the peak of the 2024 or 2025 bleaching event, and "In 12 weeks" runs a projection (today's anomaly fading into the seasonal average) so officers can see which reefs are next. Each reef's risk combines heat stress with its Reef Health Score. | It makes heat stress something a minister or a fisher understands in five seconds: you watch the island heat up and the reefs go red, then see what is coming. |
 | **AI photo triage** | Each photo goes to OCI Vision from inside the database (resource principal, no keys stored). The labels suggest a category and a severity, flag photos that don't match the chosen category, and spot off-topic photos such as selfies. A rules engine reads the measurements and the text as well. | Officers stop wasting time on wrong or joke reports, and serious ones are pushed up the queue. |
 | **Auto-alerts with a response clock** | A severity 4 or 5 threat report raises an alert for the right team (beach authority, coast guard, marine parks) with a 24 or 72 hour deadline. A live countdown runs on the officer console and stops when an action is assigned. | The island can measure and publish how fast it responds, which is the KPI that matters most to citizens. |
 | **Reef Guardians** | Every report earns Reef points: 10 for a report, plus extra for a photo, a severe threat, an officer verifying it, the problem being resolved and a cleanup. Reporters climb five levels (Hatchling to Reef Legend), unlock 9 badges, and their district competes in a monthly challenge. The thank-you message tells them their new total and any badge they just earned. | Citizen-science apps fail when people stop reporting. Points reward the reports officers actually need (photos, verified, severe), not just volume, and the district challenge turns it into community pride. |
@@ -133,6 +134,7 @@ Aligned with **SDG 14 Life Below Water**, SDG 11 Sustainable Cities and Communit
   · Faceted report search
   · Impact dashboard + Reef Health page
   · Reef Life & Restoration: species, care plan, restoration plan, real projects
+  · Reef Time Machine: 3 years of NOAA heat stress, animated, plus a 12-week projection
   · Officer console: live alerts, countdowns, AI triage
         │  SQL / PL/SQL
         ▼
@@ -179,8 +181,9 @@ sql/
   08_demo_refresh.sql        daily job that keeps the demo report dates current
   09_select_ai.sql           optional: Select AI profile for Ask ReefWatch (OCI Generative AI)
   10_reef_life.sql           species (IUCN), restoration projects, care and restoration plans (rw_life_pkg)
+  11_time_machine.sql        island map, home hero and Reef Time Machine (rw_art_pkg), map colours
 apex/
-  reefwatch_app.sql          the APEX application (11 pages), ready to import
+  reefwatch_app.sql          the APEX application (12 pages), ready to import
   static/reefwatch.css       ReefWatch theme layer (embedded in the export)
   build/                     scripts that generated and customised the app
 docs/
@@ -197,8 +200,9 @@ scripts/
 
 1. Create an Always Free Autonomous Database and APEX workspace: [docs/DEPLOY_OCI.md](docs/DEPLOY_OCI.md).
 2. In APEX SQL Workshop, run `sql/01_schema.sql`, `sql/02_views.sql`, `sql/03_seed_data.sql`,
-   `sql/05_features.sql`, `sql/06_ui.sql`, `sql/07_engage.sql`, `sql/08_demo_refresh.sql` and
-   `sql/10_reef_life.sql`.
+   `sql/05_features.sql`, `sql/06_ui.sql`, `sql/07_engage.sql`, `sql/08_demo_refresh.sql`,
+   `sql/10_reef_life.sql` and `sql/11_time_machine.sql`. For three years of heat history, then run
+   `BEGIN rw_reef_pkg.refresh_heat_stress(1200); END;` once.
 3. Import `apex/reefwatch_app.sql` (App Builder > Import). See [apex/README.md](apex/README.md).
 4. Optional: switch on OCI Vision (one dynamic group, one policy, two ADMIN commands). See
    [docs/DEPLOY_OCI.md](docs/DEPLOY_OCI.md#switch-on-oci-vision). Without it, the rules engine still triages every report.

@@ -75,6 +75,7 @@ BEGIN
   t('NAV_GUARDIANS',  'Reef Guardians', 'Gardiens du récif', 'Gardien Resif');
   t('NAV_ASK',        'Ask ReefWatch', 'Demander à ReefWatch', 'Demann ReefWatch');
   t('NAV_OFFICER',    'Officer Console', 'Console des agents', 'Konsol bann ofisie');
+  t('MAP_CRITICAL',   'Critical hotspot', 'Point chaud critique', 'Landrwa an gran danze');
   t('NAV_SIGNIN',     'Officer sign in', 'Connexion agents', 'Konekte ofisie');
   -- home
   t('HOME_EYEBROW',   'Live from Mauritius''s lagoons', 'En direct des lagons de Maurice', 'An direk depi bann lagon Moris');

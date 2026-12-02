@@ -174,6 +174,7 @@ sql/
   05_features.sql            NOAA early warning, health score, AI triage, alerts, jobs
   06_ui.sql                  HTML renderers for the new regions (rw_ui_pkg)
   07_engage.sql              Reef Guardians, translations, Ask ReefWatch (rw_engage_pkg)
+  08_demo_refresh.sql        daily job that keeps the demo report dates current
 apex/
   reefwatch_app.sql          the APEX application (10 pages), ready to import
   static/reefwatch.css       ReefWatch theme layer (embedded in the export)
@@ -192,7 +193,7 @@ scripts/
 
 1. Create an Always Free Autonomous Database and APEX workspace: [docs/DEPLOY_OCI.md](docs/DEPLOY_OCI.md).
 2. In APEX SQL Workshop, run `sql/01_schema.sql`, `sql/02_views.sql`, `sql/03_seed_data.sql`,
-   `sql/05_features.sql`, `sql/06_ui.sql` and `sql/07_engage.sql`.
+   `sql/05_features.sql`, `sql/06_ui.sql`, `sql/07_engage.sql` and `sql/08_demo_refresh.sql`.
 3. Import `apex/reefwatch_app.sql` (App Builder > Import). See [apex/README.md](apex/README.md).
 4. Optional: switch on OCI Vision (one dynamic group, one policy, two ADMIN commands). See
    [docs/DEPLOY_OCI.md](docs/DEPLOY_OCI.md#switch-on-oci-vision). Without it, the rules engine still triages every report.

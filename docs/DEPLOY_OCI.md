@@ -47,13 +47,14 @@ verify identity; Always Free resources are not charged).
 ## Step 4. Load the database (tables, views and Mauritius data)
 
 1. Download the repo (green **Code** button > **Download ZIP** on GitHub) and unzip it.
-2. In APEX: **SQL Workshop > SQL Scripts > Upload**. Upload these six files:
+2. In APEX: **SQL Workshop > SQL Scripts > Upload**. Upload these seven files:
    - `sql/01_schema.sql`
    - `sql/02_views.sql`
    - `sql/03_seed_data.sql`
    - `sql/05_features.sql` (NOAA early warning, Reef Health Score, AI triage, alerts, scheduler jobs)
    - `sql/06_ui.sql` (the HTML for the new regions)
    - `sql/07_engage.sql` (Reef Guardians points and badges, English/French/Kreol texts, Ask ReefWatch)
+   - `sql/08_demo_refresh.sql` (a job that moves the demo report dates forward every day, so the numbers stay fresh)
 3. Run them **in that order**: click the run icon next to each script, then **Run Now**.
 4. After each run, open the results and check that **Errors = 0**.
    (On a first run, the clean-up block at the top of 01 finds nothing to drop, which is fine.)
@@ -87,8 +88,9 @@ map, report form and report list should open without logging in.
 - **Keep the database awake.** Always Free databases are **stopped after 7 days with no activity**.
   Open the app at least once a day between 3 and 5 December. If it was stopped, go to the database
   page and click **Start** (takes about a minute).
-- **Re-run `03_seed_data.sql`** on the morning of the pitch so "last 30 days" numbers look fresh.
-  (This also deletes any test reports, so do it before your live demo, not after.)
+- **Fresh numbers are automatic.** `08_demo_refresh.sql` moves the demo reports forward every day, so
+  "last 7 / 30 days" never empties out. Reports sent through the app are not touched. For a real pilot,
+  switch it off: `UPDATE rw_config SET config_value = 'N' WHERE config_key = 'DEMO_REFRESH';`
 - **Live demo idea:** during the pitch, a teammate submits a report from their phone at the venue
   (use **Use my location** + a photo of a plastic bottle). Refresh the map: the new pin appears.
   Then log in as `DEMO_OFFICER`, assign a cleanup, and show the response-time KPI.

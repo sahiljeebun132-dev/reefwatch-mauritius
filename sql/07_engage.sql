@@ -885,7 +885,6 @@ CREATE OR REPLACE PACKAGE BODY rw_engage_pkg AS
     l_ans    CLOB;
     l_lang   VARCHAR2(200) := CASE rw_lang
                                  WHEN 'FR' THEN ' Answer in French'
-                                 WHEN 'KR' THEN ' Answer in Mauritian Creole (Kreol Morisien)'
                                  ELSE ' Answer in English' END || ', in at most three short sentences.';
     l_brief  VARCHAR2(1500) := 'You are Ask ReefWatch, the helper inside ReefWatch Mauritius, a public app where citizens, '
       || 'fishers, divers and hotels report coral bleaching, pollution, oil spills and stranded turtles around Mauritius and Rodrigues, '
@@ -933,7 +932,8 @@ CREATE OR REPLACE PACKAGE BODY rw_engage_pkg AS
 
     -- built-in answers first: instant, exact, and they never depend on an outside service
     l_ans := builtin_answer(l_q, l_intent);
-    IF l_intent = 'HELP' AND l_profile IS NOT NULL THEN
+    -- not for Kreol: the model's Kreol Morisien was not good enough in testing (2 Dec 2026)
+    IF l_intent = 'HELP' AND l_profile IS NOT NULL AND rw_lang <> 'KR' THEN
       DECLARE
         l_ai CLOB;
       BEGIN

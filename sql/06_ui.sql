@@ -132,7 +132,7 @@ CREATE OR REPLACE PACKAGE BODY rw_ui_pkg AS
         p('<li><span class="fa fa-sun-o" aria-hidden="true"></span> ' || r.avg_bleaching_60d || '% average bleaching seen</li>');
       END IF;
       p('<li><span class="fa fa-crosshairs" aria-hidden="true"></span> Main threat: ' || e(r.main_threat) || '</li>');
-      p('</ul></div>');
+      p('</ul><a class="rw-hs-life" href="' || rw_life_pkg.site_url(r.site_id) || '">Species, care plan and restoration <span class="fa fa-arrow-right" aria-hidden="true"></span></a></div>');
     END LOOP;
     p('</div>');
     RETURN l_out;

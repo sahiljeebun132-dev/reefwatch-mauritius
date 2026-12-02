@@ -391,3 +391,78 @@ body { background: var(--ut-body-background-color); }
 .t-Region:has(.a-MapRegion) .t-Region-body > * { position: relative; z-index: 1; }
 @keyframes rw-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .t-Region:has(.a-MapRegion) .t-Region-body::before { animation-duration: 3s; } }
+
+/* ---------------------------------------------------------------- Reef Life & Restoration (page 11) */
+.rw-life-pick { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; margin: 0 0 1.1rem; }
+.rw-life-pick > span { font-weight: 650; color: var(--rw-ink); margin-right: .25rem; }
+.rw-life-chip { --rw-c: #2A9D8F; display: inline-flex; align-items: center; gap: .4rem; padding: .35rem .7rem; border-radius: 999px;
+  border: 1px solid #DDE8EC; background: #fff; color: var(--rw-ink); text-decoration: none; font-size: .86rem; }
+.rw-life-chip i { width: .6rem; height: .6rem; border-radius: 50%; background: var(--rw-c); }
+.rw-life-chip b { font-weight: 700; color: var(--rw-c); }
+.rw-life-chip:hover { border-color: var(--rw-c); }
+.rw-life-chip.is-on { background: var(--rw-deep); color: #fff; border-color: var(--rw-deep); }
+.rw-life-chip.is-on b { color: #fff; }
+.rw-life-site { --rw-p: 50; --rw-c: #2A9D8F; background: #fff; border: 1px solid #E2ECEF; border-top: 6px solid var(--rw-c);
+  border-radius: 16px; padding: 1.2rem 1.4rem; margin-bottom: 1.6rem; }
+.rw-life-head { display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem; }
+.rw-life-head h2 { margin: 0; font-size: 1.5rem; color: var(--rw-ink); }
+.rw-life-head p { margin: .1rem 0 .3rem; color: #4A6572; }
+.rw-life-grade { display: inline-block; padding: .2rem .6rem; border-radius: 999px; font-size: .82rem; font-weight: 600;
+  background: color-mix(in srgb, var(--rw-c) 14%, #fff); color: var(--rw-ink); }
+.rw-life-cols { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1rem; }
+@media (max-width: 860px) { .rw-life-cols { grid-template-columns: 1fr; } }
+.rw-life-card { background: var(--rw-sand); border-radius: 12px; padding: 1rem 1.1rem; }
+.rw-life-card h3 { margin: 0 0 .7rem; font-size: 1.05rem; color: var(--rw-ink); }
+.rw-life-card h3 .fa { color: var(--rw-ocean); margin-right: .3rem; }
+.rw-life-care { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.rw-life-care li { display: grid; grid-template-columns: 1.4rem 1fr; gap: .5rem; line-height: 1.45; font-size: .92rem; }
+.rw-life-care li > .fa { color: var(--rw-ocean); margin-top: .2rem; text-align: center; }
+.rw-life-care li.is-bad > .fa { color: var(--rw-coral); }
+.rw-life-care li.is-warn > .fa { color: #E07A1F; }
+.rw-life-care li.is-good > .fa { color: #2A9D8F; }
+.rw-life-sp { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.rw-life-sp li { display: flex; gap: .6rem; align-items: flex-start; background: #fff; border-radius: 10px; padding: .55rem .65rem; }
+.rw-life-sp i { color: #4A6572; font-size: .85rem; }
+.rw-life-sp small { display: block; color: #4A6572; font-size: .8rem; margin-top: .1rem; }
+.rw-life-note { font-size: .78rem; color: #5B7480; margin: .7rem 0 0; }
+.rw-iucn { flex: 0 0 auto; display: inline-grid; place-items: center; min-width: 2.2rem; height: 2.2rem; border-radius: 50%;
+  font-weight: 800; font-size: .78rem; color: #fff; background: #6C8C99; }
+.rw-iucn--cr { background: #C1121F; } .rw-iucn--en { background: #E85D04; } .rw-iucn--vu { background: #F4A261; color: #3A2400; }
+.rw-iucn--nt { background: #8AB17D; } .rw-iucn--lc { background: #2A9D8F; }
+.rw-life-plan { margin-top: 1rem; background: #F2F8F9; }
+.rw-life-plan-lead { margin: 0 0 .8rem; }
+.rw-life-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .7rem; }
+.rw-life-steps li { display: flex; gap: .6rem; background: #fff; border-radius: 10px; padding: .7rem; border: 1px solid #E2ECEF; }
+.rw-life-steps li > b { flex: 0 0 auto; width: 1.8rem; height: 1.8rem; border-radius: 50%; display: grid; place-items: center; background: var(--rw-ocean); color: #fff; }
+.rw-life-steps li strong { color: var(--rw-ink); }
+.rw-life-steps li span { color: var(--rw-ocean); font-size: .8rem; font-weight: 600; display: block; }
+.rw-life-steps li p { margin: .25rem 0 0; font-size: .85rem; color: #34505C; line-height: 1.4; }
+.rw-life-steps li.is-skip { opacity: .55; }
+.rw-life-h2 { font-size: 1.3rem; color: var(--rw-ink); margin: 1.6rem 0 .8rem; }
+.rw-life-h2 .fa { color: var(--rw-ocean); margin-right: .35rem; }
+.rw-life-projects, .rw-life-guide { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1rem; }
+.rw-life-proj, .rw-life-spc { background: #fff; border: 1px solid #E2ECEF; border-radius: 14px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .4rem; }
+.rw-life-proj.is-here { border-color: var(--rw-ocean); box-shadow: 0 0 0 3px color-mix(in srgb, var(--rw-ocean) 18%, transparent); }
+.rw-life-proj h3, .rw-life-spc h3 { margin: 0; font-size: 1rem; color: var(--rw-ink); line-height: 1.3; }
+.rw-life-place { font-size: .8rem; font-weight: 600; color: var(--rw-ocean); }
+.rw-life-org { margin: 0; font-size: .85rem; color: #4A6572; }
+.rw-life-headline { margin: 0; font-weight: 600; color: var(--rw-deep); }
+.rw-life-method, .rw-life-small { margin: 0; font-size: .85rem; color: #34505C; line-height: 1.4; }
+.rw-life-small { font-size: .78rem; color: #5B7480; }
+.rw-life-bar { height: 8px; border-radius: 999px; background: #E6EEF1; overflow: hidden; }
+.rw-life-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--rw-ocean), var(--rw-lagoon)); }
+.rw-life-proj small { color: #5B7480; font-size: .78rem; }
+.rw-life-ms { list-style: none; margin: .2rem 0; padding: 0; display: grid; gap: .3rem; font-size: .86rem; }
+.rw-life-ms li { color: #4A6572; } .rw-life-ms li .fa { color: #9AB0B9; margin-right: .2rem; }
+.rw-life-ms li.is-done { color: var(--rw-ink); } .rw-life-ms li.is-done .fa { color: #2A9D8F; }
+.rw-life-src { margin-top: auto; font-size: .82rem; font-weight: 600; color: var(--rw-ocean); }
+.rw-life-spc-head { display: flex; gap: .7rem; align-items: center; }
+.rw-life-spc-head > div { flex: 1; }
+.rw-life-spc-head i { color: #4A6572; font-size: .85rem; }
+.rw-life-spc-ico { width: 2.4rem; height: 2.4rem; border-radius: 12px; display: grid; place-items: center; background: #E7F4F5; color: var(--rw-ocean); }
+.rw-life-status { margin: 0; font-size: .82rem; font-weight: 600; color: #4A6572; }
+.rw-life-spc dl { margin: .2rem 0 0; font-size: .86rem; line-height: 1.4; }
+.rw-life-spc dt { font-weight: 700; color: var(--rw-ink); margin-top: .35rem; }
+.rw-life-spc dd { margin: 0; color: #34505C; }
+.rw-hs-life { display: inline-block; margin-top: .5rem; font-size: .84rem; font-weight: 600; color: var(--rw-ocean); text-decoration: none; }
+.rw-hs-life:hover { text-decoration: underline; }

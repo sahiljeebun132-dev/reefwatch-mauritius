@@ -105,7 +105,7 @@ wwv_imp_workspace.create_flow(
 ,p_substitution_string_01=>'APP_NAME'
 ,p_substitution_value_01=>'ReefWatch Mauritius'
 ,p_file_prefix=>nvl(wwv_flow_application_install.get_static_app_file_prefix,'')
-,p_files_version=>1796196672
+,p_files_version=>1796198830
 ,p_version_scn=>'2389282'
 ,p_print_server_type=>'NATIVE'
 ,p_file_storage=>'DB'
@@ -279,7 +279,18 @@ wwv_flow_imp_shared.create_list_item(
 ,p_list_item_link_target=>'#'
 ,p_list_item_icon=>'fa-user'
 ,p_list_text_02=>'has-username'
+,p_list_item_disp_cond_type=>'USER_IS_NOT_PUBLIC_USER'
 ,p_list_item_current_type=>'TARGET_PAGE'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(9100000000009101)
+,p_list_item_display_sequence=>25
+,p_list_item_link_text=>'&RW_T_NAV_SIGNIN.'
+,p_static_id=>'officer-sign-in'
+,p_list_item_link_target=>'f?p=&APP_ID.:OFFICER:&APP_SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-sign-in'
+,p_list_item_disp_cond_type=>'USER_IS_PUBLIC_USER'
+,p_list_item_current_type=>'NEVER'
 );
 wwv_flow_imp_shared.create_list_item(
  p_id=>wwv_flow_imp.id(8579412602176947)
@@ -1491,6 +1502,11 @@ wwv_flow_imp_shared.create_flow_item(
 wwv_flow_imp_shared.create_flow_item(
  p_id=>wwv_flow_imp.id(9100000000003074)
 ,p_name=>'RW_T_NAV_OFFICER'
+,p_protection_level=>'I'
+);
+wwv_flow_imp_shared.create_flow_item(
+ p_id=>wwv_flow_imp.id(9100000000009102)
+,p_name=>'RW_T_NAV_SIGNIN'
 ,p_protection_level=>'I'
 );
 wwv_flow_imp_shared.create_flow_item(
@@ -3062,7 +3078,7 @@ wwv_flow_imp_page.create_page_plug(
   'display_chart_for_top_n_values', '10',
   'show_charts', 'Y',
   'show_current_facets', 'E',
-  'show_total_row_count', 'Y')).to_clob
+  'show_total_row_count', 'N')).to_clob
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(8505802491176727)

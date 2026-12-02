@@ -75,6 +75,7 @@ BEGIN
   t('NAV_GUARDIANS',  'Reef Guardians', 'Gardiens du récif', 'Gardien Resif');
   t('NAV_ASK',        'Ask ReefWatch', 'Demander à ReefWatch', 'Demann ReefWatch');
   t('NAV_OFFICER',    'Officer Console', 'Console des agents', 'Konsol bann ofisie');
+  t('NAV_SIGNIN',     'Officer sign in', 'Connexion agents', 'Konekte ofisie');
   -- home
   t('HOME_EYEBROW',   'Live from Mauritius''s lagoons', 'En direct des lagons de Maurice', 'An direk depi bann lagon Moris');
   t('HOME_TITLE',     'Every reef report, on one map.', 'Chaque signalement, sur une seule carte.', 'Tou rapor lor resif, lor enn sel kart.');
@@ -218,9 +219,9 @@ BEGIN
   t('ASK_LIMIT',      'You have asked a lot of questions. Please come back a bit later.', 'Vous avez posé beaucoup de questions. Revenez un peu plus tard.', 'Ou finn poz boukou kestion. Revini enn ti moman apre.');
   t('ASK_EMPTY',      'Type a question first.', 'Écrivez d''abord une question.', 'Ekrir enn kestion avan.');
   t('ASK_OPEN',       'Open', 'Ouvrir', 'Ouver');
-  t('ASK_A_HELP',     'I can answer questions about hotspots, reef health, sea temperature and bleaching, alerts, cleanups, report numbers, any monitored site and the Reef Guardians. Try one of the suggestions below.',
-                      'Je peux répondre sur les points chauds, la santé des récifs, la température de la mer et le blanchissement, les alertes, les nettoyages, le nombre de signalements, chaque site suivi et les gardiens du récif. Essayez une des suggestions.',
-                      'Mo kapav reponn lor landrwa an danze, lasante resif, tanperatir lamer ek blansisman, lalerte, netwayaz, kantite rapor, sak landrwa ek bann Gardien Resif. Esey enn bann kestion anba.');
+  t('ASK_A_HELP',     'I can answer questions about hotspots, reef health, sea temperature and bleaching, whether a beach is safe, what to do about a spill, alerts, response times by district, cleanups and volunteering, any monitored site, the Reef Guardians, and your own report ("report 241"). Try one of the suggestions below.',
+                      'Je peux répondre sur les points chauds, la santé des récifs, la température de la mer et le blanchissement, la sécurité d''une plage, que faire en cas de pollution, les alertes, les délais par district, les nettoyages et le bénévolat, chaque site suivi, les gardiens du récif et votre propre signalement (« signalement 241 »). Essayez une des suggestions.',
+                      'Mo kapav reponn lor landrwa an danze, lasante resif, tanperatir lamer ek blansisman, si enn laplaz sekirite, ki pou fer kan ena polision, lalerte, letan repons par distrik, netwayaz ek volontarya, sak landrwa, bann Gardien Resif, ek ou prop rapor ("rapor 241"). Esey enn bann kestion anba.');
   t('ASK_A_HOTSPOT',  '<b>%0</b> (%1) needs help most: hotspot score %2 from %3 threat reports in 30 days, mostly %4. Next on the list: %5.',
                       '<b>%0</b> (%1) a le plus besoin d''aide : score %2 pour %3 menaces signalées en 30 jours, surtout %4. Ensuite : %5.',
                       '<b>%0</b> (%1) bizin led plis: skor %2 avek %3 rapor menas dan 30 zour, sirtou %4. Apre: %5.');
@@ -247,6 +248,42 @@ BEGIN
                       '<b>%0</b> (%1) a un score de santé de <b>%2/100</b> (%3, %4). %5 menaces signalées en 90 jours ; menace principale : %6. Niveau d''alerte : %7.',
                       '<b>%0</b> (%1) ena enn skor lasante <b>%2/100</b> (%3, %4). %5 rapor menas dan 90 zour; pli gro menas: %6. Nivo lalerte: %7.');
   t('ASK_NONE',       'none', 'aucune', 'nanie');
+  -- report tracking, safety, emergencies, volunteering, districts, people
+  t('GUARD_REF',      'Your report number is #%0. Ask ReefWatch "report %0" at any time to follow it.',
+                      'Votre numéro de signalement est le #%0. Demandez « signalement %0 » à ReefWatch pour le suivre.',
+                      'Ou nimero rapor se #%0. Dimann ReefWatch "rapor %0" pou swiv li.');
+  t('STATUS_NEW',             'New, waiting to be checked', 'Nouveau, en attente de vérification', 'Nouvo, pe atann verifikasion');
+  t('STATUS_VERIFIED',        'Verified by an officer', 'Vérifié par un agent', 'Verifie par enn ofisie');
+  t('STATUS_ACTION_ASSIGNED', 'A response team is on it', 'Une équipe est en route', 'Enn lekip pe okip li');
+  t('STATUS_RESOLVED',        'Resolved', 'Résolu', 'Rezoud');
+  t('STATUS_REJECTED',        'Not accepted', 'Non retenu', 'Pa finn aksepte');
+  t('ASK_A_STATUS',   'Report <b>#%0</b> (%1 at %2, sent %3): <b>%4</b>. %5',
+                      'Signalement <b>#%0</b> (%1 à %2, envoyé le %3) : <b>%4</b>. %5',
+                      'Rapor <b>#%0</b> (%1 dan %2, avoye %3): <b>%4</b>. %5');
+  t('ASK_A_STATUS_ACT', 'The first action came %0 hours after the report.', 'La première action est arrivée %0 heures après le signalement.', 'Premie aksion finn vini %0 erdtan apre rapor la.');
+  t('ASK_A_STATUS_NONE','I cannot find report #%0. Check the number in your thank-you message.', 'Je ne trouve pas le signalement #%0. Vérifiez le numéro dans votre message de confirmation.', 'Mo pa trouv rapor #%0. Get nimero la dan ou mesaz mersi.');
+  t('ASK_A_SAFE_SITE','<b>%0</b>: %1 open pollution, sargassum or dumping reports in the last 7 days. %2',
+                      '<b>%0</b> : %1 signalements de pollution, sargasses ou déchets encore ouverts sur 7 jours. %2',
+                      '<b>%0</b>: %1 rapor polision, sargas ouswa fatra ki ankor ouver dan 7 zour. %2');
+  t('ASK_SAFE_OK',    'Nothing recent has been reported there.', 'Rien de récent n''a été signalé.', 'Nanie resan pa finn rapor la.');
+  t('ASK_SAFE_CARE',  'Take care, and look at the latest reports before swimming.', 'Soyez prudent et consultez les derniers signalements avant de vous baigner.', 'Fer atansion, get bann dernie rapor avan ou al beny.');
+  t('ASK_A_SAFE_LIST','Open pollution, sargassum or dumping reports in the last 7 days: %0.', 'Signalements de pollution, sargasses ou déchets ouverts sur 7 jours : %0.', 'Rapor polision, sargas ouswa fatra ouver dan 7 zour: %0.');
+  t('ASK_SAFE_NOTE',  'ReefWatch shows citizen reports, not official water tests: always follow lifeguards and official signs.',
+                      'ReefWatch montre des signalements citoyens, pas des analyses officielles : suivez toujours les maîtres-nageurs et la signalisation.',
+                      'ReefWatch montre rapor sitwayen, pa test ofisiel dilo: touletan swiv bann maitre-nazer ek pano ofisiel.');
+  t('ASK_A_EMERGENCY','If you see an oil or chemical spill, or a stranded turtle or dolphin: stay out of the water, do not touch it, and keep people and pets away. Report it here with a photo and severity 5: the right response team gets an alert straight away. If someone is in danger, call <b>999</b> (police) or <b>114</b> (SAMU).',
+                      'Si vous voyez une marée noire, un produit chimique, ou une tortue ou un dauphin échoué : sortez de l''eau, ne touchez à rien et éloignez les gens et les animaux. Signalez-le ici avec une photo et la gravité 5 : l''équipe concernée est alertée tout de suite. Si quelqu''un est en danger, appelez le <b>999</b> (police) ou le <b>114</b> (SAMU).',
+                      'Si ou trouv lwil ouswa prodwi chimik dan lamer, ouswa enn torti ouswa dofin ki finn sware: sorti dan dilo, pa tous li, ek tini dimoun ek zanimo lwin. Rapor li isi avek enn foto ek gravite 5: bon lekip gagn enn lalerte tousuit. Si enn dimoun an danze, apel <b>999</b> (lapolis) ouswa <b>114</b> (SAMU).');
+  t('ASK_A_VOLUNTEER','Cleanups are needed most at %0. Every report that leads to a cleanup earns 15 Reef points, and NGO teams use ReefWatch to send cleanup crews where they are needed most.',
+                      'Les nettoyages sont les plus urgents à %0. Chaque signalement qui mène à un nettoyage rapporte 15 points Récif, et les équipes d''ONG organisent les nettoyages.',
+                      'Netwayaz pli irzan dan %0. Sak rapor ki amenn enn netwayaz gagn 15 pwin Resif, ek bann lekip ONG organiz netwayaz.');
+  t('ASK_A_DISTRICT', 'Average time from report to first action, last 90 days: %0. Slowest: <b>%1</b>.',
+                      'Délai moyen entre signalement et première action, sur 90 jours : %0. Le plus lent : <b>%1</b>.',
+                      'Letan mwayen ant rapor ek premie aksion, dan 90 zour: %0. Pli lant: <b>%1</b>.');
+  t('ASK_A_PEOPLE',   '<b>%0</b> people sent reports in the last 90 days: %1.',
+                      '<b>%0</b> personnes ont envoyé des signalements sur 90 jours : %1.',
+                      '<b>%0</b> dimoun finn avoy rapor dan 90 zour: %1.');
+  t('ASK_H',          'h', 'h', 'h');
 END;
 /
 
@@ -457,12 +494,16 @@ CREATE OR REPLACE PACKAGE BODY rw_engage_pkg AS
   FUNCTION points_message (p_report_id IN NUMBER, p_reporter_id IN NUMBER) RETURN VARCHAR2 IS
     l_pts   NUMBER;
     l_msg   VARCHAR2(1000);
+    l_ref   VARCHAR2(400);
   BEGIN
+    IF p_report_id IS NOT NULL THEN
+      l_ref := fmt(rw_t('GUARD_REF'), p_report_id) || ' ';
+    END IF;
     IF p_reporter_id IS NULL THEN
-      RETURN rw_t('GUARD_NICK_HINT');
+      RETURN l_ref || rw_t('GUARD_NICK_HINT');
     END IF;
     SELECT MAX(points) INTO l_pts FROM rw_report_points_v WHERE report_id = p_report_id;
-    IF l_pts IS NULL THEN RETURN NULL; END IF;
+    IF l_pts IS NULL THEN RETURN RTRIM(l_ref); END IF;
     FOR g IN (SELECT points, level_no FROM rw_guardians_v WHERE reporter_id = p_reporter_id) LOOP
       l_msg := fmt(rw_t('GUARD_EARNED'), l_pts, num(g.points), level_name(g.level_no));
     END LOOP;
@@ -480,7 +521,7 @@ CREATE OR REPLACE PACKAGE BODY rw_engage_pkg AS
        ORDER BY b.sort_order) LOOP
       l_msg := l_msg || ' ' || fmt(rw_t('GUARD_NEWBADGE'), rw_t('BADGE_' || b.badge_code));
     END LOOP;
-    RETURN l_msg;
+    RETURN l_ref || l_msg;
   END points_message;
 
   ------------------------------------------------------------------------------
@@ -640,6 +681,12 @@ CREATE OR REPLACE PACKAGE BODY rw_engage_pkg AS
     RETURN NULL;
   END site_in;
 
+  -- a report number in the question: "report 241", "#241", "rapor 241", "signalement no 241"
+  FUNCTION report_no (p_q IN VARCHAR2) RETURN NUMBER IS
+  BEGIN
+    RETURN TO_NUMBER(REGEXP_SUBSTR(p_q, '(report|rapor|signalement|status|statut|#)( *(no|number|numero|nimero|n))? *#? *([0-9]{1,7}) ', 1, 1, NULL, 4));
+  END report_no;
+
   FUNCTION intent_of (p_question IN VARCHAR2) RETURN VARCHAR2 IS
     q      VARCHAR2(1000) := norm(p_question);
     TYPE t_tab IS TABLE OF VARCHAR2(400) INDEX BY VARCHAR2(30);
@@ -648,17 +695,23 @@ CREATE OR REPLACE PACKAGE BODY rw_engage_pkg AS
     l_max  NUMBER := 0;
     l_n    NUMBER;
   BEGIN
+    IF report_no(q) IS NOT NULL THEN RETURN 'STATUS'; END IF;
+    IF hits(q, ' spill|maree noire|lwil|oil |chemical|chimique|emergenc|urgence|irzans|stranded|echoue|sware|injured|blesse|turtle|tortue|torti|dolphin|dauphin|dofin|whale|baleine') > 0 THEN RETURN 'EMERGENCY'; END IF;
+    IF hits(q, ' safe|swim|baign|beny|securi|sekirite') > 0 THEN RETURN 'SAFETY'; END IF;
     IF site_in(q) IS NOT NULL THEN RETURN 'SITE'; END IF;
     -- checked in this order; the most matches wins, earlier wins a tie
     w('ALERTS')    := 'alert|overdue|deadline|late|retard|reta |sla|response time|delai';
     w('GUARDIANS') := 'guardian|gardien|leader|top report|best report|meilleur|meyer|points|pwin|champion|classement|klasman';
-    w('CLEANUP')   := 'clean|waste|rubbish|garbage|volunteer|nettoy|dechet|benevol|fatra|netwayaz|volonter|kg';
+    w('DISTRICT')  := 'district|distrik|region|slowest|fastest|plus lent|plus rapide|pli lant|pli vit|respond';
+    w('VOLUNTEER') := 'volunteer|benevol|volonter|join|help out|aider|participer|partisipe|how can i help|komye mo kapav ed|kouma mo kapav ed';
+    w('CLEANUP')   := 'clean|waste|rubbish|garbage|nettoy|dechet|fatra|netwayaz|kg';
     w('HOTSPOT')   := 'hotspot|need help|needs help|most help|worst|danger|danze|priorit|attention|point chaud|points chauds|besoin|bizin led|pli mal|threat|menace|menas';
     w('HEAT')      := 'temperat|tanperatir|warm|heat|chaud|chaleur|lasaler| so |hot |noaa|dhw|degree|celsius|sea |mer |lamer';
     w('BLEACH')    := 'bleach|blanchi|blansi';
     w('HEALTH')    := 'health|sante|lasante|score|healthy|doing|condition|etat|state';
+    w('PEOPLE')    := 'fisher|pecheur|peser|diver|plongeur|plonzer|people|gens|dimoun|users|utilisateur|who report|qui signale|beachgoer|citizen|citoyen|sitwayen';
     w('COUNT')     := 'how many|combien|konbien|number of|nombre|count|week|semaine|semenn|month|mois|mwa|today|aujourd|zordi|report';
-    FOR k IN (SELECT column_value k FROM TABLE(apex_t_varchar2('ALERTS', 'GUARDIANS', 'CLEANUP', 'HOTSPOT', 'HEAT', 'BLEACH', 'HEALTH', 'COUNT'))) LOOP
+    FOR k IN (SELECT column_value k FROM TABLE(apex_t_varchar2('ALERTS', 'DISTRICT', 'GUARDIANS', 'VOLUNTEER', 'CLEANUP', 'HOTSPOT', 'HEAT', 'BLEACH', 'HEALTH', 'PEOPLE', 'COUNT'))) LOOP
       l_n := hits(q, w(k.k));
       IF l_n > l_max THEN l_max := l_n; l_best := k.k; END IF;
     END LOOP;
@@ -685,6 +738,8 @@ CREATE OR REPLACE PACKAGE BODY rw_engage_pkg AS
     l_out  VARCHAR2(8000);
     l_list VARCHAR2(4000);
     l_site NUMBER;
+    l_no   NUMBER;
+    l_slow VARCHAR2(400);
   BEGIN
     p_intent := intent_of(p_question);
     CASE p_intent
@@ -749,6 +804,66 @@ CREATE OR REPLACE PACKAGE BODY rw_engage_pkg AS
                || '<b>' || e(g.display_name) || '</b> (' || num(g.points) || ' ' || e(LOWER(rw_t('GUARD_POINTS'))) || ', ' || e(level_name(g.level_no)) || ')';
       END LOOP;
       l_out := fmt(rw_t('ASK_A_GUARDIANS'), l_list) || link(9, rw_t('NAV_GUARDIANS'));
+    WHEN 'STATUS' THEN
+      l_no := report_no(q);
+      FOR r IN (SELECT * FROM rw_reports_v WHERE report_id = l_no) LOOP
+        l_out := fmt(rw_t('ASK_A_STATUS'), r.report_id, e(type_label(r.type_name)), e(NVL(r.site_name, '-')),
+                     TO_CHAR(r.reported_at, 'DD/MM/YYYY'), e(rw_t('STATUS_' || r.status, r.status)),
+                     CASE WHEN r.response_hours IS NOT NULL THEN fmt(rw_t('ASK_A_STATUS_ACT'), n1(r.response_hours)) END)
+              || link(4, rw_t('NAV_BROWSE'));
+      END LOOP;
+      l_out := NVL(l_out, fmt(rw_t('ASK_A_STATUS_NONE'), l_no));
+    WHEN 'SAFETY' THEN
+      l_site := site_in(q);
+      IF l_site IS NOT NULL THEN
+        FOR s IN (SELECT st.site_name,
+                         (SELECT COUNT(*) FROM rw_reports r
+                           WHERE r.site_id = st.site_id AND r.type_code IN ('POLLUTION', 'SARGASSUM', 'ILLEGAL_DUMPING')
+                             AND r.status NOT IN ('RESOLVED', 'REJECTED')
+                             AND r.reported_at >= SYSTIMESTAMP - INTERVAL '7' DAY) n
+                    FROM rw_sites st WHERE st.site_id = l_site) LOOP
+          l_out := fmt(rw_t('ASK_A_SAFE_SITE'), e(s.site_name), s.n, rw_t(CASE WHEN s.n = 0 THEN 'ASK_SAFE_OK' ELSE 'ASK_SAFE_CARE' END));
+        END LOOP;
+      ELSE
+        FOR s IN (SELECT st.site_name, COUNT(*) n FROM rw_reports r JOIN rw_sites st ON st.site_id = r.site_id
+                   WHERE r.type_code IN ('POLLUTION', 'SARGASSUM', 'ILLEGAL_DUMPING') AND r.status NOT IN ('RESOLVED', 'REJECTED')
+                     AND r.reported_at >= SYSTIMESTAMP - INTERVAL '7' DAY
+                   GROUP BY st.site_name ORDER BY n DESC, st.site_name FETCH FIRST 5 ROWS ONLY) LOOP
+          l_list := l_list || CASE WHEN l_list IS NOT NULL THEN ', ' END || e(s.site_name) || ' (' || s.n || ')';
+        END LOOP;
+        l_out := fmt(rw_t('ASK_A_SAFE_LIST'), NVL(l_list, rw_t('ASK_NONE')));
+      END IF;
+      l_out := l_out || ' <small>' || e(rw_t('ASK_SAFE_NOTE')) || '</small>' || link(3, rw_t('NAV_MAP'));
+    WHEN 'EMERGENCY' THEN
+      l_out := rw_t('ASK_A_EMERGENCY') || link(2, rw_t('NAV_REPORT'));
+    WHEN 'VOLUNTEER' THEN
+      FOR s IN (SELECT st.site_name, COUNT(*) n FROM rw_reports r JOIN rw_sites st ON st.site_id = r.site_id
+                 WHERE r.type_code IN ('ILLEGAL_DUMPING', 'SARGASSUM') AND r.status NOT IN ('RESOLVED', 'REJECTED')
+                   AND r.reported_at >= SYSTIMESTAMP - INTERVAL '30' DAY
+                 GROUP BY st.site_name ORDER BY n DESC, st.site_name FETCH FIRST 3 ROWS ONLY) LOOP
+        l_list := l_list || CASE WHEN l_list IS NOT NULL THEN ', ' END || '<b>' || e(s.site_name) || '</b> (' || s.n || ')';
+      END LOOP;
+      l_out := fmt(rw_t('ASK_A_VOLUNTEER'), NVL(l_list, rw_t('ASK_NONE'))) || link(9, rw_t('NAV_GUARDIANS'));
+    WHEN 'DISTRICT' THEN
+      FOR d IN (SELECT district, ROUND(AVG(response_hours)) h FROM rw_reports_v
+                 WHERE response_hours IS NOT NULL AND district IS NOT NULL AND reported_at >= SYSTIMESTAMP - INTERVAL '90' DAY
+                 GROUP BY district ORDER BY h, district) LOOP
+        l_list := l_list || CASE WHEN l_list IS NOT NULL THEN ', ' END || e(d.district) || ' ' || d.h || ' ' || rw_t('ASK_H');
+        l_slow := e(d.district) || ' (' || d.h || ' ' || rw_t('ASK_H') || ')';
+      END LOOP;
+      l_out := fmt(rw_t('ASK_A_DISTRICT'), NVL(l_list, rw_t('ASK_NONE')), NVL(l_slow, '-')) || link(6, rw_t('NAV_HOTSPOTS'));
+    WHEN 'PEOPLE' THEN
+      FOR c IN (SELECT COUNT(DISTINCT reporter_id) n,
+                       COUNT(DISTINCT CASE reporter_role WHEN 'FISHER' THEN reporter_id END) f,
+                       COUNT(DISTINCT CASE reporter_role WHEN 'DIVER' THEN reporter_id END) d,
+                       COUNT(DISTINCT CASE reporter_role WHEN 'BEACHGOER' THEN reporter_id END) b,
+                       COUNT(DISTINCT CASE reporter_role WHEN 'NGO' THEN reporter_id END) g
+                  FROM rw_reports_v WHERE reporter_role <> 'OFFICER' AND reported_at >= SYSTIMESTAMP - INTERVAL '90' DAY) LOOP
+        l_out := fmt(rw_t('ASK_A_PEOPLE'), c.n,
+                     e(rw_t('ROLE_FISHER')) || ' ' || c.f || ', ' || e(rw_t('ROLE_DIVER')) || ' ' || c.d || ', '
+                     || e(rw_t('ROLE_BEACHGOER')) || ' ' || c.b || ', ' || e(rw_t('ROLE_NGO')) || ' ' || c.g)
+              || link(9, rw_t('NAV_GUARDIANS'));
+      END LOOP;
     ELSE
       l_out := e(rw_t('ASK_A_HELP'));
     END CASE;

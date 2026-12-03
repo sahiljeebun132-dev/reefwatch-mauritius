@@ -144,9 +144,9 @@ sdg(s, 5.4, 4.62, 11, "Sustainable Communities", RGBColor(0xE5, 0x9A, 0x2B), w=2
 # team card (placeholders to fill)
 box(s, 0.6, 5.45, 7.4, 1.5, fill=CARD)
 text(s, 0.8, 5.52, 7.0, 1.4,
-     [[("Team Backprop Pirates  ·  ", {"bold": True, "size": 15}), ("[INSTITUTION NAME]", {"size": 15, "color": CORAL})],
-      [("[Name 1] – Team leader, [role]     [Name 2] – [role]", {"size": 13, "space": 6})],
-      [("[Name 3] – [role]     [Name 4] – [role]", {"size": 13, "space": 3})]],
+     [[("Team Backprop Pirates  ·  ", {"bold": True, "size": 15}), ("Middlesex University Mauritius", {"size": 15, "color": OCEAN})],
+      [("Biraj Jeebun", {"bold": True, "size": 13, "space": 6}), (" – Team leader, backend developer     ", {"size": 13}), ("Ayush Mani Tripathi", {"bold": True, "size": 13}), (" – Frontend developer", {"size": 13})],
+      [("Asmi Patil", {"bold": True, "size": 13, "space": 3}), (" – Research expert     ", {"size": 13}), ("Rajeev Doobay Dookee", {"bold": True, "size": 13}), (" – Pitch and presentation developer", {"size": 13})]],
      size=13)
 pic(s, "home.jpg", 8.35, 0.95, w=4.4)
 pic(s, "lagoon.jpg", 8.35, 3.15, w=4.4)

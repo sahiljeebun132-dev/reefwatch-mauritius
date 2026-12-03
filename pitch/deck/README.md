@@ -17,11 +17,14 @@ The same five beats work as the structure of the pitch video.
 
 ## Rebuild
 
+Needs Node with Playwright + Chromium, and Python with `python-pptx` and `Pillow` (`pip install python-pptx Pillow`).
+`render.js` clears `out/` first and stops on any error, so a failed render never mixes old and new slides.
+
 ```bash
 cd pitch/deck
 node render.js 2                      # needs Playwright + Chromium; writes out/slide1..5.png at 3840x2160
 python3 -c "from PIL import Image; [Image.open(f'out/slide{i}.png').convert('RGB').save(f'out/slide{i}.jpg', quality=90, subsampling=0) for i in range(1,6)]"
-python3 build_pptx.py ../ReefWatch_Pitch.pptx   # needs python-pptx
+python3 build_pptx.py ../ReefWatch_Pitch.pptx   # writes the .pptx and the matching .pdf
 ```
 
 Fonts load from Google Fonts; for offline rendering put a `fonts_local.css` with local `@font-face` rules next to

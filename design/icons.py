@@ -103,6 +103,7 @@ def css():
            "  background-color: currentColor; -webkit-mask: var(--rw-i) center / contain no-repeat; mask: var(--rw-i) center / contain no-repeat; font-family: inherit !important; }"]
     for k in sorted(I):
         out.append(f".fa-{k} {{ --rw-i: {uri(I[k])}; }}")
+    out.append(f":root {{ --rw-i-trophy: {uri(I['trophy'])}; }}")
     return "\n".join(out) + "\n"
 
 if __name__ == '__main__':

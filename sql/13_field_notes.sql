@@ -179,7 +179,7 @@ CREATE OR REPLACE PACKAGE BODY rw_notes_pkg AS
 
   -- 3. reports per month: stacked hatched columns, one swatch per category
   FUNCTION month_chart RETURN CLOB IS
-    l CLOB; mx NUMBER := 1; col PLS_INTEGER := 0; y NUMBER; hgt NUMBER; x NUMBER; tot NUMBER;
+    l CLOB; lb VARCHAR2(4000); mx NUMBER := 1; col PLS_INTEGER := 0; y NUMBER; hgt NUMBER; x NUMBER; tot NUMBER;
     c_h CONSTANT NUMBER := 150;
     PROCEDURE a (p VARCHAR2) IS BEGIN l := l || p; END;
   BEGIN
@@ -205,10 +205,10 @@ CREATE OR REPLACE PACKAGE BODY rw_notes_pkg AS
         y := y - hgt;
         a('<rect x="' || n(x) || '" y="' || n(y) || '" width="54" height="' || n(hgt) || '" fill="url(#fm-' || e(r.type_code) || ')" class="rw-fn-seg"/>');
       END LOOP;
-      a('<text x="' || n(x + 27) || '" y="' || n(y - 7) || '" class="rw-fn-val">' || i(tot) || '</text>');
-      a('<text x="' || n(x + 27) || '" y="180" class="rw-fn-x">' || e(mon(mth.month_start)) || '</text>');
+      lb := lb || '<text x="' || n(x + 27) || '" y="' || n(y - 7) || '" class="rw-fn-val">' || i(tot) || '</text>'
+               || '<text x="' || n(x + 27) || '" y="180" class="rw-fn-x">' || e(mon(mth.month_start)) || '</text>';
     END LOOP;
-    a('</g></svg>');
+    a('</g>' || lb || '</svg>');
     a('<ul class="rw-fn-key">');
     FOR t IN (SELECT type_code, type_name, map_colour FROM rw_report_types ORDER BY type_code) LOOP
       a('<li style="--c:' || e(t.map_colour) || '">' || e(rw_t('TYPE_' || t.type_code, t.type_name)) || '</li>');

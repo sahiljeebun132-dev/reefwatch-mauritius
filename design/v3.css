@@ -148,3 +148,14 @@
   .t-Body-content { overflow-x: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .rw-live-dot { animation: none !important; } }
+
+/* ---------- 7. Guardians: ink portraits and stamped badges instead of coloured discs ---------- */
+.rw-gd-av { background: var(--rw-paper-2) !important; color: var(--rw-c, var(--rw-ocean)) !important; border: 2px solid var(--rw-ink);
+  border-radius: 52% 48% 55% 45% / 50% 56% 44% 50% !important; font-family: var(--rw-serif) !important; font-style: italic; font-weight: 700; }
+.rw-gd-pod--1 .rw-gd-av--lg { box-shadow: 3px 3px 0 var(--rw-sun) !important; }
+.rw-gd-badge { background: transparent !important; border: 1.5px solid currentColor; border-radius: 3px !important; }
+.rw-gd-medal { background: var(--rw-ink) !important; color: var(--rw-paper) !important; }
+.rw-gd-bars .is-lead .rw-gd-bar-l::before { content: "" !important; display: inline-block; width: 1em; height: 1em; vertical-align: -.15em;
+  background: var(--rw-sun); -webkit-mask: var(--rw-dodo) center / contain no-repeat; mask: var(--rw-dodo) center / contain no-repeat; }
+.rw-gd-bars { --rw-dodo: var(--rw-i-trophy); }
+.t-TreeNav .a-TreeView-node .fa { font-size: 20px !important; }

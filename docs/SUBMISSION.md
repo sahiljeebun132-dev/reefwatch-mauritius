@@ -10,7 +10,7 @@ Copy and paste these into the Island Innovation Challenge 2026 submission form. 
 - **Prototype (APEX on OCI):** https://g2d1f8394daf93d-reefwatch.adb.eu-frankfurt-1.oraclecloudapps.com/ords/r/reefwatch/reefwatch-mauritius/home
 - **Demo login for judges:** `DEMO_OFFICER` / [password]. Dashboard, map, report form and report list are public.
 
-## Short description (187 words)
+## Short description (under 200 words)
 
 ReefWatch Mauritius turns the people who see our lagoons every day, and the satellites above them, into one early-warning network for the reef. Fishers, divers and beachgoers report coral bleaching, illegal dumping, sargassum, pollution and fish catches from their phone in 30 seconds, with a photo and GPS, in English, French or Kreol.
 
@@ -18,7 +18,7 @@ Built with Oracle APEX on an Always Free Autonomous Database, ReefWatch links ev
 
 Every six hours the database pulls NOAA satellite sea temperatures and warns how many weeks remain before bleaching. Satellite and citizen data combine into a live 0 to 100 Reef Health Score per site.
 
-Reporters earn Reef points and badges on a public leaderboard, and anyone can ask ReefWatch questions in plain words. A public dashboard measures hectares monitored, hotspots, response times and waste removed. ReefWatch supports SDG 14, costs almost nothing to run, and can scale across Mauritius.
+Reporters earn Reef points and badges on a public leaderboard, and anyone can ask ReefWatch questions in plain words (free-form AI answers in English and French). A public dashboard measures hectares monitored, hotspots, response times and waste removed. ReefWatch supports SDG 14, costs almost nothing to run, and can scale across Mauritius.
 
 ## Problem statement
 
@@ -64,7 +64,28 @@ Nine features make it more than a reporting form:
 - **English, French and Kreol Morisien.** A globe menu switches the whole public app, and a first visit follows
   the phone's language. All texts live in one table, so volunteers can improve translations without a developer.
 - **Ask ReefWatch.** A chat page answers plain questions ("How is Blue Bay doing?", "Is there a bleaching risk?")
-  from live data, in the chosen language. It uses Oracle Select AI when configured and a built-in engine otherwise.
+  from live data, in English, French or Kreol. Free-form questions go to Oracle Select AI (OCI Generative AI)
+  in English and French only; the AI can only query summary views, never the reporter tables. A built-in engine answers otherwise.
+
+## How we used Oracle
+
+Everything in ReefWatch runs on Oracle Cloud Infrastructure. There is no separate app server.
+
+| Oracle piece | What it does in ReefWatch |
+|---|---|
+| **Oracle APEX 26.2 + ORDS** | The whole app: 14 pages, a map of 17 monitored sites (reefs and marine parks), the report form with camera upload and GPS, faceted search, and an interactive grid for officers. Served by ORDS. |
+| **Autonomous Database 26ai (Always Free, Frankfurt)** | Stores every report, site, alert and NOAA reading. The main logic is in PL/SQL packages (for example `rw_reef_pkg` for NOAA, health scores, Vision and alerts, `rw_today_pkg` for Lagoon Today, `rw_engage_pkg` for Guardians, languages and Ask ReefWatch), with triggers and a few standalone procedures. Reef Health Scores are computed live from reports and NOAA data when a page asks for them. A trigger links each report to the nearest site. |
+| **DBMS_SCHEDULER** | Jobs that run on their own: `RW_NOAA_REFRESH` every 6 hours, `RW_AI_QUEUE` every 2 minutes, and `RW_DEMO_DATES` every 3 hours to keep the demo dates current. |
+| **APEX_WEB_SERVICE** | Downloads NOAA Coral Reef Watch satellite sea temperatures and heat stress for Mauritius. |
+| **OCI Vision** (via `DBMS_CLOUD.SEND_REQUEST`) | The database sends each new photo to OCI Vision, stores the labels and matches them to the report category, flagging photos that don't match. A rules engine in PL/SQL suggests the severity from the report itself. |
+| **OCI Generative AI** (via Select AI / `DBMS_CLOUD_AI`) | Answers free-form English and French questions on Ask ReefWatch. The AI profile can only query aggregate summary views, not the report or reporter tables, so it cannot look up reporter names or contacts. Questions about the reefs' numbers are answered by the built-in engine from live queries; Kreol questions use the built-in engine only. |
+| **OCI IAM resource principal** | The database calls Vision and Generative AI with its own identity (dynamic group + policy), so no API keys are stored anywhere. |
+
+**One report through Oracle:** a fisher taps Report → APEX saves the photo and GPS and a trigger links the
+nearest site → within 2 minutes `RW_AI_QUEUE` sends the photo to OCI Vision → a severity 5 report opens an alert
+with a 24 hour countdown on the officer grid (72 hours for severity 4) → every 6 hours NOAA data feeds each
+site's Reef Health Score → Lagoon Today warns about that reef the next morning (Careful, or Avoid when reports
+pile up or the score is low), suggests a reef that is fine, and anyone can share the bulletin on WhatsApp.
 
 ## Innovation
 
@@ -108,13 +129,15 @@ Supports SDG 14 (Life Below Water), SDG 13 (Climate Action) and SDG 11 (Sustaina
 
 # 7-minute pitch script (5 slides)
 
-| Time | Slide | Who | What to say |
-|---|---|---|---|
-| 0:00 to 1:15 | 1. Problem | Speaker 1 | Open with a picture: a fisher in Mahébourg sees white coral, a diver at Trou aux Biches sees plastic. Who do they tell? Nobody tracks it. Mention the 150 km reef, bleaching events, and the Wakashio spill. |
-| 1:15 to 2:30 | 2. Solution | Speaker 2 | ReefWatch: report in 30 seconds, see it on the map, flag hotspots, act, measure. Plus the sea itself: NOAA satellite early warning and a 0 to 100 Reef Health Score per site. |
-| 2:30 to 4:45 | 3. Live demo | Speaker 3 (phone) + Speaker 2 (laptop) | Open Reef Health: "the sea is warming 0.17 °C a week, about 14 weeks to the bleaching threshold". Tap "Species, care plan and restoration" on the weakest reef: the endangered animals there, its care plan and its restoration plan, next to the real projects already growing corals in Mauritius. Submit a severity 5 report live from the phone (Use my location + photo). The thank-you message shows the Reef points and any new badge, and the reporter moves up on Reef Guardians. Switch the app to Kreol with the globe menu. Ask ReefWatch "How is Blue Bay doing?". Log in as officer: a new alert appears with its countdown and the AI triage panel shows what OCI Vision saw in the photo. Assign a cleanup and the clock stops. |
-| 4:45 to 6:00 | 4. Impact | Speaker 1 | The dashboard numbers: ha monitored, hotspots, response time down from 58 h to 15 h. Pilot targets. SDG 14. |
-| 6:00 to 7:00 | 5. Tech and next steps | Speaker 4 | APEX + Autonomous DB on Always Free, OCI Vision. Next steps: pilot with an NGO and one fishing village, then nationwide, Rodrigues and the outer islands. Close with the ask. |
+Follows the deck in `pitch/ReefWatch_Pitch.pptx`; the full talk track is in its speaker notes (`pitch/deck/notes.json`).
+
+| Time | Slide | What to say |
+|---|---|---|
+| 0:00 to 1:15 | 1. The problem | 150 km of fringing reef protects the coast, feeds fishers and brings tourists. April 2025: NOAA measured 17.2 degree heating weeks around Mauritius (Alert Level 4, severe bleaching). The 2020 Wakashio spill. Daily damage: sewage, dumping, sargassum, illegal nets. The people who see it first only have a phone call or a WhatsApp group; nothing is mapped or answered. |
+| 1:15 to 2:30 | 2. The app: Check, Report, Warn, Act | Check: Lagoon Today gives every reef a daily Go, Careful or Avoid, and users share it to WhatsApp. Report: photo and GPS in 30 seconds in English, French or Kreol, with Reef Guardian points. Warn: NOAA sea heat every 6 hours, a 0 to 100 score per reef, weeks left before the bleaching line. Act: an AI-checked triage queue and a countdown on severe reports. Runs in any phone browser. |
+| 2:30 to 4:15 | 3. How we used Oracle | APEX 26.2 (14 pages, served by ORDS) on one Autonomous Database 26ai, Always Free. Logic in PL/SQL packages and triggers. DBMS_SCHEDULER runs NOAA every 6 hours and the AI queue every 2 minutes. The database calls OCI Vision and OCI Generative AI (Select AI) with a resource principal, so no API keys anywhere. No app server. |
+| 4:15 to 5:45 | 4. One report through Oracle | Follow a bleaching report: APEX saves it, a trigger links the nearest reef, RW_AI_QUEUE sends the photo to Vision, a severity 5 report opens a 24 h countdown (72 h for severity 4), NOAA feeds the score, Lagoon Today warns about the reef next morning and anyone can share it. Select AI answers English and French questions and can only query summary views, never the reporter tables. Live demo here if the Wi-Fi allows. |
+| 5:45 to 7:00 | 5. Live today, cost, plan, ask | Scan the QR code. 17 sites scored, 3 languages, 3 jobs running on their own, zero servers. Always Free plus pay-per-call AI, so it costs almost nothing. Plan: pilot in Mahebourg and Blue Bay in early 2027, then a Ministry dashboard and WhatsApp reporting, then the whole island and Rodrigues. Ask: help us pilot with one coastal community and one NGO. |
 
 **Have a backup:** record a 60-second screen video of the demo in case the venue Wi-Fi fails.
 
@@ -133,8 +156,8 @@ Supports SDG 14 (Life Below Water), SDG 13 (Climate Action) and SDG 11 (Sustaina
   photos, officer verification, resolved problems and cleanups, which a fake report never reaches.
 - **Is Ask ReefWatch a real AI?** Both. Questions about the reefs' numbers are answered by live
   database queries, so it never makes up figures. Anything else ("What can hotels do to protect the lagoon?")
-  goes to OCI Generative AI through Oracle Select AI, which can also query the ReefWatch summary views itself.
-  Off-topic questions are politely declined, and if the AI is unavailable the built-in help answer shows.
+  goes to OCI Generative AI through Oracle Select AI, in English or French. It can query the ReefWatch summary views
+  itself, but not the report or reporter tables. Kreol questions use the built-in engine. Off-topic questions are politely declined, and if the AI is unavailable the built-in help answer shows.
 - **Where do the species and restoration data come from?** Species status is from the IUCN Red List. The four
   restoration projects are real (UNDP/Adaptation Fund, EcoMode, Reef Conservation) and each card links to its
   source. Sightings per reef are demo data in this prototype; in a pilot they come from ReefWatch reports and

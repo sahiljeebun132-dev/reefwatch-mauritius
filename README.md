@@ -197,7 +197,8 @@ docs/
   APEX_BUILD_GUIDE.md        how to build every page of the app
   SUBMISSION.md              200-word description and submission text
 pitch/
-  ReefWatch_Pitch.pptx       5-slide pitch deck
+  ReefWatch_Pitch.pptx       5-slide pitch deck (also .pdf), with speaker notes
+  deck/                      the deck source: one HTML page, screenshots, talk track, build scripts
 scripts/
   generate_seed.py           regenerates the seed data
 ```

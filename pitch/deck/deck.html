@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ReefWatch pitch</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Caveat:wght@500;700&display=swap">
+<link rel="stylesheet" href="fonts_local.css"><!-- optional offline copy -->
+<script src="rough.js"></script>
+<style>
+:root{
+  --paper:#F3EADA; --paper2:#FBF6EC; --ink:#0B1F2A; --ink2:#3B4A52; --ocean:#0E7C86; --deep:#023047;
+  --coral:#C8372D; --sun:#D9952B; --go:#2A8C6A; --line:#CBBB9F; --margin:#D98A7E;
+  --serif:'Fraunces',Georgia,serif; --sans:'IBM Plex Sans',Arial,sans-serif; --mono:'IBM Plex Mono',monospace; --hand:'Caveat',cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#777;font-family:var(--sans);color:var(--ink)}
+.slide{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--paper);margin:0 auto 40px}
+/* paper grain + faint ruled lines + notebook margin */
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 47px, rgba(14,124,134,.07) 47px 48px),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .28  0 0 0 0 .18  0 0 0 .16 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");}
+.slide::after{content:"";position:absolute;top:0;bottom:0;left:118px;width:2px;background:var(--margin);opacity:.55;z-index:0}
+.slide > *{z-index:1}
+.ov{position:absolute;inset:0;z-index:5;pointer-events:none}
+.pg{position:absolute;left:150px;right:90px;top:70px;bottom:60px}
+.kicker{font-family:var(--mono);font-weight:600;font-size:22px;letter-spacing:.16em;text-transform:uppercase;color:var(--ocean)}
+.kicker b{color:var(--coral);font-weight:600}
+h1{font-family:var(--serif);font-weight:700;font-size:76px;line-height:1.02;letter-spacing:-.02em;margin-top:18px;font-variation-settings:"opsz" 144}
+h1 em{font-style:italic;font-weight:500;color:var(--ocean)}
+h2{font-family:var(--serif);font-weight:650;font-size:34px;line-height:1.1;letter-spacing:-.01em}
+p{font-size:25px;line-height:1.42;color:var(--ink2)}
+.hand{font-family:var(--hand);font-weight:700;color:var(--coral);line-height:1}
+.mono{font-family:var(--mono)}
+.foot{position:absolute;left:150px;right:90px;bottom:26px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:16px;letter-spacing:.08em;color:#8A7B63;text-transform:uppercase}
+/* taped screenshot */
+.shot{position:absolute;background:#fff;padding:10px;border:1.5px solid var(--ink);box-shadow:6px 7px 0 rgba(11,31,42,.18)}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+.tape{position:absolute;width:150px;height:38px;background:rgba(236,222,178,.82);border-left:2px dashed rgba(0,0,0,.06);border-right:2px dashed rgba(0,0,0,.06);z-index:3}
+.cap{font-family:var(--hand);font-size:34px;color:var(--ink);position:absolute;font-weight:500}
+/* stamp */
+.stamp{display:inline-block;font-family:var(--mono);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--c,var(--coral));
+  border:3px solid currentColor;box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 5px currentColor;padding:10px 18px;transform:rotate(-4deg);font-size:24px;opacity:.92}
+.num{display:inline-grid;place-items:center;width:52px;height:52px;font-family:var(--serif);font-weight:700;font-size:30px;color:var(--ink)}
+code,.code{font-family:var(--mono);font-size:.82em;background:rgba(14,124,134,.10);padding:1px 7px;border-radius:2px;color:var(--deep)}
+</style>
+</head>
+<body>
+
+<!-- ============ 1. THE PROBLEM ============ -->
+<section class="slide" id="s1">
+  <div class="pg">
+    <div class="kicker">ReefWatch Mauritius · <b>Backprop Pirates</b></div>
+    <h1 style="width:880px">Our reef is changing.<br><em>Nobody is writing it&nbsp;down.</em></h1>
+    <p style="width:820px;margin-top:34px">Mauritius is ringed by about 150&nbsp;km of fringing reef that protects the coast, feeds fishers and brings the tourists. The people who see the damage first, fishers, skippers and swimmers, have nowhere to report it.</p>
+
+    <div style="position:absolute;top:440px;left:0;width:860px">
+      <div class="entry" style="display:grid;grid-template-columns:150px 1fr;gap:6px 22px;align-items:baseline">
+        <div class="mono" style="font-size:22px;color:var(--coral);font-weight:600">APR&nbsp;2025</div>
+        <p style="font-size:24px"><b style="color:var(--ink)">Heat.</b> NOAA satellites measured 17.2 °C-weeks of heat stress around the island: Alert Level&nbsp;4, severe bleaching.</p>
+        <div class="mono" style="font-size:22px;color:var(--coral);font-weight:600">AUG&nbsp;2020</div>
+        <p style="font-size:24px"><b style="color:var(--ink)">Spills.</b> The MV Wakashio oil spill at Pointe d'Esny showed how fast a lagoon can be hit.</p>
+        <div class="mono" style="font-size:22px;color:var(--coral);font-weight:600">EVERY&nbsp;DAY</div>
+        <p style="font-size:24px"><b style="color:var(--ink)">Small damage.</b> Sewage outflows, dumping, sargassum, illegal nets.</p>
+      </div>
+      <div style="margin-top:34px;padding:20px 26px;border-left:6px solid var(--ink);background:var(--paper2);width:840px">
+        <p style="font-size:24px;color:var(--ink)"><b>Today:</b> a phone call, a Facebook post, a WhatsApp group. No map, no record, and no way to know if anyone answered.</p>
+      </div>
+    </div>
+  </div>
+  <div class="shot" style="left:1090px;top:190px;width:760px;height:380px;transform:rotate(1.6deg)"><img src="img/s1_time.jpg"></div>
+  <div class="tape" style="left:1160px;top:172px;transform:rotate(-8deg)"></div>
+  <div class="tape" style="left:1700px;top:186px;transform:rotate(9deg)"></div>
+  <div class="cap" style="left:1120px;top:600px;width:700px;transform:rotate(-1deg)">14 April 2025, replayed in our Reef Time Machine:<br>all 17 reefs at risk of bleaching. Real NOAA data.</div>
+  <div style="position:absolute;left:1350px;top:770px;transform:rotate(-6deg)"><span class="stamp" style="font-size:40px;padding:16px 28px">No record kept</span></div>
+  <div class="foot"><span>ReefWatch Mauritius · Island Innovation Challenge 2026</span><span>1 / 5</span></div>
+</section>
+
+<!-- ============ 2. THE APP ============ -->
+<section class="slide" id="s2">
+  <div class="pg">
+    <div class="kicker">The app</div>
+    <h1 style="font-size:66px">Every fisher, skipper and swimmer<br>becomes a <em>reef sensor</em>.</h1>
+  </div>
+  <div id="s2grid" style="position:absolute;left:150px;right:90px;top:330px;display:grid;grid-template-columns:repeat(4,1fr);gap:34px">
+    <div class="card">
+      <div class="shotw" style="height:300px"><div class="shot" style="inset:0;transform:rotate(-1.2deg)"><img src="img/lagoon.jpg"></div></div>
+      <div class="ch"><span class="num rnum">1</span><h2>Check</h2></div>
+      <p class="cp"><b>Lagoon Today</b> gives every reef a daily <b style="color:var(--go)">Go</b>, <b style="color:var(--sun)">Careful</b> or <b style="color:var(--coral)">Avoid</b>, for fishers, boats and swimmers. Share it on WhatsApp.</p>
+    </div>
+    <div class="card">
+      <div class="shotw" style="height:300px"><div class="shot" style="inset:0;transform:rotate(1deg)"><img src="img/report.jpg"></div></div>
+      <div class="ch"><span class="num rnum">2</span><h2>Report</h2></div>
+      <p class="cp">A report in <b>30 seconds</b>: photo and GPS from any phone, in English, French or <b>Kreol</b>. Reporters earn Reef Guardian points.</p>
+    </div>
+    <div class="card">
+      <div class="shotw" style="height:300px"><div class="shot" style="inset:0;transform:rotate(-.6deg)"><img src="img/home.jpg"></div></div>
+      <div class="ch"><span class="num rnum">3</span><h2>Warn</h2></div>
+      <p class="cp">NOAA sea heat every 6 hours, a <b>Reef Health Score</b> for each reef, and weeks of warning before the bleaching line.</p>
+    </div>
+    <div class="card">
+      <div class="shotw" style="height:300px"><div class="shot" style="inset:0;transform:rotate(1.4deg)"><img src="img/officer.jpg"></div></div>
+      <div class="ch"><span class="num rnum">4</span><h2>Act</h2></div>
+      <p class="cp">Officers get an <b>AI-checked</b> triage queue. Severe reports start a 24 or 72 hour countdown until someone acts.</p>
+    </div>
+  </div>
+  <div style="position:absolute;left:150px;right:90px;bottom:84px;display:flex;align-items:center;gap:40px">
+    <span class="mono" style="font-size:20px;letter-spacing:.1em;color:var(--ink2);text-transform:uppercase">Built for</span>
+    <span class="hand" style="font-size:40px;color:var(--ink)">fishers · skippers · divers · beachgoers · NGOs · Ministry officers</span>
+    <span style="margin-left:auto" class="stamp">No app store</span>
+  </div>
+  <div class="foot"><span>ReefWatch Mauritius · Island Innovation Challenge 2026</span><span>2 / 5</span></div>
+</section>
+
+<!-- ============ 3. HOW WE USED ORACLE ============ -->
+<section class="slide" id="s3">
+  <div class="pg">
+    <div class="kicker">How we used Oracle</div>
+    <h1 style="font-size:64px">One Autonomous Database <em>runs the whole job</em>.</h1>
+  </div>
+
+  <!-- people -->
+  <div class="nd" id="n-people" style="left:150px;top:280px;width:250px;height:440px">
+    <div class="lbl">Who uses it</div>
+    <div class="who"><b>Citizens</b><br>phone browser, camera, GPS</div>
+    <div class="who"><b>Officers &amp; NGOs</b><br>console on a laptop</div>
+    <div class="who"><b>Anyone</b><br>WhatsApp bulletin, QR code</div>
+  </div>
+
+  <!-- APEX -->
+  <div class="nd big" id="n-apex" style="left:490px;top:280px;width:820px;height:210px">
+    <div class="tt"><span class="ora">Oracle APEX 26.2</span> <span class="sub">the whole app, low-code, served by ORDS</span></div>
+    <ul class="ul2">
+      <li>14 pages, installs as an app (PWA)</li>
+      <li>Map region with 17 reefs</li>
+      <li>Report form with camera upload</li>
+      <li>Faceted search, cards, JET chart</li>
+      <li>Interactive Grid for the officer queue</li>
+      <li>English, French and Kreol switcher</li>
+    </ul>
+  </div>
+
+  <!-- ADB -->
+  <div class="nd big" id="n-adb" style="left:490px;top:575px;width:820px;height:320px">
+    <div class="tt"><span class="ora">Oracle Autonomous Database 26ai</span> <span class="sub">Always Free · Frankfurt</span></div>
+    <ul class="ul2">
+      <li>16 tables, 16 views, 4 triggers</li>
+      <li>8 PL/SQL packages hold the logic</li>
+      <li>Reef Health Score 0 to 100</li>
+      <li>Lagoon Today verdicts per reef</li>
+      <li>Alerts and response countdowns</li>
+      <li>Photos stored as BLOBs with GPS</li>
+    </ul>
+    <div class="sched">
+      <span class="mono lblsm">DBMS_SCHEDULER</span>
+      <span class="job"><code>RW_NOAA_REFRESH</code> every 6 h</span>
+      <span class="job"><code>RW_AI_QUEUE</code> every 2 min</span>
+      <span class="job"><code>RW_DEMO_DATES</code> every 3 h</span>
+    </div>
+  </div>
+
+  <!-- services -->
+  <div class="nd svc" id="n-vision" style="left:1430px;top:280px;width:400px;height:165px">
+    <div class="tt2"><span class="ora">OCI Vision</span></div>
+    <div class="d">Labels every report photo (image classification) and suggests a severity.</div>
+    <div class="via">via <code>DBMS_CLOUD.SEND_REQUEST</code></div>
+  </div>
+  <div class="nd svc" id="n-genai" style="left:1430px;top:490px;width:400px;height:175px">
+    <div class="tt2"><span class="ora">OCI Generative AI</span></div>
+    <div class="d">Ask ReefWatch: plain-language answers with <b>Select AI</b>, on 7 summary views only.</div>
+    <div class="via">via <code>DBMS_CLOUD_AI</code></div>
+  </div>
+  <div class="nd svc" id="n-noaa" style="left:1430px;top:695px;width:400px;height:140px">
+    <div class="tt2">NOAA Coral Reef Watch</div>
+    <div class="d">Daily satellite sea heat for Mauritius.</div>
+    <div class="via">via <code>APEX_WEB_SERVICE</code></div>
+  </div>
+  <div class="nd svc" id="n-iam" style="left:1430px;top:865px;width:400px;height:110px">
+    <div class="tt2"><span class="ora">OCI IAM</span></div>
+    <div class="d" style="font-size:20px">Resource principal: dynamic group + 2 policies. <b>No API keys stored.</b></div>
+  </div>
+
+  <div class="hand" style="position:absolute;left:160px;top:770px;width:300px;font-size:36px;transform:rotate(-3deg)">no app server,<br>no API keys,<br>no servers to pay</div>
+  <div class="hand" style="position:absolute;left:700px;top:925px;font-size:32px;color:var(--ocean);transform:rotate(-1deg)">the AI calls run inside the database, in PL/SQL</div>
+  <div class="foot"><span>ReefWatch Mauritius · Island Innovation Challenge 2026</span><span>3 / 5</span></div>
+</section>
+
+<!-- ============ 4. ORACLE IN ACTION ============ -->
+<section class="slide" id="s4">
+  <div class="pg">
+    <div class="kicker">Oracle in action</div>
+    <h1 style="font-size:64px">One report of bleached coral, <em>step by step</em>.</h1>
+  </div>
+  <div id="tl" style="position:absolute;left:150px;top:290px;width:1060px">
+    <div class="st"><div class="t">0:00</div><div class="b"><b>A fisher taps Report.</b> The <span class="ora2">APEX</span> form saves the photo and GPS. A trigger links the nearest reef and queues the photo.</div></div>
+    <div class="st"><div class="t">~2 min</div><div class="b"><b>The AI checks it.</b> Scheduler job <code>RW_AI_QUEUE</code> sends the photo to <span class="ora2">OCI Vision</span>. The labels are matched to the category and a severity is suggested; mismatches are flagged.</div></div>
+    <div class="st"><div class="t">same minute</div><div class="b"><b>Severe? The clock starts.</b> An alert opens with a 24 hour countdown in the officer's <span class="ora2">Interactive Grid</span> until a cleanup or survey is logged.</div></div>
+    <div class="st"><div class="t">every 6 h</div><div class="b"><b>The sea is read.</b> <code>RW_NOAA_REFRESH</code> pulls NOAA heat stress; <span class="ora2">PL/SQL</span> recomputes each Reef Health Score.</div></div>
+    <div class="st"><div class="t">next morning</div><div class="b"><b>The lagoon is told.</b> Lagoon Today marks that reef <b style="color:var(--coral)">Avoid</b>, points to the nearest good reef, and anyone can share it on WhatsApp.</div></div>
+    <div class="st"><div class="t">any time</div><div class="b"><b>Anyone can ask.</b> "Which reef needs help most?" Built-in SQL answers first; <span class="ora2">Select AI</span> on OCI Generative AI takes other English and French questions, and only sees summary views, never reporter data.</div></div>
+  </div>
+  <div class="shot" style="left:1300px;top:300px;width:540px;height:270px;transform:rotate(2deg)"><img src="img/triage.jpg"></div>
+  <div class="tape" style="left:1500px;top:284px;transform:rotate(-4deg)"></div>
+  <div class="cap" style="left:1320px;top:590px;transform:rotate(-1deg)">reporter said 4/5, AI agrees 4/5</div>
+  <div class="shot" style="left:1290px;top:670px;width:560px;height:290px;transform:rotate(-1.6deg)"><img src="img/ask.jpg" style="object-position:0 70%"></div>
+  <div class="tape" style="left:1770px;top:652px;transform:rotate(10deg)"></div>
+  <div class="cap" style="left:1300px;top:968px;font-size:30px">answered by OCI Generative AI, live</div>
+  <div class="foot"><span>ReefWatch Mauritius · Island Innovation Challenge 2026</span><span>4 / 5</span></div>
+</section>
+
+<!-- ============ 5. READY FOR A PILOT ============ -->
+<section class="slide" id="s5">
+  <div class="pg">
+    <div class="kicker">Live today · ready to pilot</div>
+    <h1 style="font-size:66px">Cheap to run, live now, <em>ready for one lagoon</em>.</h1>
+  </div>
+  <div style="position:absolute;left:150px;top:300px;width:760px">
+    <div class="tally">
+      <div><b>17</b><span>reefs mapped and scored</span></div>
+      <div><b>3</b><span>languages: EN, FR, Kreol</span></div>
+      <div><b>3</b><span>scheduled jobs that run on their own</span></div>
+      <div><b>0</b><span>servers to run</span></div>
+    </div>
+    <h2 style="margin-top:46px;font-size:32px">Why Oracle makes it cheap to keep going</h2>
+    <ul class="why">
+      <li>Database, APEX and ORDS run on <b>OCI Always Free</b>.</li>
+      <li>Vision and Generative AI are pay per call, so cost grows only with use.</li>
+      <li>One database to secure and back up. Patching and scaling are automatic.</li>
+      <li>The same app can serve Rodrigues and other island states.</li>
+    </ul>
+  </div>
+  <div style="position:absolute;left:990px;top:300px;width:520px">
+    <div class="lblr">Next steps</div>
+    <div class="road">
+      <div><span class="mono q">Q1 2027</span>Pilot in Mahébourg and Blue Bay with a reef NGO and the fishing community</div>
+      <div><span class="mono q">Q2 2027</span>Ministry dashboard; reporting by WhatsApp and SMS for people without data</div>
+      <div><span class="mono q">Q3 2027</span>Island-wide, then Rodrigues and the outer islands</div>
+      <div><span class="mono q">Later</span>Share with other Indian Ocean island states</div>
+    </div>
+    <div class="lblr" style="margin-top:28px">Pilot targets, first 6 months</div>
+    <p style="font-size:23px">300 reporters · 3 districts · severe reports answered within 24 hours</p>
+  </div>
+  <div style="position:absolute;left:1580px;top:300px;width:250px;text-align:center">
+    <div style="background:var(--paper2);border:1.5px solid var(--ink);padding:16px;transform:rotate(2deg);box-shadow:6px 7px 0 rgba(11,31,42,.18)"><img src="img/qr.png" style="width:100%;display:block"></div>
+    <div class="hand" style="font-size:36px;color:var(--ink);margin-top:18px">try it now,<br>it's live on OCI</div>
+  </div>
+  <div id="ask" style="position:absolute;left:150px;right:90px;bottom:80px;height:130px;display:flex;align-items:center;gap:40px;padding:0 40px">
+    <span class="stamp" style="font-size:30px;--c:var(--ocean)">Our ask</span>
+    <p style="font-family:var(--serif);font-size:38px;color:var(--ink);line-height:1.15;font-weight:600">Help us pilot ReefWatch with one coastal community and one NGO, and let the island watch its own reef.</p>
+  </div>
+  <div class="foot"><span>ReefWatch Mauritius · Backprop Pirates · Island Innovation Challenge 2026</span><span>5 / 5</span></div>
+</section>
+
+<style>
+/* slide 2 */
+.card{position:relative}
+.shotw{position:relative}
+.ch{display:flex;align-items:center;gap:12px;margin:34px 0 10px}
+.ch h2{font-size:40px}
+.cp{font-size:22.5px;line-height:1.42}
+/* slide 3 nodes */
+.nd{position:absolute;padding:18px 24px}
+.nd .lbl{font-family:var(--mono);font-size:18px;letter-spacing:.12em;text-transform:uppercase;color:var(--ocean);font-weight:600;margin-bottom:14px}
+.who{font-size:21px;line-height:1.3;color:var(--ink2);margin-bottom:22px}
+.who b{color:var(--ink);font-size:23px}
+.tt{font-family:var(--serif);font-size:32px;white-space:nowrap;font-weight:700;margin-bottom:14px}
+.tt .sub{font-family:var(--hand);font-weight:700;font-size:27px;color:var(--ink2);margin-left:8px}
+.ora{color:var(--coral)}
+.ora2{color:var(--coral);font-weight:600}
+.ul2{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 30px}
+.ul2 li{font-size:21px;color:var(--ink2);padding-left:22px;position:relative;line-height:1.3}
+.ul2 li::before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:2px;background:var(--ocean);transform:rotate(-12deg)}
+.sched{position:absolute;left:24px;right:24px;bottom:18px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;border-top:1.5px dashed var(--line);padding-top:14px}
+.lblsm{font-size:17px;font-weight:600;letter-spacing:.08em;color:var(--ocean)}
+.job{font-size:19px;color:var(--ink2)}
+.tt2{font-family:var(--serif);font-size:28px;font-weight:700;margin-bottom:4px}
+.svc .d{font-size:19.5px;line-height:1.3;color:var(--ink2)}
+.svc .via{font-size:18px;color:var(--ink2);margin-top:6px}
+/* slide 4 timeline */
+.st{display:grid;grid-template-columns:170px 1fr;gap:24px;padding:13px 0 13px;border-bottom:1.5px dashed var(--line);align-items:baseline}
+.st:last-child{border-bottom:0}
+.st .t{font-family:var(--mono);font-weight:600;font-size:21px;color:var(--ocean);text-transform:uppercase;letter-spacing:.04em;text-align:right}
+.st .b{font-size:22.5px;line-height:1.38;color:var(--ink2)}
+.st .b b{color:var(--ink)}
+/* slide 5 */
+.tally{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.tally div{border-top:7px solid var(--ocean);padding-top:10px}
+.tally div:nth-child(4){border-color:var(--coral)}
+.tally b{display:block;font-family:var(--serif);font-size:80px;line-height:1;font-weight:700;color:var(--ink)}
+.tally span{display:block;font-family:var(--mono);font-size:16px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);margin-top:8px;line-height:1.3}
+.why{list-style:none;margin-top:14px}
+.why li{font-size:23px;line-height:1.38;color:var(--ink2);padding:8px 0 8px 34px;position:relative}
+.why li::before{content:"✓";position:absolute;left:0;top:6px;font-family:var(--hand);font-size:34px;color:var(--go);font-weight:700}
+.lblr{font-family:var(--mono);font-size:19px;letter-spacing:.12em;text-transform:uppercase;color:var(--ocean);font-weight:600;margin-bottom:12px}
+.road div{display:grid;grid-template-columns:120px 1fr;gap:16px;font-size:22px;line-height:1.32;color:var(--ink2);padding:10px 0;border-bottom:1.5px dashed var(--line)}
+.road .q{font-weight:600;color:var(--coral);font-size:19px;padding-top:2px}
+</style>
+
+<script>
+// hand-drawn strokes with rough.js, drawn over each slide once layout is done
+function overlay(slide){
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('class','ov');svg.setAttribute('width',1920);svg.setAttribute('height',1080);
+  slide.appendChild(svg);return svg;
+}
+function rel(el,slide){const a=el.getBoundingClientRect(),b=slide.getBoundingClientRect();return {x:a.left-b.left,y:a.top-b.top,w:a.width,h:a.height};}
+const INK='#0B1F2A',OCEAN='#0E7C86',CORAL='#C8372D';
+let seed=7;
+function R(svg){return rough.svg(svg);}
+function rect(svg,r,o={}){svg.appendChild(R(svg).rectangle(r.x,r.y,r.w,r.h,Object.assign({roughness:1.3,bowing:1.2,stroke:INK,strokeWidth:2.2,seed:seed++},o)));}
+function line(svg,x1,y1,x2,y2,o={}){svg.appendChild(R(svg).line(x1,y1,x2,y2,Object.assign({roughness:1.2,bowing:1.5,stroke:INK,strokeWidth:2.4,seed:seed++},o)));}
+function arrow(svg,x1,y1,x2,y2,o={}){
+  line(svg,x1,y1,x2,y2,o);
+  const a=Math.atan2(y2-y1,x2-x1),L=18;
+  line(svg,x2,y2,x2-L*Math.cos(a-0.45),y2-L*Math.sin(a-0.45),o);
+  line(svg,x2,y2,x2-L*Math.cos(a+0.45),y2-L*Math.sin(a+0.45),o);
+}
+function underline(svg,el,slide,color=CORAL){
+  const r=rel(el,slide);
+  svg.appendChild(R(svg).curve([[r.x-4,r.y+r.h+4],[r.x+r.w*0.35,r.y+r.h+9],[r.x+r.w*0.7,r.y+r.h+3],[r.x+r.w+8,r.y+r.h+7]],{stroke:color,strokeWidth:4,roughness:1.4,seed:seed++}));
+}
+function circ(svg,el,slide,color=CORAL){const r=rel(el,slide);svg.appendChild(R(svg).ellipse(r.x+r.w/2,r.y+r.h/2,r.w+14,r.h+10,{stroke:color,strokeWidth:2.6,roughness:1.6,seed:seed++}));}
+
+window.addEventListener('load',()=>{ document.fonts.ready.then(()=>{
+  // titles: underline the italic phrase
+  document.querySelectorAll('.slide').forEach(s=>{const o=overlay(s);s._ov=o;const em=s.querySelector('h1 em');if(em){
+    const rs=[...em.getClientRects()];const last=rs[rs.length-1];const b=s.getBoundingClientRect();
+    o.appendChild(R(o).curve([[last.left-b.left,last.bottom-b.top+2],[last.left-b.left+last.width*.5,last.bottom-b.top+8],[last.right-b.left+6,last.bottom-b.top+1]],{stroke:CORAL,strokeWidth:4.5,roughness:1.5,seed:seed++}));}});
+  // slide 2: circled numbers
+  const s2=document.getElementById('s2');s2.querySelectorAll('.rnum').forEach(n=>circ(s2._ov,n,s2,OCEAN));
+  // slide 2 arrows between cards
+  const cards=[...s2.querySelectorAll('.card .ch')];
+  // slide 3 diagram
+  const s3=document.getElementById('s3'),o3=s3._ov,g=id=>rel(document.getElementById(id),s3);
+  rect(o3,g('n-people'),{strokeLineDash:[10,8],strokeWidth:1.8});
+  rect(o3,g('n-apex'),{strokeWidth:2.8});
+  rect(o3,g('n-adb'),{strokeWidth:3.2,fill:'rgba(14,124,134,0.06)',fillStyle:'hachure',hachureGap:14,hachureAngle:-41,fillWeight:1});
+  ['n-vision','n-genai','n-noaa','n-iam'].forEach(i=>rect(o3,g(i),{strokeWidth:2}));
+  const P=g('n-people'),A=g('n-apex'),D=g('n-adb'),V=g('n-vision'),G=g('n-genai'),N=g('n-noaa'),I=g('n-iam');
+  arrow(o3,P.x+P.w+8,A.y+A.h/2,A.x-8,A.y+A.h/2);
+  arrow(o3,A.x+A.w/2,A.y+A.h+6,A.x+A.w/2,D.y-6,{stroke:INK});
+  arrow(o3,A.x+A.w/2+30,D.y-6,A.x+A.w/2+30,A.y+A.h+6,{stroke:INK});
+  const dx=D.x+D.w+8;
+  arrow(o3,dx,D.y+40,V.x-8,V.y+V.h/2,{stroke:CORAL});
+  arrow(o3,dx,D.y+110,G.x-8,G.y+G.h/2,{stroke:CORAL});
+  arrow(o3,dx,D.y+190,N.x-8,N.y+N.h/2,{stroke:OCEAN});
+  line(o3,dx,D.y+270,I.x-8,I.y+I.h/2,{stroke:INK,strokeLineDash:[8,7],strokeWidth:1.8});
+  // slide 4: timeline spine
+  const s4=document.getElementById('s4');const sts=[...s4.querySelectorAll('.st .t')];
+  const f=rel(sts[0],s4),l=rel(sts[sts.length-1],s4);line(s4._ov,f.x+f.w+12,f.y+f.h/2,l.x+l.w+12,l.y+l.h/2,{stroke:INK,strokeWidth:1.6});
+  sts.forEach(t=>{const r=rel(t,s4);s4._ov.appendChild(R(s4._ov).circle(r.x+r.w+12,r.y+r.h/2,13,{fill:OCEAN,fillStyle:'solid',stroke:INK,strokeWidth:1.5,seed:seed++}));});
+  // slide 5 ask box
+  const s5=document.getElementById('s5');rect(s5._ov,rel(document.getElementById('ask'),s5),{strokeWidth:3,fill:'rgba(217,149,43,0.10)',fillStyle:'solid'});
+  document.body.dataset.ready='1';
+});});
+</script>
+</body>
+</html>

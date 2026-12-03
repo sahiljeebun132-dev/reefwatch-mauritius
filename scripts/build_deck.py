@@ -180,10 +180,10 @@ tag(s, 0.6, 0.5, "LIVE DEMO", fill=RED, w=1.75)
 text(s, 0.6, 1.1, 5.9, 1.4, "From a phone on the beach to a hotspot on the map",
      size=32, bold=True, colour=NAVY, spacing=1.0)
 demo = [
-    ("Lagoon Today", "A Mahebourg fisher opens today's bulletin: Blue Bay is Avoid, Ile aux Aigrettes 3 km away is fine. One tap sends it to the village WhatsApp group in Kreol."),
+    ("Lagoon Today", "Today's bulletin for a fisher: Blue Bay Avoid, Ile aux Aigrettes fine. Shared on WhatsApp in Kreol."),
     ("Time Machine", "Press Play: three years of real NOAA heat turn the reefs red, then look 12 weeks ahead."),
     ("Report", "A teammate reports a severe problem here in Kreol, with GPS and a photo, and earns Reef points."),
-    ("AI + alert", "OCI Vision tags the photo, an alert lands on the officer console with its countdown, and that reef's Lagoon Today verdict updates."),
+    ("AI + alert", "OCI Vision tags the photo; an alert starts its countdown on the officer console."),
 ]
 for i, (h, b) in enumerate(demo):
     y = 2.75 + i * 0.98

@@ -45,9 +45,16 @@ Nine features make it more than a reporting form:
 - **Reef Life & Restoration.** For every site: the endangered animals seen there with their IUCN status, a care
   plan built from its main threat, score and heat stress, and a 5-step restoration plan. It also follows four real
   Mauritian coral restoration projects (UNDP, EcoMode, Reef Conservation) with milestones and sources.
+- **Lagoon Today.** A daily reef bulletin, like a weather forecast for the lagoon. A fisher, skipper or swimmer
+  picks their district and every reef gets Go, Careful or Avoid for today, with reasons drawn from this week's reports,
+  the Reef Health Score, NOAA heat stress and real rules (marine parks, net season, cyclone season), plus the nearest
+  reef that is fine instead. One tap shares it on WhatsApp in English, French or Kreol. Nothing like it exists in Mauritius.
 - **Reef Time Machine.** A map of Mauritius whose lagoon changes colour with three years of real NOAA sea
   temperatures. Press Play to watch each reef turn red through the 2024 and 2025 bleaching events, with citizen
   reports appearing where they were filed, then look 12 weeks ahead with a projection of which reefs are next.
+- **How ReefWatch works.** One page follows a report from a fisher's phone to an officer's alert through APEX,
+  Autonomous Database, OCI Vision, NOAA, the alert rules and Select AI, with a live number from the database at
+  every step and the background jobs' last good run. It shows judges the Oracle pieces are real and running.
 - **AI photo triage.** OCI Vision, called from PL/SQL with the database's resource principal (no keys stored),
   labels each photo, suggests a category and severity, and flags photos that don't match or are off topic.
 - **Auto-alerts with a response clock.** Severity 4 and 5 reports alert the right team with a 24 or 72 hour

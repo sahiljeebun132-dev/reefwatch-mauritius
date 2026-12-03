@@ -59,6 +59,9 @@ verify identity; Always Free resources are not charged).
      cards link to this page, so `rw_ui_pkg` from 06 compiles fully once 10 has run; Oracle recompiles it automatically.
    - `sql/11_time_machine.sql` (the island map, the home page hero and the Reef Time Machine, plus the map colours).
      Then, for three years of heat history, run once in SQL Commands: `BEGIN rw_reef_pkg.refresh_heat_stress(1200); END;`
+   - `sql/12_lagoon_today.sql` (Lagoon Today, the daily Go / Careful / Avoid reef bulletin with WhatsApp sharing).
+     Season dates are in `rw_config` (`NET_CLOSED_SEASON`, `CYCLONE_SEASON`, as MMDD-MMDD) so officers can update them.
+   - `sql/13_field_notes.sql` (the hand-drawn charts on Home and the How ReefWatch works page).
 3. Run them **in that order**: click the run icon next to each script, then **Run Now**.
 4. After each run, open the results and check that **Errors = 0**.
    (On a first run, the clean-up block at the top of 01 finds nothing to drop, which is fine.)

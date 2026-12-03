@@ -78,7 +78,9 @@ BEGIN
   t('HOW_N6B','by Generative AI', 'par l''IA générative', 'par IA zeneratif');
   t('HOW_N7', 'reefs scored today', 'récifs notés aujourd''hui', 'resif gagn skor zordi');
   t('HOW_JOBS', 'Background jobs in the database', 'Tâches de fond dans la base', 'Job dan baz done');
-  t('HOW_JOB_LAST', 'last run', 'dernier passage', 'dernie fwa');
+  t('HOW_JOB_LAST', 'last good run', 'dernier passage réussi', 'dernie fwa ki finn marse');
+  t('HOW_EVERY', 'every', 'toutes les', 'sak');
+  t('HOW_DAYS', 'day(s)', 'jour(s)', 'zour');
   t('HOW_STACK', 'Built with', 'Construit avec', 'Fer avek');
   COMMIT;
 END;
@@ -288,14 +290,15 @@ CREATE OR REPLACE PACKAGE BODY rw_notes_pkg AS
 
     a('<div class="rw-how-side"><h2>' || e(rw_t('HOW_JOBS')) || '</h2><ul class="rw-how-jobs">');
     BEGIN
-      FOR j IN (SELECT job_name, repeat_interval, enabled, state,
-                       (SELECT MAX(log_date) FROM user_scheduler_job_run_details d WHERE d.job_name = j.job_name) last_run,
-                       (SELECT MAX(status) KEEP (DENSE_RANK LAST ORDER BY log_date) FROM user_scheduler_job_run_details d WHERE d.job_name = j.job_name) last_status
-                  FROM user_scheduler_jobs j WHERE job_name LIKE 'RW\_%' ESCAPE '\' ORDER BY job_name) LOOP
-        a('<li class="' || CASE WHEN j.last_status = 'SUCCEEDED' OR j.last_status IS NULL THEN 'is-ok' ELSE 'is-bad' END || '"><code>' || e(j.job_name) || '</code>'
-          || '<span>' || e(REGEXP_REPLACE(j.repeat_interval, ';?BYSECOND=0', '')) || '</span>'
-          || '<small>' || e(rw_t('HOW_JOB_LAST')) || ' ' || CASE WHEN j.last_run IS NOT NULL THEN TO_CHAR(CAST(j.last_run AS DATE), 'DD Mon HH24:MI') ELSE '-' END
-          || CASE WHEN j.last_status IS NOT NULL THEN ' · ' || e(LOWER(j.last_status)) END || '</small></li>');
+      FOR j IN (SELECT job_name, repeat_interval,
+                       (SELECT MAX(log_date) FROM user_scheduler_job_run_details d
+                         WHERE d.job_name = j.job_name AND d.status = 'SUCCEEDED') last_ok
+                  FROM user_scheduler_jobs j WHERE job_name LIKE 'RW\_%' ESCAPE '\' AND enabled = 'TRUE' ORDER BY job_name) LOOP
+        a('<li class="' || CASE WHEN j.last_ok IS NOT NULL THEN 'is-ok' ELSE 'is-wait' END || '"><code>' || e(j.job_name) || '</code>'
+          || '<span>' || e(rw_t('HOW_EVERY') || ' ' || NVL(REGEXP_SUBSTR(j.repeat_interval, 'INTERVAL=(\d+)', 1, 1, NULL, 1), '1') || ' '
+             || CASE REGEXP_SUBSTR(j.repeat_interval, 'FREQ=(\w+)', 1, 1, NULL, 1) WHEN 'MINUTELY' THEN 'min' WHEN 'HOURLY' THEN 'h' WHEN 'DAILY' THEN rw_t('HOW_DAYS') ELSE '' END) || '</span>'
+          || CASE WHEN j.last_ok IS NOT NULL THEN '<small>' || e(rw_t('HOW_JOB_LAST')) || ' ' || TO_CHAR(CAST(j.last_ok AS DATE), 'DD Mon HH24:MI') || '</small>' END
+          || '</li>');
       END LOOP;
     EXCEPTION WHEN OTHERS THEN NULL;
     END;

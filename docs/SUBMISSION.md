@@ -45,6 +45,10 @@ Nine features make it more than a reporting form:
 - **Reef Life & Restoration.** For every site: the endangered animals seen there with their IUCN status, a care
   plan built from its main threat, score and heat stress, and a 5-step restoration plan. It also follows four real
   Mauritian coral restoration projects (UNDP, EcoMode, Reef Conservation) with milestones and sources.
+- **Lagoon Today.** A daily reef bulletin, like a weather forecast for the lagoon. A fisher, skipper or swimmer
+  picks their district and every reef gets Go, Careful or Avoid for today, with reasons drawn from this week's reports,
+  the Reef Health Score, NOAA heat stress and real rules (marine parks, net season, cyclone season), plus the nearest
+  reef that is fine instead. One tap shares it on WhatsApp in English, French or Kreol. Nothing like it exists in Mauritius.
 - **Reef Time Machine.** A map of Mauritius whose lagoon changes colour with three years of real NOAA sea
   temperatures. Press Play to watch each reef turn red through the 2024 and 2025 bleaching events, with citizen
   reports appearing where they were filed, then look 12 weeks ahead with a projection of which reefs are next.

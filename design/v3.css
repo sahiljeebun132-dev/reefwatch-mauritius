@@ -1,0 +1,150 @@
+
+/* =====================================================================================
+   FIELD NOTEBOOK EDITION (v3, 3 Dec): hand-drawn ink icons, stamps instead of pills,
+   tide-table numbers, no gradients, no glow. Everything below overrides the layers above.
+   ===================================================================================== */
+
+/* ---------- 1. no gradients or soft glows anywhere ---------- */
+.t-Header { background: var(--rw-deep) !important; }
+.rw-ai { background: var(--rw-paper-2) !important; border-color: var(--rw-line) !important; }
+.rw-ai-head > .fa { background: var(--rw-ink) !important; border-radius: 4px !important; }
+.rw-gd-pod, .rw-gd-pod--1 { background: var(--rw-paper-2) !important; }
+.rw-gd-pod--1 { border: 2px solid var(--rw-ink) !important; }
+.rw-gd-prog i, .rw-gd-prog.is-max i, .rw-gd-bars .is-lead .rw-gd-bar i, .rw-life-bar i { background: var(--rw-ocean) !important; }
+.rw-gd-prog.is-max i, .rw-gd-bars .is-lead .rw-gd-bar i { background: var(--rw-sun) !important; }
+.rw-gd-prog, .rw-gd-prog i, .rw-gd-bar, .rw-gd-bar i, .rw-life-bar, .rw-life-bar i, .rw-bar, .rw-bar i { border-radius: 0 !important; }
+.t-Region:has(.a-MapRegion) .t-Region-body { background: #E4EEEA !important; }
+/* the NOAA scale becomes the five real NOAA alert bands instead of a smooth rainbow */
+.rw-warn-scale { background: linear-gradient(90deg, #A9DFD3 0 20%, #F2D16B 20% 40%, #E3A33A 40% 60%, #E0703A 60% 80%, #C8372D 80%) !important;
+  border: 1.5px solid var(--rw-ink); height: 10px !important; }
+.rw-warn-scale i { border-radius: 0 !important; width: 4px !important; height: 22px !important; margin-left: -2px !important; top: -7px !important;
+  background: var(--rw-ink) !important; border: 0 !important; }
+.t-Card, .a-CardView, .t-Region, .rw-lt-card, .rw-lt-sum, .rw-lt-notes { box-shadow: none !important; }
+
+/* ---------- 2. stamps, not pills ---------- */
+.rw-lt-pill, .rw-warn-pill, .rw-life-grade, .rw-hs-grade, .rw-tm-alert {
+  border-radius: 2px !important; background: transparent !important; color: var(--rw-c, var(--rw-ink)) !important;
+  border: 2px solid currentColor; box-shadow: inset 0 0 0 1.5px var(--rw-paper-2), inset 0 0 0 3px currentColor;
+  padding: .28rem .6rem !important; font-family: var(--rw-mono) !important; font-weight: 600 !important; letter-spacing: .1em !important;
+  transform: rotate(-3deg); text-transform: uppercase; }
+.rw-warn-pill { color: var(--rw-c) !important; }
+.rw-lt-card:nth-child(3n+2) .rw-lt-pill { transform: rotate(2deg); }
+.rw-lt-card:nth-child(3n) .rw-lt-pill { transform: rotate(-1deg); }
+
+/* role and district pickers: tabs on a ledger, not rounded chips */
+.rw-lt-role { border-radius: 3px !important; border-width: 1.5px; background: transparent !important; box-shadow: 3px 3px 0 var(--rw-line); }
+.rw-lt-role.is-on { background: var(--rw-ink) !important; box-shadow: 3px 3px 0 var(--rw-coral); }
+.rw-lt-d { border-radius: 0 !important; border: 0 !important; border-bottom: 2px solid transparent !important; padding: .3rem .4rem !important; }
+.rw-lt-d:hover { border-bottom-color: var(--rw-line) !important; }
+.rw-lt-d.is-on { background: transparent !important; color: var(--rw-ocean) !important; border-bottom-color: var(--rw-ocean) !important; font-weight: 600; }
+.rw-chip, .rw-ask-chip { border-radius: 3px !important; }
+
+/* Go / Careful / Avoid tally: tide-table numbers over a coloured rule */
+.rw-lt-count span { background: transparent !important; color: var(--rw-ink) !important; border-radius: 0 !important;
+  border-top: 6px solid var(--rw-c); padding: .45rem .1rem 0 !important; font-family: var(--rw-mono); text-transform: uppercase; letter-spacing: .06em; font-size: .75rem !important; }
+.rw-lt-count .v0 { --rw-c: var(--rw-v0); } .rw-lt-count .v1 { --rw-c: var(--rw-v1); } .rw-lt-count .v2 { --rw-c: var(--rw-v2); }
+.rw-lt-count b { font-family: var(--rw-serif) !important; font-size: 2.6rem !important; color: var(--rw-c); letter-spacing: -.03em; }
+
+/* bulletin cards: a coloured edge on the left like a tab in a logbook */
+.rw-lt-card { border-top: 1px solid var(--rw-line) !important; border-left: 5px solid var(--rw-c) !important; border-radius: 2px !important; background: var(--rw-paper-2) !important; }
+.rw-lt-alt { background: transparent !important; border: 1px dashed var(--rw-v0); border-radius: 2px !important; }
+
+/* WhatsApp: an honest ink button, the brand green only as the icon */
+.rw-lt-wa { background: transparent !important; color: var(--rw-ink) !important; border: 1.5px solid var(--rw-ink) !important; border-radius: 3px !important; }
+.rw-lt-wa .fa { color: #1C9E4B; }
+.rw-lt-wa:hover { background: var(--rw-ink) !important; color: var(--rw-paper) !important; }
+
+/* ---------- 3. icons sit in the text, no tinted tiles ---------- */
+.rw-life-spc-ico, .rw-report-card .a-CardView-icon, .rw-hot .a-CardView-icon, .rw-gd-stats .fa, .rw-kpi .a-CardView-icon {
+  background: transparent !important; border: 1.5px solid var(--rw-line) !important; border-radius: 50% !important; color: var(--rw-ocean) !important; }
+.rw-kpi .a-CardView-icon { border: 0 !important; color: var(--rw-coral) !important; font-size: 1.6rem; }
+.t-TreeNav .a-TreeView-node .fa, .t-TreeNav .a-Icon { font-size: 18px; }
+.t-NavigationBar .fa, .t-Button-icon.fa { font-size: 16px; }
+.rw-btn .fa { font-size: 1.15em; }
+
+/* side menu: a printed index with a hand-drawn underline on the current page */
+.t-TreeNav .a-TreeView-node--topLevel > .a-TreeView-content.is-current--top,
+.t-TreeNav .a-TreeView-node--topLevel > .a-TreeView-content.is-current { box-shadow: none !important; }
+.t-TreeNav .is-current .a-TreeView-label { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5c20-3 40-2 60-1s38 1 56-2' fill='none' stroke='%23E2553F' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") left bottom / 100% 6px no-repeat; padding-bottom: 3px; }
+
+/* ---------- 4. home: field-notes charts (rw_notes_pkg.home_charts) ---------- */
+.rw-fns { margin: 2.2rem 1rem 1rem; }
+.rw-fns-kicker { font-family: var(--rw-mono); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--rw-coral); margin: 0; }
+.rw-fns > h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); margin: .2rem 0 1.2rem; color: var(--rw-ink); }
+.rw-fns-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--rw-ink); }
+.rw-fn { margin: 0; padding: 1.2rem 1.4rem 1.4rem; border-bottom: 1px solid var(--rw-line); }
+.rw-fn:nth-child(odd) { border-right: 1px solid var(--rw-line); padding-left: 0; }
+.rw-fn header h3 { margin: 0; font-size: 1.15rem; color: var(--rw-ink); }
+.rw-fn header p { margin: .15rem 0 .9rem; font-size: .85rem; color: var(--rw-muted); }
+.rw-fn svg { width: 100%; height: auto; display: block; overflow: visible; }
+.rw-fn-rule { stroke: var(--rw-line); stroke-dasharray: 2 5; }
+.rw-fn-base { stroke: var(--rw-ink); stroke-width: 1.5; }
+.rw-fn-line { fill: none; stroke: var(--rw-ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.rw-fn-dot { fill: var(--rw-paper-2); stroke: var(--rw-ink); stroke-width: 2.2; }
+.rw-fn-dot.is-now { fill: var(--rw-coral); }
+.rw-fn-val { font: 600 13px var(--rw-mono); fill: var(--rw-ink); text-anchor: middle; }
+.rw-fn-val.is-now { fill: var(--rw-coral); font-size: 15px; }
+.rw-fn-x { font: 12px var(--rw-sans); fill: var(--rw-muted); text-anchor: middle; }
+.rw-fn-seg { stroke: var(--rw-ink); stroke-width: 1.2; }
+.rw-fn-bars, .rw-fn-rank, .rw-fn-key { list-style: none; margin: 0; padding: 0; }
+.rw-fn-bars li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 2.6rem; align-items: center; gap: .6rem; padding: .42rem 0; font-size: .9rem; }
+.rw-fn-bar { height: 14px; position: relative; }
+.rw-fn-bar i { position: absolute; inset: 0 auto 0 0; width: var(--w); border: 1.5px solid var(--rw-ink);
+  background: repeating-linear-gradient(-45deg, var(--c, var(--rw-ocean)) 0 3px, transparent 3px 6px); }
+.rw-fn-bars b, .rw-fn-rank b { font-family: var(--rw-mono); font-weight: 600; text-align: right; }
+.rw-fn-key { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin-top: .6rem; font-size: .8rem; color: var(--rw-muted); }
+.rw-fn-key li::before { content: ""; display: inline-block; width: .8rem; height: .8rem; margin-right: .35rem; vertical-align: -1px; border: 1.2px solid var(--rw-ink);
+  background: repeating-linear-gradient(-45deg, var(--c) 0 2px, transparent 2px 4px); }
+.rw-fn-rank li a { display: grid; grid-template-columns: 1.4rem 9rem minmax(0, 1fr) 2.2rem; gap: .6rem; align-items: center; padding: .45rem 0;
+  color: var(--rw-ink) !important; text-decoration: none !important; border-bottom: 1px dotted var(--rw-line); font-size: .9rem; }
+.rw-fn-rank li a:hover .rw-fn-site { text-decoration: underline; text-decoration-color: var(--rw-coral); }
+.rw-fn-rk { font-family: var(--rw-serif); font-style: italic; color: var(--rw-muted); }
+.rw-fn-rank li { --c: #7FB7A4; } .rw-fn-rank li.is-watch { --c: var(--rw-sun); } .rw-fn-rank li.is-high { --c: var(--rw-flame); } .rw-fn-rank li.is-critical { --c: #8E1F2F; }
+@media (max-width: 760px) {
+  .rw-fns { margin: 1.6rem .6rem .5rem; }
+  .rw-fns-grid { grid-template-columns: 1fr; }
+  .rw-fn, .rw-fn:nth-child(odd) { border-right: 0; padding: 1rem 0 1.2rem; }
+  .rw-fn-bars li { grid-template-columns: 7.5rem minmax(0, 1fr) 2.2rem; font-size: .85rem; }
+  .rw-fn-rank li a { grid-template-columns: 1.2rem 7rem minmax(0, 1fr) 2rem; font-size: .85rem; }
+}
+
+/* ---------- 5. How ReefWatch works (page 14, rw_notes_pkg.how_it_works) ---------- */
+.rw-how { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr); gap: 2rem; margin: .5rem 1rem 2.5rem; align-items: start; }
+.rw-how-flow { list-style: none; margin: 0; padding: 0; position: relative; }
+.rw-how-flow::before { content: ""; position: absolute; left: 1.55rem; top: 1rem; bottom: 1rem; border-left: 2px dashed var(--rw-ocean); }
+.rw-how-step { position: relative; display: grid; grid-template-columns: 3.1rem minmax(0, 1fr) 9.5rem; gap: 1rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--rw-line); }
+.rw-how-no { position: absolute; left: 2.2rem; top: .55rem; font: italic 600 .8rem var(--rw-serif); color: var(--rw-coral); }
+.rw-how-ico { width: 3.1rem; height: 3.1rem; border-radius: 50%; display: grid; place-items: center; font-size: 1.5rem; background: var(--rw-paper-2);
+  border: 2px solid var(--rw-ink); color: var(--rw-ink); position: relative; z-index: 1; }
+.rw-how-txt h3 { margin: 0 0 .2rem; font-size: 1.15rem; color: var(--rw-ink); }
+.rw-how-txt p { margin: 0; font-size: .9rem; color: var(--rw-muted); line-height: 1.45; }
+.rw-how-num { text-align: right; display: flex; flex-direction: column; }
+.rw-how-num b { font: 600 1.9rem/1 var(--rw-mono); color: var(--rw-ocean); letter-spacing: -.03em; }
+.rw-how-num span { font-size: .78rem; color: var(--rw-ink); }
+.rw-how-num small { font-size: .74rem; color: var(--rw-muted); font-family: var(--rw-mono); }
+.rw-how-side { border-left: 2px solid var(--rw-ink); padding-left: 1.4rem; }
+.rw-how-side h2 { font-size: 1.15rem; margin: 0 0 .7rem; }
+.rw-how-jobs, .rw-how-stack { list-style: none; margin: 0 0 1.8rem; padding: 0; }
+.rw-how-jobs li { padding: .55rem 0 .55rem 1.1rem; border-bottom: 1px dotted var(--rw-line); position: relative; display: flex; flex-direction: column; gap: .1rem; }
+.rw-how-jobs li::before { content: ""; position: absolute; left: 0; top: .95rem; width: .55rem; height: .55rem; border-radius: 50%; background: var(--rw-lagoon); }
+.rw-how-jobs li.is-bad::before { background: var(--rw-flame); }
+.rw-how-jobs code { font: 600 .82rem var(--rw-mono); color: var(--rw-ink); background: none; }
+.rw-how-jobs span, .rw-how-jobs small { font-size: .76rem; color: var(--rw-muted); }
+.rw-how-stack li { padding: .35rem 0; border-bottom: 1px dotted var(--rw-line); font-size: .9rem; }
+@media (max-width: 900px) {
+  .rw-how { grid-template-columns: 1fr; margin: .5rem .6rem 2rem; }
+  .rw-how-step { grid-template-columns: 2.6rem minmax(0, 1fr); }
+  .rw-how-ico { width: 2.6rem; height: 2.6rem; font-size: 1.25rem; }
+  .rw-how-flow::before { left: 1.3rem; }
+  .rw-how-num { grid-column: 2; text-align: left; flex-direction: row; align-items: baseline; gap: .4rem; flex-wrap: wrap; }
+  .rw-how-num b { font-size: 1.4rem; }
+  .rw-how-side { border-left: 0; padding-left: 0; border-top: 2px solid var(--rw-ink); padding-top: 1rem; }
+}
+
+/* ---------- 6. mobile polish ---------- */
+@media (max-width: 640px) {
+  .rw-lt-count b { font-size: 2rem !important; }
+  .rw-lt-role { padding: .45rem .7rem !important; font-size: .9rem; }
+  .t-Body-content { overflow-x: hidden; }
+}
+@media (prefers-reduced-motion: reduce) { .rw-live-dot { animation: none !important; } }

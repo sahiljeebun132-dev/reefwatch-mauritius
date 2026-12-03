@@ -87,6 +87,12 @@ BEGIN
   t('LT_N_CYCLONE','Cyclone season: check the Mauritius Meteorological Services bulletin before going to sea.', 'Saison cyclonique : consultez le bulletin de la météo de Maurice avant de sortir en mer.', 'Sezon siklonik: get bilten Meteo Moris avan ou al lamer.');
   t('LT_N_SHOES',  'Wear shoes on the reef flat: stonefish (laf) hide in the sand.', 'Portez des chaussures sur le platier : les poissons-pierres (laf) se cachent dans le sable.', 'Met soulie lor plato resif: laf kasiet dan disab.');
   t('LT_N_BUOY',   'Never anchor on coral. One anchor drop can break 50 years of growth.', 'Ne jetez jamais l''ancre sur le corail. Une ancre peut briser 50 ans de croissance.', 'Zame zet lank lor koray. Enn lank kapav kas 50 an kroisans.');
+  t('LT_DUMP_FISHER','Waste dumped here this week (%1 reports): check your catch and nets for plastic.', 'Déchets jetés ici cette semaine (%1 signalements) : vérifiez vos prises et vos filets (plastique).', 'Salte zete isi sa semenn-la (%1 rapor): get si ena plastik dan ou pwason ek ou file.');
+  t('LT_DUMP_BOAT','Waste dumped here this week (%1 reports): watch your propeller and keep guests away from the debris.', 'Déchets jetés ici cette semaine (%1 signalements) : attention à l''hélice et éloignez les clients des débris.', 'Salte zete isi sa semenn-la (%1 rapor): fer atansion elis ek pa les klian bengn kot salte.');
+  t('LT_WEAK_SWIM','Reef under stress (Health %1/100): look, but do not touch or stand on the coral.', 'Récif fragilisé (santé %1/100) : regardez sans toucher ni marcher sur le corail.', 'Resif feb (Lasante %1/100): gete, me pa tous ni mars lor koray.');
+  t('LT_HEAT_BOAT','NOAA heat stress is high (%1): keep snorkellers off stressed coral and report pale patches.', 'Stress thermique NOAA élevé (%1) : éloignez les plongeurs du corail stressé et signalez les zones pâles.', 'Stres sale NOAA for (%1): pa amenn plonzer lor koray fatige, raport bann plas pal.');
+  t('LT_OK_FISHER_NET','Nothing reported this week. Large-net closed season is on, so line fishing only.', 'Rien de signalé cette semaine. Fermeture des grands filets en cours : pêche à la ligne seulement.', 'Nanyen raporte sa semenn-la. Sezon ferme pou gran filet: lapes ar ligne selman.');
+  t('LT_N_STALE',  'NOAA heat data is %1 days old, so it is not used in today''s advice.', 'Les données NOAA datent de %1 jours : elles ne sont pas utilisées aujourd''hui.', 'Done NOAA ena %1 zour, alor nou pa servi li zordi.');
   COMMIT;
 END;
 /
@@ -107,6 +113,11 @@ CREATE OR REPLACE PACKAGE BODY rw_today_pkg AS
     site_id NUMBER, site_name VARCHAR2(100), district VARCHAR2(40), site_type VARCHAR2(20),
     lat NUMBER, lon NUMBER, score NUMBER, verdict PLS_INTEGER, reasons t_reasons);
   TYPE t_sites IS TABLE OF t_site INDEX BY PLS_INTEGER;
+
+  -- NOAA heat status, read once per call; ignored when the feed is stale
+  g_heat_read BOOLEAN := FALSE;
+  g_baa NUMBER; g_label VARCHAR2(60); g_sst NUMBER; g_age NUMBER;
+  c_max_age CONSTANT PLS_INTEGER := 10;
 
   FUNCTION e (p IN VARCHAR2) RETURN VARCHAR2 IS
   BEGIN
@@ -141,6 +152,15 @@ CREATE OR REPLACE PACKAGE BODY rw_today_pkg AS
   BEGIN
     RETURN SQRT(POWER((lat2 - lat1) * 111.2, 2) + POWER((lon2 - lon1) * 111.2 * COS(lat1 * 3.14159265 / 180), 2));
   END km;
+
+  PROCEDURE read_heat IS
+  BEGIN
+    IF g_heat_read THEN RETURN; END IF;
+    g_heat_read := TRUE;
+    SELECT alert_label, baa, sst, data_age_days INTO g_label, g_baa, g_sst, g_age FROM rw_heat_status_v WHERE ROWNUM = 1;
+    IF g_age > c_max_age THEN g_baa := NULL; END IF;
+  EXCEPTION WHEN OTHERS THEN g_label := NULL; g_baa := NULL; g_sst := NULL; g_age := NULL;
+  END read_heat;
 
   FUNCTION tx (p_key IN VARCHAR2, p1 IN VARCHAR2 DEFAULT NULL) RETURN VARCHAR2 IS
   BEGIN
@@ -183,17 +203,23 @@ CREATE OR REPLACE PACKAGE BODY rw_today_pkg AS
       ELSIF s.score < 50 THEN add(1, 'fa-heartbeat', tx('LT_WEAK_BOAT', s.score));
       END IF;
       IF l_sarg > 0 THEN add(1, 'fa-leaf', tx('LT_SARG_BOAT', l_sarg)); END IF;
+      IF l_dump > 0 THEN add(1, 'fa-trash', tx('LT_DUMP_BOAT', l_dump)); END IF;
+      read_heat;
+      IF NVL(g_baa, 0) >= 2 THEN add(1, 'fa-thermometer-full', tx('LT_HEAT_BOAT', g_label)); END IF;
       IF l_busy = 'Y' THEN add(CASE WHEN TO_CHAR(today, 'DY', 'NLS_DATE_LANGUAGE=ENGLISH') IN ('SAT', 'SUN') THEN 1 ELSE 0 END, 'fa-ship', tx('LT_CROWD_BOAT')); END IF;
       IF s.site_type = 'MARINE_PARK' THEN add(0, 'fa-anchor', tx('LT_PARK_BOAT')); END IF;
     ELSIF p_role = 'SWIM' THEN
       IF l_poll > 0 THEN add(2, 'fa-tint', tx('LT_POLL_SWIM', l_poll_what)); END IF;
       IF l_dump > 0 THEN add(1, 'fa-trash', tx('LT_DUMP_SWIM', l_dump)); END IF;
       IF l_sarg > 0 THEN add(1, 'fa-leaf', tx('LT_SARG_SWIM', l_sarg)); END IF;
-      IF l_bleach > 0 THEN add(0, 'fa-sun-o', tx('LT_BLEACH_SWIM')); END IF;
+      IF s.score < 35 THEN add(1, 'fa-heartbeat', tx('LT_WEAK_SWIM', s.score));
+      ELSIF l_bleach > 0 THEN add(0, 'fa-sun-o', tx('LT_BLEACH_SWIM'));
+      END IF;
     ELSE -- FISHER
       IF s.site_type = 'MARINE_PARK' THEN add(2, 'fa-ban', tx('LT_PARK_FISHER')); END IF;
       IF l_poll > 0 THEN add(2, 'fa-tint', tx('LT_POLL_FISHER', l_poll_what)); END IF;
       IF l_sarg > 0 THEN add(1, 'fa-leaf', tx('LT_SARG_FISHER', l_sarg)); END IF;
+      IF l_dump > 0 THEN add(1, 'fa-trash', tx('LT_DUMP_FISHER', l_dump)); END IF;
       IF l_bleach > 0 THEN add(1, 'fa-sun-o', tx('LT_BLEACH_FISHER', l_bleach));
       ELSIF s.score < 40 THEN add(1, 'fa-heartbeat', tx('LT_WEAK_FISHER', s.score));
       END IF;
@@ -202,7 +228,8 @@ CREATE OR REPLACE PACKAGE BODY rw_today_pkg AS
     s.verdict := 0;
     FOR i IN 1 .. l_r.COUNT LOOP s.verdict := GREATEST(s.verdict, l_r(i).sev); END LOOP;
     IF s.verdict = 0 THEN
-      l_r.EXTEND; l_r(l_r.COUNT).sev := 0; l_r(l_r.COUNT).icon := 'fa-check-circle'; l_r(l_r.COUNT).txt := tx('LT_OK_' || p_role);
+      l_r.EXTEND; l_r(l_r.COUNT).sev := 0; l_r(l_r.COUNT).icon := 'fa-check-circle'; l_r(l_r.COUNT).txt :=
+        CASE WHEN p_role = 'FISHER' AND in_season('NET_CLOSED_SEASON') THEN tx('LT_OK_FISHER_NET') ELSE tx('LT_OK_' || p_role) END;
       -- put the "all good" line first
       IF l_r.COUNT > 1 THEN
         DECLARE x t_reason := l_r(l_r.COUNT);
@@ -240,7 +267,7 @@ CREATE OR REPLACE PACKAGE BODY rw_today_pkg AS
     l_n     PLS_INTEGER := 0;
     l_cnt   SYS.ODCINUMBERLIST := SYS.ODCINUMBERLIST(0, 0, 0);
     l_best  PLS_INTEGER; l_bestkm NUMBER; l_d NUMBER;
-    l_label VARCHAR2(60); l_baa NUMBER; l_sst NUMBER; l_thr NUMBER;
+    l_label VARCHAR2(60); l_baa NUMBER; l_sst NUMBER;
     l_date  VARCHAR2(60);
     l_share VARCHAR2(4000);
     TYPE t_vc IS TABLE OF VARCHAR2(30);
@@ -253,6 +280,7 @@ CREATE OR REPLACE PACKAGE BODY rw_today_pkg AS
         || icon || '" aria-hidden="true"></span><span>' || e(txt) || '</span></li>');
     END;
   BEGIN
+    g_heat_read := FALSE;  -- fresh read for every page view
     l_date := TO_CHAR(today, 'Day DD Month YYYY', 'NLS_DATE_LANGUAGE=' || CASE rw_lang WHEN 'EN' THEN 'ENGLISH' ELSE 'FRENCH' END);
     l_date := REGEXP_REPLACE(INITCAP(l_date), '\s+', ' ');
 
@@ -263,12 +291,12 @@ CREATE OR REPLACE PACKAGE BODY rw_today_pkg AS
     END LOOP;
 
     -- role picker
-    p('<div class="rw-lt" data-role="' || l_role || '" data-date="' || a(l_date) || '" data-head="' || a(rw_t('LT_HEAD'))
+    p('<div class="rw-lt" data-role="' || l_role || '" data-asked="' || CASE WHEN UPPER(p_request) IN ('FISHER', 'BOAT', 'SWIM') THEN 'Y' ELSE 'N' END || '" data-date="' || a(l_date) || '" data-head="' || a(rw_t('LT_HEAD'))
       || '" data-v0="' || a(rw_t('LT_V0')) || '" data-v1="' || a(rw_t('LT_V1')) || '" data-v2="' || a(rw_t('LT_V2'))
       || '" data-instead="' || a(rw_t('LT_INSTEAD')) || '" data-for="' || a(rw_t('LT_R_' || l_role)) || '" data-all="' || a(rw_t('LT_ALL')) || '">');
     p('<nav class="rw-lt-roles" aria-label="' || a(rw_t('LT_ROLE')) || '"><span>' || e(rw_t('LT_ROLE')) || '</span>');
     FOR i IN 1 .. l_roles.COUNT LOOP
-      p('<a class="rw-lt-role' || CASE WHEN l_roles(i) = l_role THEN ' is-on" aria-current="page' END || '" href="' || role_url(l_roles(i))
+      p('<a class="rw-lt-role' || CASE WHEN l_roles(i) = l_role THEN ' is-on" aria-current="page' END || '" data-role="' || l_roles(i) || '" href="' || role_url(l_roles(i))
         || '"><span class="fa ' || l_icons(i) || '" aria-hidden="true"></span> ' || e(rw_t('LT_R_' || l_roles(i))) || '</a>');
     END LOOP;
     p('</nav>');
@@ -281,16 +309,16 @@ CREATE OR REPLACE PACKAGE BODY rw_today_pkg AS
     p('</nav>');
 
     -- summary + notes
-    BEGIN
-      SELECT alert_label, baa, sst, bleaching_threshold INTO l_label, l_baa, l_sst, l_thr FROM rw_heat_status_v WHERE ROWNUM = 1;
-    EXCEPTION WHEN OTHERS THEN l_label := NULL;
-    END;
+    read_heat;
+    l_label := g_label; l_baa := g_baa; l_sst := g_sst;
     p('<section class="rw-lt-top"><div class="rw-lt-sum"><small>' || e(rw_t('LT_FOR')) || ' ' || e(rw_t('LT_R_' || l_role)) || '</small><h2>' || e(l_date) || '</h2>');
     p('<div class="rw-lt-count"><span class="v0"><b>' || l_cnt(1) || '</b> ' || e(rw_t('LT_V0')) || '</span><span class="v1"><b>' || l_cnt(2) || '</b> '
       || e(rw_t('LT_V1')) || '</span><span class="v2"><b>' || l_cnt(3) || '</b> ' || e(rw_t('LT_V2')) || '</span></div>');
     p('<button type="button" class="rw-lt-wa rw-lt-wa--all"><span class="fa fa-share-alt" aria-hidden="true"></span> ' || e(rw_t('LT_SHARE_ALL')) || '</button></div>');
     p('<div class="rw-lt-notes"><h3>' || e(rw_t('LT_NOTES')) || '</h3><ul>');
-    IF l_label IS NOT NULL AND NVL(l_baa, 0) >= 1 THEN
+    IF g_age > c_max_age THEN
+      note('fa-clock-o', tx('LT_N_STALE', g_age));
+    ELSIF l_label IS NOT NULL AND NVL(l_baa, 0) >= 1 THEN
       note('fa-thermometer-full', tx('LT_N_HEAT', l_label), 'is-hot');
     ELSIF l_sst IS NOT NULL THEN
       note('fa-thermometer-half', tx('LT_N_COOL', TO_CHAR(l_sst, 'FM90.0')));
@@ -353,7 +381,26 @@ CREATE OR REPLACE PACKAGE BODY rw_today_pkg AS
     if (c.dataset.alt) s += ' ➡️ ' + ds.instead + ': ' + c.dataset.alt;
     return s;
   }
-  function sig() { return '\n\nReefWatch Mauritius' + (/^http/.test(location.protocol) ? ' ' + location.origin + location.pathname : ''); }
+  function link() {
+    if (!/^http/.test(location.protocol)) return '';
+    var on = root.querySelector('.rw-lt-role.is-on'), u;
+    try { u = new URL(on ? on.href : location.href); } catch (e) { return location.origin + location.pathname; }
+    ['session', 'cs', 'clear'].forEach(function (k) { u.searchParams.delete(k); });
+    u.hash = root.dataset.place && root.dataset.place !== ds.all ? 'd=' + encodeURIComponent(root.dataset.place) : '';
+    return u.toString();
+  }
+  function sig() { var l = link(); return '\n\nReefWatch Mauritius' + (l ? ' ' + l : ''); }
+  // keep the chosen role when the page reloads for another reason (e.g. a language switch)
+  try {
+    if (ds.asked === 'Y') sessionStorage.setItem('rwLtRole', ds.role);
+    else {
+      var keep = sessionStorage.getItem('rwLtRole');
+      if (keep && keep !== ds.role) {
+        var go = root.querySelector('.rw-lt-role[data-role="' + keep + '"]');
+        if (go) { location.replace(go.href.split('#')[0] + location.hash); return; }
+      }
+    }
+  } catch (e) {}
   function open(t) { window.open('https://wa.me/?text=' + encodeURIComponent(t), '_blank', 'noopener'); }
   function head(place) { return '🌊 *' + ds.head + '*\n' + ds.date + ' · ' + ds['for'] + ' · ' + place + '\n'; }
   function count() {

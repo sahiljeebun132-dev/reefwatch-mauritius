@@ -23,9 +23,28 @@ leaderboard, the whole app switches between **English, French and Kreol Morisien
 |---|---|
 | **Live prototype** | [Open ReefWatch on OCI](https://g2d1f8394daf93d-reefwatch.adb.eu-frankfurt-1.oraclecloudapps.com/ords/r/reefwatch/reefwatch-mauritius/home) |
 | **Demo officer login** | `DEMO_OFFICER` / password in submission notes |
-| **Stack** | Oracle APEX 26.2 · Oracle Autonomous Database (Always Free) · OCI Vision · NOAA Coral Reef Watch |
+| **Stack** | Oracle APEX 26.2 + ORDS · Oracle Autonomous Database 26ai (Always Free) · OCI Vision · OCI Generative AI (Select AI) · NOAA Coral Reef Watch |
 
 ---
+
+## How we used Oracle
+
+Everything in ReefWatch runs on Oracle Cloud Infrastructure. There is no separate app server.
+
+| Oracle piece | What it does in ReefWatch |
+|---|---|
+| **Oracle APEX 26.2 + ORDS** | The whole app: 14 pages, a map of 17 reefs, the report form with camera upload and GPS, faceted search, and an interactive grid for officers. Served by ORDS. |
+| **Autonomous Database 26ai (Always Free, Frankfurt)** | Stores every report, reef, alert and score. All the logic lives here in 8 PL/SQL packages (for example `rw_reef_pkg` for NOAA, scores, Vision and alerts, `rw_today_pkg` for Lagoon Today, `rw_engage_pkg` for Guardians, languages and Ask ReefWatch): Reef Health Score, Lagoon Today verdicts, alerts and countdowns. Triggers link each report to the nearest reef. |
+| **DBMS_SCHEDULER** | Jobs that run on their own: `RW_NOAA_REFRESH` every 6 hours, `RW_AI_QUEUE` every 2 minutes, and a daily job that keeps the demo dates current. |
+| **APEX_WEB_SERVICE** | Downloads NOAA Coral Reef Watch satellite sea temperatures and heat stress for Mauritius. |
+| **OCI Vision** (via `DBMS_CLOUD.SEND_REQUEST`) | The database sends each new photo to OCI Vision, matches the labels to the report category, suggests a severity and flags photos that don't match. |
+| **OCI Generative AI** (via Select AI / `DBMS_CLOUD_AI`) | Answers free-form questions on Ask ReefWatch in English and French. It only reads aggregate summary views, never reporter data (names or contacts). Questions about the reefs' numbers, and all Kreol questions, are answered by the built-in engine from live queries. |
+| **OCI IAM resource principal** | The database calls Vision and Generative AI with its own identity (dynamic group + policy), so no API keys are stored anywhere. |
+
+**One report through Oracle:** a fisher taps Report → APEX saves the photo and GPS and a trigger links the
+nearest reef → within 2 minutes `RW_AI_QUEUE` sends the photo to OCI Vision → if severe, an alert opens with a
+24 hour countdown on the officer grid → every 6 hours NOAA data refreshes each Reef Health Score → next morning
+Lagoon Today marks that reef Avoid, suggests the nearest good reef, and anyone can share the bulletin on WhatsApp.
 
 ## Short description (200 words)
 
@@ -71,7 +90,7 @@ ReefWatch turns those eyes on the water into structured, mapped data:
 | **Auto-alerts with a response clock** | A severity 4 or 5 threat report raises an alert for the right team (beach authority, coast guard, marine parks) with a 24 or 72 hour deadline. A live countdown runs on the officer console and stops when an action is assigned. | The island can measure and publish how fast it responds, which is the KPI that matters most to citizens. |
 | **Reef Guardians** | Every report earns Reef points: 10 for a report, plus extra for a photo, a severe threat, an officer verifying it, the problem being resolved and a cleanup. Reporters climb five levels (Hatchling to Reef Legend), unlock 9 badges, and their district competes in a monthly challenge. The thank-you message tells them their new total and any badge they just earned. | Citizen-science apps fail when people stop reporting. Points reward the reports officers actually need (photos, verified, severe), not just volume, and the district challenge turns it into community pride. |
 | **English, French and Kreol Morisien** | A globe menu switches the whole public app, including menus, forms, list values and answers. A first visit follows the browser's language. All texts sit in one table (`rw_i18n`), so a volunteer can fix a translation without touching the app. | Most fishers speak Kreol first. A form in their own language is the difference between a report and no report. |
-| **Ask ReefWatch** | A chat page that answers plain questions such as "How is Blue Bay doing?", "Where are the hotspots?" or "Is there a bleaching risk?" from live data, in the chosen language, with links to the right page. It uses Oracle Select AI when a profile is configured and a built-in answer engine otherwise, so it always works. | Anyone, from a minister to a school pupil, gets an answer in one sentence without learning a dashboard. |
+| **Ask ReefWatch** | A chat page that answers plain questions such as "How is Blue Bay doing?", "Where are the hotspots?" or "Is there a bleaching risk?" from live data, with links to the right page. Built-in answers come in English, French or Kreol. Free-form questions go to OCI Generative AI through Oracle Select AI in English and French only, and the AI reads summary views only, never reporter data. Without an AI profile the built-in engine still answers, so it always works. | Anyone, from a minister to a school pupil, gets an answer in one sentence without learning a dashboard. |
 
 ## Innovation
 
@@ -189,7 +208,7 @@ sql/
   12_lagoon_today.sql        Lagoon Today daily reef bulletin and WhatsApp sharing (rw_today_pkg)
   13_field_notes.sql         hand-drawn Home charts and the How ReefWatch works page (rw_notes_pkg)
 apex/
-  reefwatch_app.sql          the APEX application (13 pages), ready to import
+  reefwatch_app.sql          the APEX application (14 pages), ready to import
   static/reefwatch.css       ReefWatch theme layer (embedded in the export)
   build/                     scripts that generated and customised the app
 docs/

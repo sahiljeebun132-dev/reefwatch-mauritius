@@ -227,7 +227,8 @@ CREATE OR REPLACE PACKAGE BODY rw_today_pkg AS
 
     s.verdict := 0;
     FOR i IN 1 .. l_r.COUNT LOOP s.verdict := GREATEST(s.verdict, l_r(i).sev); END LOOP;
-    IF s.verdict = 0 THEN
+    -- the "all good" line only when nothing at all was reported (a severity-0 report keeps its own line)
+    IF s.verdict = 0 AND l_poll + l_sarg + l_dump + l_bleach = 0 THEN
       l_r.EXTEND; l_r(l_r.COUNT).sev := 0; l_r(l_r.COUNT).icon := 'fa-check-circle'; l_r(l_r.COUNT).txt :=
         CASE WHEN p_role = 'FISHER' AND in_season('NET_CLOSED_SEASON') THEN tx('LT_OK_FISHER_NET') ELSE tx('LT_OK_' || p_role) END;
       -- put the "all good" line first

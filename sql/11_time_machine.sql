@@ -160,7 +160,9 @@ CREATE OR REPLACE PACKAGE BODY rw_art_pkg AS
     a('<div class="rw-h-cta"><a class="rw-btn rw-btn--coral" href="' || e(apex_page.get_url(p_page => 2)) || '"><span class="fa fa-camera" aria-hidden="true"></span>'
       || e(rw_t('HOME_CTA_REPORT')) || '</a>');
     a('<a class="rw-btn rw-btn--line" href="' || e(apex_page.get_url(p_page => 12)) || '"><span class="fa fa-history" aria-hidden="true"></span>'
-      || e(rw_t('HERO_TM')) || '</a></div>');
+      || e(rw_t('HERO_TM')) || '</a>');
+    a('<a class="rw-btn rw-btn--line" href="' || e(apex_page.get_url(p_page => 13)) || '"><span class="fa fa-sun-o" aria-hidden="true"></span>'
+      || e(rw_t('NAV_LT', 'Lagoon Today')) || '</a></div>');
     IF l_sst IS NOT NULL THEN
       a('<dl class="rw-h-today"><div><dt>' || e(rw_t('HERO_TODAY')) || '</dt><dd>' || n1(l_sst) || ' °C</dd></div>');
       a('<div><dt>' || e(rw_t('TM_THRESH')) || '</dt><dd>' || n1(l_thr) || ' °C</dd></div>');
